@@ -62,7 +62,7 @@ async function connectGameWorld() {
       throw new Error(result.error || "Ошибка сервера");
     }
 
-    console.log("Telegram проверен сервером:", result.user);
+    alert("Telegram проверен сервером! ID: " + result.user.id);
   } catch (error) {
     console.error("Ошибка подключения:", error);
   }
