@@ -34,6 +34,41 @@
 <nav class="nav"><button class="active" onclick="tab('base',this)"><span>🏕️</span>База</button><button onclick="tab('market',this)"><span>🏪</span>Рынок</button><button onclick="tab('events',this)"><span>⚔️</span>События</button><button onclick="tab('tasks',this)"><span>📜</span>Задания</button><button onclick="tab('profile',this)"><span>👤</span>Профиль</button></nav><div class="toast" id="toast"></div>
 <script>
 const tg=window.Telegram?.WebApp;tg?.ready();tg?.expand();tg?.setHeaderColor?.("#171f30");tg?.setBackgroundColor?.("#101522");
+ const SUPABASE_URL = "sb_publishable_Z-8zUHJJPWTb0nZIWDxibQ_Lav_kP5_";
+const SUPABASE_KEY = "sb_publishable_Z-8zUHJJPWTb0nZIWDxibQ_Lav_kP5_";
+
+async function connectGameWorld() {
+  if (!tg?.initData) {
+    console.log("Открой игру через Telegram");
+    return;
+  }
+
+  try {
+    const response = await fetch(
+      `${SUPABASE_URL}/functions/v1/gameworld-api`,
+      {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          "apikey": SUPABASE_KEY
+        },
+        body: JSON.stringify({ initData: tg.initData })
+      }
+    );
+
+    const result = await response.json();
+
+    if (!response.ok) {
+      throw new Error(result.error || "Ошибка сервера");
+    }
+
+    console.log("Telegram проверен сервером:", result.user);
+  } catch (error) {
+    console.error("Ошибка подключения:", error);
+  }
+}
+
+connectGameWorld();
 const defaults={coins:500,wood:100,stone:50,food:100,gems:0,xp:0,base:1,storage:500,lastDaily:"",lastEvent:"",claimed:[],buildings:{sawmill:0,quarry:0,farm:0,warehouse:0,market:0},lastTick:Date.now(),gatherCount:0};
 let s;try{s={...defaults,...JSON.parse(localStorage.getItem("gwEconomyV1")||"{}")};s.buildings={...defaults.buildings,...(s.buildings||{})};s.claimed=s.claimed||[]}catch(e){s=structuredClone(defaults)}
 const defs={sawmill:{name:"Лесопилка",ico:"🪵",cost:100,wood:50,stone:20,rate:4,res:"wood"},quarry:{name:"Каменоломня",ico:"🪨",cost:150,wood:40,stone:40,rate:2,res:"stone"},farm:{name:"Ферма",ico:"🌾",cost:100,wood:60,stone:15,rate:3,res:"food"},warehouse:{name:"Склад",ico:"📦",cost:200,wood:80,stone:50,rate:0,res:"storage"},market:{name:"Рынок",ico:"🏪",cost:500,wood:150,stone:100,rate:0,res:"market"}};
