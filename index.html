@@ -196,6 +196,55 @@ input,select{background:#111a29;border:1px solid var(--line);color:white;border-
 <div class="row"><span>Косметический значок</span><button onclick="cosmetic()">10 💎</button></div>
 </div>
 
+
+<div class="card" id="referralCard">
+  <b>👥 Пригласи друзей</b>
+  <p class="muted">Приглашай друзей и получай награды!</p>
+
+  <div class="grid">
+    <div class="stat">
+      <b id="referralCount">0</b>
+      <small class="muted">Приглашено друзей</small>
+    </div>
+    <div class="stat">
+      <b id="referralGems">0 💎</b>
+      <small class="muted">Получено алмазов</small>
+    </div>
+  </div>
+
+  <div class="progress">
+    <div class="bar" id="referralProgress" style="width:0%"></div>
+  </div>
+
+  <p class="notice" id="referralNext">
+    Следующая награда: 3 приглашения — 1 💎
+  </p>
+
+  <b>🔗 Твоя ссылка</b>
+  <input id="referralLink" readonly
+    placeholder="Ссылка появится после подключения"
+    style="width:100%;margin-top:9px">
+
+  <button class="full" id="shareReferralBtn" disabled>
+    📨 Пригласить друзей
+  </button>
+
+  <button class="secondary full" id="copyReferralBtn" disabled>
+    📋 Скопировать ссылку
+  </button>
+
+  <div class="row">
+    <span>Заработано монет</span>
+    <b id="referralCoins">0 🪙</b>
+  </div>
+
+  <h2>🏆 Награды</h2>
+  <div class="row"><span>3 друга</span><b>1 💎</b></div>
+  <div class="row"><span>5 друзей</span><b>30 🪙 + 2 💎</b></div>
+  <div class="row"><span>10 друзей</span><b>10 💎</b></div>
+  <div class="row"><span>20 друзей</span><b>250 🪙 + 10 💎</b></div>
+  <div class="row"><span>50 друзей</span><b>700 🪙 + 25 💎</b></div>
+</div>
 <button class="secondary full" onclick="resetGame()">Сбросить локальный прогресс</button>
 </section>
 
