@@ -33,65 +33,411 @@
 </main>
 <nav class="nav"><button class="active" onclick="tab('base',this)"><span>🏕️</span>База</button><button onclick="tab('market',this)"><span>🏪</span>Рынок</button><button onclick="tab('events',this)"><span>⚔️</span>События</button><button onclick="tab('tasks',this)"><span>📜</span>Задания</button><button onclick="tab('profile',this)"><span>👤</span>Профиль</button></nav><div class="toast" id="toast"></div>
 <script>
-const tg=window.Telegram?.WebApp;tg?.ready();tg?.expand();tg?.setHeaderColor?.("#171f30");tg?.setBackgroundColor?.("#101522");
- const SUPABASE_URL = "https://rooubdiygeevmvgkclex.supabase.co";
+
+const tg = window.Telegram?.WebApp;
+tg?.ready();
+tg?.expand();
+tg?.setHeaderColor?.("#171f30");
+tg?.setBackgroundColor?.("#101522");
+
+const SUPABASE_URL = "https://rooubdiygeevmvgkclex.supabase.co";
 const SUPABASE_KEY = "sb_publishable_Z-8zUHJJPWTb0nZIWDxibQ_Lav_kP5_";
 
-alert("JavaScript начал запускаться");
- async function connectGameWorld() {
+const defaults = {
+  coins: 500,
+  wood: 100,
+  stone: 50,
+  food: 100,
+  gems: 0,
+  xp: 0,
+  base: 1,
+  storage: 500,
+  lastDaily: "",
+  lastEvent: "",
+  claimed: [],
+  buildings: {
+    sawmill: 0,
+    quarry: 0,
+    farm: 0,
+    warehouse: 0,
+    market: 0
+  },
+  gatherCount: 0
+};
+
+const defs = {
+  sawmill: {
+    name: "Лесопилка", ico: "🪵", cost: 100,
+    wood: 50, stone: 20, rate: 4, res: "wood"
+  },
+  quarry: {
+    name: "Каменоломня", ico: "🪨", cost: 150,
+    wood: 40, stone: 40, rate: 2, res: "stone"
+  },
+  farm: {
+    name: "Ферма", ico: "🌾", cost: 100,
+    wood: 60, stone: 15, rate: 3, res: "food"
+  },
+  warehouse: {
+    name: "Склад", ico: "📦", cost: 200,
+    wood: 80, stone: 50, rate: 0, res: "storage"
+  },
+  market: {
+    name: "Рынок", ico: "🏪", cost: 500,
+    wood: 150, stone: 100, rate: 0, res: "market"
+  }
+};
+
+const goods = {
+  wood: { label: "🪵 Дерево", buy: 8, sell: 4 },
+  stone: { label: "🪨 Камень", buy: 12, sell: 6 },
+  food: { label: "🍖 Еда", buy: 6, sell: 3 }
+};
+
+let s = structuredClone(defaults);
+let connected = false;
+let busy = false;
+
+const user = tg?.initDataUnsafe?.user;
+document.getElementById("playerName").textContent =
+  user?.first_name || "Игрок";
+document.getElementById("playerId").textContent =
+  user?.id ? "Telegram ID: " + user.id : "Открой игру через Telegram";
+
+function msg(text) {
+  const el = document.getElementById("toast");
+  el.textContent = text;
+  el.style.display = "block";
+  clearTimeout(msg.timer);
+  msg.timer = setTimeout(() => {
+    el.style.display = "none";
+  }, 2200);
+}
+
+function tab(id, button) {
+  document.querySelectorAll(".page").forEach(el =>
+    el.classList.remove("active")
+  );
+  document.getElementById(id).classList.add("active");
+
+  document.querySelectorAll(".nav button").forEach(el =>
+    el.classList.remove("active")
+  );
+  button.classList.add("active");
+}
+
+function getGameData(result) {
+  return result?.game || result;
+}
+
+function applyGame(result) {
+  const data = getGameData(result);
+  if (!data) throw new Error("Сервер не вернул данные игры");
+
+  const player = data.player || result.player || {};
+  const resources = data.resources || result.resources || {};
+  const saveRow = data.gameSave || result.gameSave || {};
+  const saved = saveRow.game_state || saveRow || {};
+
+  s = {
+    ...structuredClone(defaults),
+    ...saved,
+    coins: Number(resources.coins ?? saved.coins ?? defaults.coins),
+    wood: Number(resources.wood ?? saved.wood ?? defaults.wood),
+    stone: Number(resources.stone ?? saved.stone ?? defaults.stone),
+    food: Number(resources.food ?? saved.food ?? defaults.food),
+    gems: Number(resources.gems ?? saved.gems ?? defaults.gems),
+    storage: Number(resources.storage ?? saved.storage ?? defaults.storage),
+    xp: Number(player.experience ?? saved.xp ?? defaults.xp),
+    base: Number(player.base_level ?? saved.base ?? defaults.base),
+    gatherCount: Number(player.gather_count ?? saved.gatherCount ?? 0),
+    lastDaily: player.last_daily ?? saved.lastDaily ?? "",
+    lastEvent: player.last_event ?? saved.lastEvent ?? "",
+    claimed: saved.claimed || defaults.claimed,
+    buildings: { ...defaults.buildings, ...(saved.buildings || {}) }
+  };
+
+  const buildingRows = data.buildings || result.buildings;
+  if (Array.isArray(buildingRows)) {
+    for (const building of buildingRows) {
+      if (building.building_type in s.buildings) {
+        s.buildings[building.building_type] = Number(building.level || 0);
+      }
+    }
+  } else if (buildingRows && typeof buildingRows === "object") {
+    for (const [id, building] of Object.entries(buildingRows)) {
+      if (id in s.buildings) {
+        s.buildings[id] = Number(
+          typeof building === "object" ? building.level : building
+        );
+      }
+    }
+  }
+
+  render();
+}
+
+async function gameRequest(action, target, quantity, side) {
   if (!tg?.initData) {
-    console.log("Открой игру через Telegram");
+    throw new Error("Открой игру через Telegram");
+  }
+
+  const body = { initData: tg.initData };
+
+  if (action) {
+    body.action = action;
+    if (target !== undefined && target !== null) body.target = target;
+
+    if (side) {
+      body.quantity = { quantity: quantity || 1, side };
+    } else if (quantity !== undefined) {
+      body.quantity = quantity;
+    }
+  }
+
+  const response = await fetch(
+    `${SUPABASE_URL}/functions/v1/gameworld-api`,
+    {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        "apikey": SUPABASE_KEY
+      },
+      body: JSON.stringify(body)
+    }
+  );
+
+  let result;
+  try {
+    result = await response.json();
+  } catch {
+    throw new Error("Сервер вернул непонятный ответ");
+  }
+
+  if (!response.ok) {
+    throw new Error(result.error || "Ошибка сервера");
+  }
+
+  return result;
+}
+
+async function runAction(action, target = null, quantity = 1, side = null) {
+  if (!connected) {
+    msg("Сначала подключись к серверу");
+    return;
+  }
+
+  if (busy) return;
+  busy = true;
+
+  try {
+    const result = await gameRequest(action, target, quantity, side);
+    applyGame(result);
+    msg("Готово!");
+  } catch (error) {
+    console.error("GameWorld action:", error);
+    msg(error.message || "Не удалось выполнить действие");
+  } finally {
+    busy = false;
+  }
+}
+
+async function connectGameWorld() {
+  if (!tg?.initData) {
+    msg("Открой игру внутри Telegram");
+    document.getElementById("playerId").textContent =
+      "Открой игру через Telegram для подключения";
     return;
   }
 
   try {
-    const response = await fetch(
-      `${SUPABASE_URL}/functions/v1/gameworld-api`,
-      {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          "apikey": SUPABASE_KEY
-        },
-        body: JSON.stringify({ initData: tg.initData })
-      }
-    );
-
-    const result = await response.json();
-
-    if (!response.ok) {
-      throw new Error(result.error || "Ошибка сервера");
-    }
-
-    alert("Telegram проверен сервером! ID: " + result.user.id);
-  }  catch (error) {
-    alert("Ошибка подключения: " + error.message);
-    console.error("Ошибка подключения:", error);
+    msg("Подключаем игру к серверу...");
+    const result = await gameRequest(null);
+    applyGame(result);
+    connected = true;
+    msg("Игра подключена к серверу!");
+  } catch (error) {
+    console.error("GameWorld connection:", error);
+    msg("Ошибка подключения: " + error.message);
   }
 }
 
+function gather(resource) {
+  runAction("gather", resource);
+}
+
+function upgrade(id) {
+  runAction("upgrade", id);
+}
+
+function npcTrade(resource, side) {
+  const input = document.getElementById("qty-" + resource);
+  const quantity = Math.max(
+    1,
+    Math.min(999, Math.floor(Number(input?.value) || 1))
+  );
+  runAction("npc_trade", resource, quantity, side);
+}
+
+function daily() {
+  runAction("daily");
+}
+
+function joinEvent() {
+  runAction("join_event");
+}
+
+function claim(id) {
+  runAction("claim", id);
+}
+
+function buyStorage() {
+  runAction("buy_storage");
+}
+
+function boost() {
+  runAction("boost");
+}
+
+function cosmetic() {
+  runAction("cosmetic");
+}
+
+function resetGame() {
+  msg("Сброс облачного прогресса отключён");
+}
+
+function render() {
+  document.getElementById("coins").textContent = s.coins;
+
+  document.getElementById("resourceGrid").innerHTML = [
+    ["wood", "🪵", "Дерево"],
+    ["stone", "🪨", "Камень"],
+    ["food", "🍖", "Еда"]
+  ].map(([key, emoji, name]) =>
+    `<div class="stat">${emoji}<b>${s[key]}</b><small class="muted">${name}</small></div>`
+  ).join("");
+
+  document.getElementById("levelPill").textContent =
+    "БАЗА · УРОВЕНЬ " + s.base;
+
+  document.getElementById("baseEmoji").textContent =
+    s.base >= 5 ? "🏰" : s.base >= 3 ? "🏡" : "🏕️";
+
+  document.getElementById("baseTitle").textContent =
+    s.base === 1 ? "Первый лагерь" : "Поселение уровня " + s.base;
+
+  document.getElementById("xpBar").style.width =
+    (s.xp % 100) + "%";
+
+  document.getElementById("xpText").textContent =
+    (s.xp % 100) + " / 100 опыта";
+
+  document.getElementById("buildings").innerHTML =
+    Object.entries(defs).map(([id, d]) => {
+      const level = s.buildings[id] || 0;
+      const multiplier = Math.pow(1.65, level);
+      const coins = Math.ceil(d.cost * multiplier);
+      const wood = Math.ceil(d.wood * multiplier);
+      const stone = Math.ceil(d.stone * multiplier);
+
+      const rate = d.res === "storage"
+        ? "Лимит склада +100/ур."
+        : d.res === "market"
+          ? "Открывает торговлю NPC"
+          : "Производство: " + (d.rate * level) + " ед./ч";
+
+      return `
+        <div class="card building">
+          <div class="ico">${d.ico}</div>
+          <div class="info">
+            <b>${d.name} · ур. ${level}</b>
+            <div class="muted">${level ? rate : "Строительство"}</div>
+            <small class="muted">🪙 ${coins} · 🪵 ${wood} · 🪨 ${stone}</small>
+          </div>
+          <button onclick="upgrade('${id}')" ${!connected || busy ? "disabled" : ""}>
+            ${level ? "Улучшить" : "Построить"}
+          </button>
+        </div>`;
+    }).join("");
+
+  document.getElementById("npcMarket").innerHTML =
+    Object.entries(goods).map(([key, good]) => `
+      <div class="row">
+        <div>
+          <b>${good.label}</b>
+          <div class="muted">Купить ${good.buy} 🪙 · Продать ${good.sell} 🪙</div>
+        </div>
+        <div>
+          <input id="qty-${key}" type="number" min="1" max="999" value="10" style="width:65px">
+          <button onclick="npcTrade('${key}','buy')" ${!connected || busy ? "disabled" : ""}>Купить</button>
+          <button class="secondary" onclick="npcTrade('${key}','sell')" ${!connected || busy ? "disabled" : ""}>Продать</button>
+        </div>
+      </div>
+    `).join("");
+
+  document.getElementById("tasksList").innerHTML = [
+    ["wood", "Собиратель", "Сделай 10 действий добычи",
+      s.gatherCount >= 10, "30 🪙"],
+    ["build", "Первый строитель", "Построй или улучши здание",
+      Object.values(s.buildings).some(x => x >= 1), "60 🪙 + 1 💎"],
+    ["xp", "Путь выжившего", "Набери 50 опыта",
+      s.xp >= 50, "30 🪙"]
+  ].map(([id, name, description, ready, reward]) => `
+    <div class="card">
+      <b>${name}</b>
+      <p class="muted">${description}</p>
+      <div class="row">
+        <span>${reward}</span>
+        <button
+          ${!ready || s.claimed.includes(id) || !connected ? "disabled" : ""}
+          onclick="claim('${id}')">
+          ${s.claimed.includes(id) ? "Получено" : "Забрать"}
+        </button>
+      </div>
+    </div>
+  `).join("");
+
+  const today = new Date().toISOString().slice(0, 10);
+  const dailyAvailable = s.lastDaily !== today;
+
+  document.getElementById("dailyBtn").disabled =
+    !dailyAvailable || !connected || busy;
+
+  document.getElementById("dailyBtn").textContent =
+    dailyAvailable ? "Забрать 50 🪙 + 1 💎" : "Уже получено сегодня";
+
+  document.getElementById("dailyInfo").textContent =
+    dailyAvailable
+      ? "Ежедневно: 50 монет, 1 жетон и 10 опыта."
+      : "Возвращайся завтра.";
+
+  document.getElementById("eventBtn").disabled =
+    s.lastEvent === today || !connected || busy;
+
+  document.getElementById("eventStatus").textContent =
+    s.lastEvent === today
+      ? "Сегодня ты уже участвовал в событии."
+      : "Событие доступно один раз в сутки.";
+
+  document.getElementById("xp").textContent = s.xp;
+  document.getElementById("baseLevel").textContent = s.base;
+  document.getElementById("gems").textContent = s.gems;
+  document.getElementById("profileCoins").textContent = s.coins;
+
+  document.getElementById("profileLevel").textContent =
+    "Уровень " + (1 + Math.floor(s.xp / 100));
+
+  document.querySelectorAll(
+    '#base button, #profile button'
+  ).forEach(button => {
+    if (!button.closest(".nav")) {
+      button.disabled = !connected || busy;
+    }
+  });
+}
+
+render();
 connectGameWorld();
-const defaults={coins:500,wood:100,stone:50,food:100,gems:0,xp:0,base:1,storage:500,lastDaily:"",lastEvent:"",claimed:[],buildings:{sawmill:0,quarry:0,farm:0,warehouse:0,market:0},lastTick:Date.now(),gatherCount:0};
-let s;try{s={...defaults,...JSON.parse(localStorage.getItem("gwEconomyV1")||"{}")};s.buildings={...defaults.buildings,...(s.buildings||{})};s.claimed=s.claimed||[]}catch(e){s=structuredClone(defaults)}
-const defs={sawmill:{name:"Лесопилка",ico:"🪵",cost:100,wood:50,stone:20,rate:4,res:"wood"},quarry:{name:"Каменоломня",ico:"🪨",cost:150,wood:40,stone:40,rate:2,res:"stone"},farm:{name:"Ферма",ico:"🌾",cost:100,wood:60,stone:15,rate:3,res:"food"},warehouse:{name:"Склад",ico:"📦",cost:200,wood:80,stone:50,rate:0,res:"storage"},market:{name:"Рынок",ico:"🏪",cost:500,wood:150,stone:100,rate:0,res:"market"}};
-const goods={wood:{label:"🪵 Дерево",buy:8,sell:4},stone:{label:"🪨 Камень",buy:12,sell:6},food:{label:"🍖 Еда",buy:6,sell:3}};
-const user=tg?.initDataUnsafe?.user;document.getElementById("playerName").textContent=user?.first_name||"Игрок";document.getElementById("playerId").textContent=user?.id?"Telegram ID: "+user.id:"Открой игру через Telegram для профиля";
-function save(){localStorage.setItem("gwEconomyV1",JSON.stringify(s));render()}
-function msg(t){let e=document.getElementById("toast");e.textContent=t;e.style.display="block";setTimeout(()=>e.style.display="none",1800)}
-function tab(id,b){document.querySelectorAll(".page").forEach(x=>x.classList.remove("active"));document.getElementById(id).classList.add("active");document.querySelectorAll(".nav button").forEach(x=>x.classList.remove("active"));b.classList.add("active")}
-function addRes(k,n){let cap=s.storage+(s.buildings.warehouse*100);let accepted=Math.min(n,Math.max(0,cap-s[k]));s[k]+=accepted;return accepted}
-function gather(k){let n={wood:5,stone:3,food:4}[k];let got=addRes(k,n);if(!got)return msg("Склад заполнен — улучшите склад.");s.xp+=2;s.gatherCount++;save();msg("Получено: +"+got)}
-function upgrade(id){let d=defs[id],lv=s.buildings[id];let mult=Math.pow(1.65,lv);let c=Math.ceil(d.cost*mult),w=Math.ceil(d.wood*mult),st=Math.ceil(d.stone*mult);if(s.coins<c||s.wood<w||s.stone<st)return msg("Не хватает ресурсов.");s.coins-=c;s.wood-=w;s.stone-=st;s.buildings[id]++;s.xp+=20;save();msg(d.name+" улучшена!")}
-function tick(){let now=Date.now(),hours=Math.min(12,Math.max(0,(now-(s.lastTick||now))/3600000));if(hours>0){for(let [id,d] of Object.entries(defs)){let lv=s.buildings[id]||0;if(lv&&d.res!=="storage"&&d.res!=="market")addRes(d.res,Math.floor(d.rate*lv*hours))}s.lastTick=now;localStorage.setItem("gwEconomyV1",JSON.stringify(s))}}
-function npcTrade(k,side){let input=document.getElementById("qty-"+k),q=Math.max(1,Math.min(999,Math.floor(Number(input.value)||1))),g=goods[k];if(side==="buy"){let cost=q*g.buy;if(s.coins<cost)return msg("Не хватает монет.");if(addRes(k,q)<q)return msg("Не хватает места на складе.");s.coins-=cost}else{if(s[k]<q)return msg("Недостаточно ресурса.");s[k]-=q;s.coins+=q*g.sell}save()}
-function daily(){let day=new Date().toISOString().slice(0,10);if(s.lastDaily===day)return msg("Награда уже получена.");s.lastDaily=day;s.coins+=50;s.gems+=1;s.xp+=10;save();msg("Получено 50 монет и 1 жетон!")}
-function joinEvent(){let day=new Date().toISOString().slice(0,10);if(s.lastEvent===day)return msg("Сегодня уже участвовали.");if(s.food<20)return msg("Нужно 20 еды.");s.food-=20;s.coins+=45;s.xp+=25;s.lastEvent=day;save();document.getElementById("eventStatus").textContent="Участие завершено! Награда: 45 монет и 25 опыта."}
-function claim(id){if(s.claimed.includes(id))return;let ready=id==="wood"?s.gatherCount>=10:id==="build"?Object.values(s.buildings).some(x=>x>=1):s.xp>=50;if(!ready)return msg("Задание ещё не выполнено.");s.claimed.push(id);s.coins+=id==="build"?60:30;s.gems+=id==="build"?1:0;save()}
-function buyStorage(){if(s.gems<25)return msg("Не хватает жетонов.");s.gems-=25;s.storage+=100;save();msg("Склад расширен.")}
-function boost(){if(s.gems<15)return msg("Не хватает жетонов.");s.gems-=15;for(let [id,d] of Object.entries(defs)){let lv=s.buildings[id]||0;if(lv&&d.res!=="storage"&&d.res!=="market")addRes(d.res,d.rate*lv)}save();msg("Получен бонус производства.")}
-function cosmetic(){if(s.gems<10)return msg("Не хватает жетонов.");s.gems-=10;msg("Косметический значок открыт!")}
-function resetGame(){if(confirm("Удалить весь локальный прогресс?")){localStorage.removeItem("gwEconomyV1");location.reload()}}
-function render(){tick();document.getElementById("coins").textContent=s.coins;document.getElementById("resourceGrid").innerHTML=[["wood","🪵","Дерево"],["stone","🪨","Камень"],["food","🍖","Еда"]].map(([k,i,n])=>`<div class="stat">${i}<b>${s[k]}</b><small class="muted">${n}</small></div>`).join("");let total=Object.values(s.buildings).reduce((a,b)=>a+b,0);document.getElementById("levelPill").textContent="БАЗА · УРОВЕНЬ "+s.base;document.getElementById("baseEmoji").textContent=s.base>=5?"🏰":s.base>=3?"🏡":"🏕️";document.getElementById("baseTitle").textContent=s.base===1?"Первый лагерь":"Поселение уровня "+s.base;document.getElementById("xpBar").style.width=(s.xp%100)+"%";document.getElementById("xpText").textContent=(s.xp%100)+" / 100 опыта";document.getElementById("buildings").innerHTML=Object.entries(defs).map(([id,d])=>{let lv=s.buildings[id],m=Math.pow(1.65,lv),c=Math.ceil(d.cost*m),w=Math.ceil(d.wood*m),st=Math.ceil(d.stone*m);let rate=d.res==="storage"?"Лимит склада +100/ур.":d.res==="market"?"Открывает торговлю NPC":"Производство: "+(d.rate*lv)+" ед./ч";return `<div class="card building"><div class="ico">${d.ico}</div><div class="info"><b>${d.name} · ур. ${lv}</b><div class="muted">${lv?rate:"Строительство"} </div><small class="muted">🪙 ${c} · 🪵 ${w} · 🪨 ${st}</small></div><button onclick="upgrade('${id}')">${lv?"Улучшить":"Построить"}</button></div>`}).join("");document.getElementById("npcMarket").innerHTML=Object.entries(goods).map(([k,g])=>`<div class="row"><div><b>${g.label}</b><div class="muted">Купить ${g.buy} 🪙 · Продать ${g.sell} 🪙</div></div><div><input id="qty-${k}" type="number" min="1" max="999" value="10" style="width:65px"><button onclick="npcTrade('${k}','buy')">Купить</button><button class="secondary" onclick="npcTrade('${k}','sell')">Продать</button></div></div>`).join("");document.getElementById("tasksList").innerHTML=[["wood","Собиратель","Сделай 10 действий добычи",s.gatherCount>=10,"30 🪙"],["build","Первый строитель","Построй или улучши здание",Object.values(s.buildings).some(x=>x>=1),"60 🪙 + 1 💎"],["xp","Путь выжившего","Набери 50 опыта",s.xp>=50,"30 🪙"]].map(([id,n,desc,ready,reward])=>`<div class="card"><b>${n}</b><p class="muted">${desc}</p><div class="row"><span>${reward}</span><button ${!ready||s.claimed.includes(id)?"disabled":""} onclick="claim('${id}')">${s.claimed.includes(id)?"Получено":"Забрать"}</button></div></div>`).join("");let today=new Date().toISOString().slice(0,10),available=s.lastDaily!==today;document.getElementById("dailyBtn").disabled=!available;document.getElementById("dailyBtn").textContent=available?"Забрать 50 🪙 + 1 💎":"Уже получено сегодня";document.getElementById("dailyInfo").textContent=available?"Ежедневно: 50 монет, 1 жетон и 10 опыта.":"Возвращайся завтра.";document.getElementById("eventBtn").disabled=s.lastEvent===today;document.getElementById("xp").textContent=s.xp;document.getElementById("baseLevel").textContent=s.base;document.getElementById("gems").textContent=s.gems;document.getElementById("profileCoins").textContent=s.coins;document.getElementById("profileLevel").textContent="Уровень "+(1+Math.floor(s.xp/100))}
-alert("Игровой скрипт запущен");
-render();document.addEventListener("visibilitychange",()=>{if(!document.hidden){tick();render()}});setInterval(()=>{tick();render()},60000);
+
 </script></body></html>
