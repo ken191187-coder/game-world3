@@ -22,7 +22,36 @@
  <h2>🏗️ Постройки</h2><div id="buildings"></div>
 </section>
 <section id="market" class="page"><h2>🏪 Рынок NPC</h2><div class="card"><p class="muted">Покупай нужное и продавай излишки. Цены указаны за 1 единицу.</p><div id="npcMarket"></div></div>
-<h2>🤝 Торговля игроков</h2><div class="card"><p>Игроки смогут создавать объявления и покупать товары друг у друга.</p><span class="pill">Подготовлено для серверного рынка</span><p class="notice">В этой демоверсии межигровые сделки отключены: для реальной торговли нужен общий сервер, база данных и проверка Telegram-пользователей. Локальный браузер не может безопасно передавать сделки другим игрокам.</p></div></section>
+<h2>🤝 Торговля игроков</h2>
+<div class="card">
+  <b>📦 Создать объявление</b>
+  <p class="muted">Выбери ресурс, количество и общую цену за всё объявление.</p>
+  <div class="row">
+    <label for="marketResource">Ресурс</label>
+    <select id="marketResource">
+      <option value="wood">🪵 Дерево</option>
+      <option value="stone">🪨 Камень</option>
+      <option value="food">🍎 Еда</option>
+    </select>
+  </div>
+  <div class="row">
+    <label for="marketQuantity">Количество</label>
+    <input id="marketQuantity" type="number" min="1" max="100000" value="10" style="width:120px">
+  </div>
+  <div class="row">
+    <label for="marketPrice">Цена за всё (🪙)</label>
+    <input id="marketPrice" type="number" min="1" max="100000000" value="50" style="width:120px">
+  </div>
+  <button class="full" id="createOfferBtn" onclick="createMarketOffer()">Выставить на рынок</button>
+  <p class="notice">Выставленный ресурс сразу списывается со склада. Если отменить объявление, ресурс вернётся.</p>
+</div>
+<div class="card">
+  <div class="row">
+    <b>🛒 Объявления игроков</b>
+    <button class="secondary" onclick="loadMarket()">Обновить</button>
+  </div>
+  <div id="playerMarketList"><p class="muted">Загружаем объявления...</p></div>
+</div></section>
 <section id="events" class="page"><h2>⚔️ Соревнования и события</h2><div class="card"><b>🏁 Испытание собирателей</b><p class="muted">Потрать 20 еды на участие. Получи опыт и монеты за результат.</p><div class="row"><span>Взнос: 20 🍖</span><button id="eventBtn" onclick="joinEvent()">Участвовать</button></div><p class="notice" id="eventStatus">Событие доступно один раз в сутки. Соревнование не отнимает ресурсы у других игроков.</p></div>
 <div class="card"><b>🛡️ Мирные союзы</b><p class="muted">Совместные задания и командные цели появятся после подключения общего сервера.</p></div></section>
 <section id="tasks" class="page"><h2>📜 Задания</h2><div id="tasksList"></div><div class="card"><b>🎁 Ежедневный бонус</b><p class="muted">Получай монеты и премиальные жетоны за регулярную игру.</p><button class="full" id="dailyBtn" onclick="daily()">Забрать ежедневную награду</button><p class="notice" id="dailyInfo"></p></div></section>
@@ -97,6 +126,9 @@ const goods = {
 let s = structuredClone(defaults);
 let connected = false;
 let busy = false;
+let marketBusy = false;
+let currentPlayerId = null;
+let marketOffers = [];
 
 const user = tg?.initDataUnsafe?.user;
 document.getElementById("playerName").textContent =
@@ -124,6 +156,7 @@ function tab(id, button) {
     el.classList.remove("active")
   );
   button.classList.add("active");
+  if (id === "market" && connected) loadMarket();
 }
 
 function getGameData(result) {
@@ -135,6 +168,7 @@ function applyGame(result) {
   if (!data) throw new Error("Сервер не вернул данные игры");
 
   const player = data.player || result.player || {};
+  if (player.id) currentPlayerId = player.id;
   const resources = data.resources || result.resources || {};
   const saveRow = data.gameSave || result.gameSave || {};
   const saved = saveRow.game_state || saveRow || {};
@@ -256,9 +290,199 @@ async function connectGameWorld() {
     applyGame(result);
     connected = true;
     msg("Игра подключена к серверу!");
+    if (document.getElementById("market").classList.contains("active")) {
+      loadMarket();
+    }
+    renderMarketOffers();
   } catch (error) {
     console.error("GameWorld connection:", error);
     msg("Ошибка подключения: " + error.message);
+  }
+}
+
+async function marketRequest(marketAction, payload = {}) {
+  if (!tg?.initData) {
+    throw new Error("Открой игру через Telegram");
+  }
+
+  const response = await fetch(
+    `${SUPABASE_URL}/functions/v1/gameworld-api`,
+    {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        "apikey": SUPABASE_KEY
+      },
+      body: JSON.stringify({
+        initData: tg.initData,
+        marketAction,
+        ...payload
+      })
+    }
+  );
+
+  let result;
+  try {
+    result = await response.json();
+  } catch {
+    throw new Error("Сервер рынка вернул непонятный ответ");
+  }
+
+  if (!response.ok) {
+    throw new Error(result.error || "Ошибка рынка");
+  }
+
+  return result.market;
+}
+
+function marketResourceName(resource) {
+  return ({
+    wood: "🪵 Дерево",
+    stone: "🪨 Камень",
+    food: "🍎 Еда"
+  })[resource] || "Неизвестный ресурс";
+}
+
+function renderMarketOffers() {
+  const container = document.getElementById("playerMarketList");
+  container.replaceChildren();
+
+  if (!marketOffers.length) {
+    const empty = document.createElement("p");
+    empty.className = "muted";
+    empty.textContent = "Пока нет открытых объявлений. Можно создать первое!";
+    container.appendChild(empty);
+    return;
+  }
+
+  for (const offer of marketOffers) {
+    const card = document.createElement("div");
+    card.className = "row";
+    card.style.alignItems = "center";
+
+    const info = document.createElement("div");
+    info.style.flex = "1";
+
+    const title = document.createElement("b");
+    title.textContent = marketResourceName(offer.resource);
+    info.appendChild(title);
+
+    const details = document.createElement("div");
+    details.className = "muted";
+    details.textContent =
+      `${Number(offer.quantity)} шт. · ${Number(offer.price)} 🪙 за всё`;
+    info.appendChild(details);
+
+    const action = document.createElement("button");
+    const isMine = currentPlayerId &&
+      String(offer.seller_id) === String(currentPlayerId);
+
+    if (isMine) {
+      action.className = "secondary";
+      action.textContent = "Отменить";
+      action.addEventListener("click", () => cancelMarketOffer(offer.id));
+    } else {
+      action.textContent = "Купить";
+      action.addEventListener("click", () => buyMarketOffer(offer.id));
+    }
+
+    action.disabled = !connected || marketBusy || busy;
+    card.append(info, action);
+    container.appendChild(card);
+  }
+}
+
+async function loadMarket() {
+  if (!connected) {
+    msg("Сначала подключись к серверу");
+    return;
+  }
+  if (marketBusy) return;
+
+  marketBusy = true;
+  const container = document.getElementById("playerMarketList");
+  container.textContent = "Загружаем объявления...";
+  try {
+    const result = await marketRequest("list");
+    marketOffers = Array.isArray(result)
+      ? result
+      : Array.isArray(result?.offers)
+        ? result.offers
+        : [];
+    renderMarketOffers();
+  } catch (error) {
+    console.error("GameWorld market list:", error);
+    container.textContent = error.message || "Не удалось загрузить рынок";
+  } finally {
+    marketBusy = false;
+  }
+}
+
+async function createMarketOffer() {
+  if (!connected || marketBusy || busy) {
+    msg("Подожди завершения текущего действия");
+    return;
+  }
+
+  const resource = document.getElementById("marketResource").value;
+  const quantity = Number(document.getElementById("marketQuantity").value);
+  const price = Number(document.getElementById("marketPrice").value);
+
+  if (!["wood", "stone", "food"].includes(resource) ||
+      !Number.isSafeInteger(quantity) || quantity < 1 ||
+      !Number.isSafeInteger(price) || price < 1) {
+    msg("Проверь количество и цену");
+    return;
+  }
+
+  marketBusy = true;
+  try {
+    await marketRequest("create", { resource, quantity, price });
+    const updatedGame = await gameRequest(null);
+    applyGame(updatedGame);
+    msg("Объявление выставлено!");
+  } catch (error) {
+    console.error("GameWorld market create:", error);
+    msg(error.message || "Не удалось создать объявление");
+  } finally {
+    marketBusy = false;
+    await loadMarket();
+  }
+}
+
+async function buyMarketOffer(offerId) {
+  if (!connected || marketBusy || busy) return;
+
+  marketBusy = true;
+  try {
+    await marketRequest("buy", { offerId });
+    const updatedGame = await gameRequest(null);
+    applyGame(updatedGame);
+    msg("Покупка прошла успешно!");
+  } catch (error) {
+    console.error("GameWorld market buy:", error);
+    msg(error.message || "Не удалось купить объявление");
+  } finally {
+    marketBusy = false;
+    await loadMarket();
+  }
+}
+
+async function cancelMarketOffer(offerId) {
+  if (!connected || marketBusy || busy) return;
+
+  marketBusy = true;
+  try {
+    await marketRequest("cancel", { offerId });
+    const updatedGame = await gameRequest(null);
+    applyGame(updatedGame);
+    msg("Объявление отменено, ресурс возвращён");
+  } catch (error) {
+    console.error("GameWorld market cancel:", error);
+    msg(error.message || "Не удалось отменить объявление");
+  } finally {
+    marketBusy = false;
+    await loadMarket();
   }
 }
 
@@ -424,6 +648,11 @@ function render() {
   document.getElementById("baseLevel").textContent = s.base;
   document.getElementById("gems").textContent = s.gems;
   document.getElementById("profileCoins").textContent = s.coins;
+
+  const createOfferBtn = document.getElementById("createOfferBtn");
+  if (createOfferBtn) {
+    createOfferBtn.disabled = !connected || busy || marketBusy;
+  }
 
   document.getElementById("profileLevel").textContent =
     "Уровень " + (1 + Math.floor(s.xp / 100));
