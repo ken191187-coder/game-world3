@@ -1057,11 +1057,9 @@ function render() {
 
   /* BUTTON STATES */
 
-  document.querySelectorAll("#base button,#profile button").forEach(button => {
-    if(button.id !== "retryConnection") {
-      button.disabled = busy || marketBusy;
-    }
-  });
+ document.querySelectorAll("#base button,#profile button").forEach(button => {
+  button.disabled = !connected || busy || marketBusy;
+});
 
   renderMarketOffers();
 }
