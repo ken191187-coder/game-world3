@@ -338,6 +338,8 @@ let busy = false;
 let marketBusy = false;
 let currentPlayerId = null;
 let marketOffers = [];
+  const BOT_USERNAME = "GameWorld_Survival_Bot";
+let referralData = null;
 
 const user = tg?.initDataUnsafe?.user;
 
@@ -366,7 +368,115 @@ function setConnection(text,retry=false) {
   document.getElementById("retryConnection").hidden = !retry;
 }
 
-/* RESPONSE HANDLING */
+
+function getReferralLink() {
+  const code = referralData?.code;
+
+  if (
+    typeof code !== "string" ||
+    !/^[A-Z0-9_-]{1,64}$/.test(code)
+  ) {
+    return "";
+  }
+
+  return `https://t.me/${BOT_USERNAME}?startapp=${encodeURIComponent(code)}`;
+}
+
+function renderReferral() {
+  const invited = Number(referralData?.invited || 0);
+
+  const goals = [3, 5, 10, 20, 50];
+  const nextGoal = goals.find(goal => goal > invited);
+
+  const previousGoal =
+    goals.filter(goal => goal <= invited).pop() || 0;
+
+  const progress = nextGoal
+    ? ((invited - previousGoal) / (nextGoal - previousGoal)) * 100
+    : 100;
+
+  const rewards = {
+    3: "1 💎",
+    5: "30 🪙 + 2 💎",
+    10: "10 💎",
+    20: "250 🪙 + 10 💎",
+    50: "700 🪙 + 25 💎"
+  };
+
+  document.getElementById("referralCount").textContent = invited;
+
+  document.getElementById("referralGems").textContent =
+    Number(referralData?.reward_gems || 0) + " 💎";
+
+  document.getElementById("referralCoins").textContent =
+    Number(referralData?.reward_coins || 0) + " 🪙";
+
+  document.getElementById("referralProgress").style.width =
+    progress + "%";
+
+  document.getElementById("referralNext").textContent =
+    nextGoal
+      ? `До награды ${rewards[nextGoal]} осталось ${nextGoal - invited} приглашений.`
+      : "Все основные цели достигнуты!";
+
+  const link = getReferralLink();
+
+  document.getElementById("referralLink").value =
+    link || "Ссылка появится после подключения";
+
+  document.getElementById("shareReferralBtn").disabled =
+    !connected || !link || busy || marketBusy;
+
+  document.getElementById("copyReferralBtn").disabled =
+    !connected || !link || busy || marketBusy;
+}
+
+function shareReferral() {
+  const link = getReferralLink();
+
+  if (!link) {
+    msg("Ссылка ещё не загружена");
+    return;
+  }
+
+  const shareUrl =
+    "https://t.me/share/url?url=" +
+    encodeURIComponent(link) +
+    "&text=" +
+    encodeURIComponent("Присоединяйся ко мне в Game World! 🌍");
+
+  if (tg?.openTelegramLink) {
+    tg.openTelegramLink(shareUrl);
+  } else {
+    window.open(shareUrl, "_blank");
+  }
+}
+
+async function copyReferralLink() {
+  const link = getReferralLink();
+
+  if (!link) {
+    msg("Ссылка ещё не загружена");
+    return;
+  }
+
+  try {
+    await navigator.clipboard.writeText(link);
+    msg("Ссылка скопирована!");
+  } catch {
+    const field = document.getElementById("referralLink");
+    field.focus();
+    field.select();
+
+    if (document.execCommand("copy")) {
+      msg("Ссылка скопирована!");
+    } else {
+      msg("Скопируй выделенную ссылку вручную");
+    }
+  }
+}
+
+  /* RESPONSE HANDLING */
 
 async function readResponse(response) {
   const text = await response.text();
@@ -485,7 +595,11 @@ function getGameData(result) {
 
 function applyGame(result) {
   const data = getGameData(result);
+  const referral = result?.referral || data?.referral;
 
+  if (referral && typeof referral === "object") {
+    referralData = referral;
+  }
   if(!data) {
     throw new Error("Сервер не вернул данные игры");
   }
@@ -801,6 +915,7 @@ async function loadMarket() {
   if(!connected || marketBusy || busy) return;
 
   marketBusy = true;
+ renderReferral();
   renderMarketOffers();
 
   try {
@@ -1115,9 +1230,14 @@ function render() {
 
 /* START */
 
+document.getElementById("shareReferralBtn")
+  ?.addEventListener("click", shareReferral);
+
+document.getElementById("copyReferralBtn")
+  ?.addEventListener("click", copyReferralLink);
+
 render();
 connectGameWorld();
-
 </script>
 </body>
 </html>
