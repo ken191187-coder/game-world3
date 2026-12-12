@@ -614,11 +614,12 @@ function render() {
 
   document.getElementById("createOfferBtn").disabled=!connected||busy||marketBusy;
 
-  document.querySelectorAll("#base button,#profile button").forEach(button=>{
-    if(!button.closest(".nav")&&button.id!=="retryConnection") {
-      button.disabled=!connected||busy;
-    }
-  });
+document.querySelectorAll("#base button,#profile button").forEach(button=>{
+  if(button.id !== "retryConnection") {
+    button.disabled = busy;
+  }
+});
+  
 
   renderMarketOffers();
 }
