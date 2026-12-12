@@ -286,6 +286,130 @@ async function connectGameWorld() {
 
   try {
     msg("Подключаем игру к серверу...");
+
+    const result = await gameRequest(null);
+    applyGame(result);
+
+    connected = true;
+
+    // Обновляем кнопки после подключения
+    render();
+
+    msg("Игра подключена к серверу!");
+
+    if (document.getElementById("market").classList.contains("active")) {
+      loadMarket();
+    }
+
+    renderMarketOffers();
+
+  } catch (error) {
+    console.error("GameWorld connection:", error);
+    msg("Ошибка подключения: " + error.message);
+  }
+} {
+  if (!tg?.initData) {
+    msg("Открой игру внутри Telegram");
+    document.getElementById("playerId").textContent =
+      "Открой игру через Telegram для подключения";
+    return;
+  }
+
+  try {
+    msg("Подключаем игру к серверу...");
+
+    const result = await gameRequest(null);
+    applyGame(result);
+
+    connected = true;
+
+    // Обновляем интерфейс после подключения
+    render();
+
+    msg("Игра подключена к серверу!");
+
+    if (document.getElementById("market").classList.contains("active")) {
+      loadMarket();
+    }
+
+    renderMarketOffers();
+
+  } catch (error) {
+    console.error("GameWorld connection:", error);
+    msg("Ошибка подключения: " + error.message);
+  }
+} {
+  if (!tg?.initData) {
+    msg("Открой игру внутри Telegram");
+    document.getElementById("playerId").textContent =
+      "Открой игру через Telegram для подключения";
+    return;
+  }
+
+  try {
+    msg("Подключаем игру к серверу...");
+
+    const result = await gameRequest(null);
+    applyGame(result);
+
+    connected = true;
+
+    // Обновляем интерфейс после подключения
+    render();
+
+    msg("Игра подключена к серверу!");
+
+    if (document.getElementById("market").classList.contains("active")) {
+      loadMarket();
+    }
+
+    renderMarketOffers();
+
+  } catch (error) {
+    console.error("GameWorld connection:", error);
+    msg("Ошибка подключения: " + error.message);
+  }
+} {
+  if (!tg?.initData) {
+    msg("Открой игру внутри Telegram");
+    document.getElementById("playerId").textContent =
+      "Открой игру через Telegram для подключения";
+    return;
+  }
+
+  try {
+    msg("Подключаем игру к серверу...");
+
+    const result = await gameRequest(null);
+    applyGame(result);
+
+    connected = true;
+
+    // Обновляем интерфейс после подключения
+    render();
+
+    msg("Игра подключена к серверу!");
+
+    if (document.getElementById("market").classList.contains("active")) {
+      loadMarket();
+    }
+
+    renderMarketOffers();
+
+  } catch (error) {
+    console.error("GameWorld connection:", error);
+    msg("Ошибка подключения: " + error.message);
+  }
+} {
+  if (!tg?.initData) {
+    msg("Открой игру внутри Telegram");
+    document.getElementById("playerId").textContent =
+      "Открой игру через Telegram для подключения";
+    return;
+  }
+
+  try {
+    msg("Подключаем игру к серверу...");
     const result = await gameRequest(null);
     applyGame(result);
     connected = true;
