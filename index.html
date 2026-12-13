@@ -1,5 +1,3 @@
-
-
 <!doctype html>
 <html lang="ru">
 <head>
@@ -39,7 +37,7 @@ button.secondary{background:#34445e;color:white}
 button:disabled{opacity:.4;cursor:not-allowed}
 .full{width:100%;margin-top:9px}
 .nav{position:fixed;bottom:0;left:0;right:0;background:#171f30;border-top:1px solid var(--line);display:flex;justify-content:space-around;padding:8px 2px max(8px,env(safe-area-inset-bottom));z-index:5}
-.nav button{background:transparent;color:var(--muted);padding:6px 2px;flex:1;font-size:11px}
+.nav button{background:transparent;color:var(--muted);padding:6px 2px;flex:1;font-size:10px}
 .nav button.active{color:var(--gold)}
 .nav span{display:block;font-size:19px;margin-bottom:3px}
 .pill{display:inline-block;background:#31435a;border-radius:20px;padding:5px 9px;font-size:11px;color:#cbd6e6}
@@ -56,6 +54,21 @@ input,select{background:#111a29;border:1px solid var(--line);color:white;border-
 .danger{color:#ffb1a9}
 .case-emoji{font-size:58px;text-align:center;margin:15px 0}
 .case-reward{font-size:17px;text-align:center;font-weight:bold;color:var(--gold);margin-top:12px}
+
+/* SHOP */
+.shop-card{
+  background:linear-gradient(145deg,#263a53,#1b2639);
+  border:1px solid var(--line);
+  border-radius:16px;
+  padding:16px;
+  margin:12px 0;
+}
+.shop-icon{font-size:42px;text-align:center;margin:8px}
+.shop-card h3{text-align:center;margin:8px 0}
+.shop-price{text-align:center;color:var(--gold);font-weight:bold;font-size:18px;margin:12px}
+.shop-note{text-align:center;color:var(--muted);font-size:12px;line-height:1.5}
+.vip-active{color:#80c995;font-weight:bold}
+.vip-inactive{color:var(--muted);font-weight:bold}
 </style>
 </head>
 
@@ -142,6 +155,60 @@ input,select{background:#111a29;border:1px solid var(--line);color:white;border-
 </div>
 <div id="playerMarketList"><p class="muted">Загружаем объявления...</p></div>
 </div>
+</section>
+
+<!-- SHOP -->
+<section id="shop" class="page">
+<h2>🛍️ Магазин Game World</h2>
+
+<div class="card">
+<b>👑 Статус VIP</b>
+<p id="shopVipStatus" class="vip-inactive">VIP пока не активен.</p>
+<p id="shopVipUntil" class="muted">
+VIP можно будет активировать после подключения системы покупок.
+</p>
+</div>
+
+<div class="shop-card">
+<div class="shop-icon">💎</div>
+<h3>100 гемов</h3>
+<p class="muted" style="text-align:center">
+Премиальная игровая валюта.
+</p>
+<div class="shop-price">50 ⭐</div>
+<button class="full" onclick="buyDemoProduct('gems_100')">
+Купить 100 гемов
+</button>
+</div>
+
+<div class="shop-card">
+<div class="shop-icon">💎💎</div>
+<h3>300 гемов</h3>
+<p class="muted" style="text-align:center">
+Набор из 300 премиальных гемов.
+</p>
+<div class="shop-price">120 ⭐</div>
+<button class="full" onclick="buyDemoProduct('gems_300')">
+Купить 300 гемов
+</button>
+</div>
+
+<div class="shop-card">
+<div class="shop-icon">👑</div>
+<h3>VIP на 30 дней</h3>
+<p class="muted" style="text-align:center">
+VIP-статус на 30 дней и ежедневный бонус.
+</p>
+<div class="shop-price">200 ⭐</div>
+<button class="full" onclick="buyDemoProduct('vip_30')">
+Активировать VIP
+</button>
+</div>
+
+<p class="shop-note">
+Это демонстрационный магазин. Покупки за Telegram Stars пока отключены.
+Кнопки не списывают деньги, не начисляют гемы и не активируют VIP.
+</p>
 </section>
 
 <section id="events" class="page">
@@ -249,6 +316,7 @@ input,select{background:#111a29;border:1px solid var(--line);color:white;border-
 <nav class="nav">
 <button class="active" onclick="tab('base',this)"><span>🏕️</span>База</button>
 <button onclick="tab('market',this)"><span>🏪</span>Рынок</button>
+<button onclick="tab('shop',this)"><span>🛍️</span>Магазин</button>
 <button onclick="tab('events',this)"><span>⚔️</span>События</button>
 <button onclick="tab('tasks',this)"><span>📜</span>Задания</button>
 <button onclick="tab('profile',this)"><span>👤</span>Профиль</button>
@@ -271,7 +339,7 @@ tg?.setBackgroundColor?.("#101522");
 /* SUPABASE */
 
 const SUPABASE_URL = "https://rooubdiygeevmvgkclex.supabase.co";
-const SUPABASE_KEY = "sb_publishable_Z-8zUHJJPWTb0nZIWDxibQ_Lav_kP5_";
+const SUPABASE_KEY = "sb_publishable_Z-8zUHJJPWTb0nZIWDxibQ_Lav_k5P5_";
 
 /* DEFAULT DATA */
 
@@ -286,6 +354,7 @@ const defaults = {
   storage:500,
   lastDaily:"",
   lastDailyCaseAt:"",
+  vipUntil:"",
   lastEvent:"",
   claimed:[],
   buildings:{
@@ -632,6 +701,7 @@ function applyGame(result) {
 
     lastDaily:player.last_daily ?? saved.lastDaily ?? "",
     lastDailyCaseAt:saved.lastDailyCaseAt ?? "",
+    vipUntil:player.vip_until ?? saved.vipUntil ?? "",
     lastEvent:player.last_event ?? saved.lastEvent ?? "",
 
     claimed:Array.isArray(saved.claimed) ? saved.claimed : [],
@@ -681,6 +751,51 @@ function tab(id,button) {
   if(id === "market" && connected) {
     loadMarket();
   }
+
+  if(id === "shop") {
+    renderShop();
+  }
+}
+
+/* SHOP */
+
+function buyDemoProduct(productId) {
+  const products = {
+    gems_100:"100 гемов",
+    gems_300:"300 гемов",
+    vip_30:"VIP на 30 дней"
+  };
+
+  if (!products[productId]) {
+    msg("Неизвестный товар");
+    return;
+  }
+
+  msg(`${products[productId]}: покупки пока отключены.`);
+}
+
+function renderShop() {
+  const status = document.getElementById("shopVipStatus");
+  const until = document.getElementById("shopVipUntil");
+
+  if (!status || !until) return;
+
+  const timestamp = Date.parse(s.vipUntil || "");
+
+  if (!Number.isFinite(timestamp) || timestamp <= Date.now()) {
+    status.textContent = "VIP пока не активен.";
+    status.className = "vip-inactive";
+    until.textContent =
+      "VIP можно будет активировать после подключения системы покупок.";
+    return;
+  }
+
+  status.textContent = "👑 VIP активен!";
+  status.className = "vip-active";
+
+  until.textContent =
+    "Действует до: " +
+    new Date(timestamp).toLocaleString("ru-RU");
 }
 
 /* CONNECTION */
@@ -1301,6 +1416,7 @@ function render() {
 
   renderReferral();
   renderMarketOffers();
+  renderShop();
 }
 
 /* START */
