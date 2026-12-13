@@ -829,9 +829,12 @@ async function connectGameWorld() {
     setConnection("🟢 Игра подключена");
     msg("Игра подключена!");
 
-    if(document.getElementById("market").classList.contains("active")) {
-      loadMarket();
-    }
+   if (
+  connected &&
+  document.getElementById("market").classList.contains("active")
+) {
+  loadMarket();
+}
 
   } catch(error) {
     console.error("GameWorld connection:",error);
