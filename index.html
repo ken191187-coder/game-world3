@@ -1,4 +1,3 @@
-<!doc
 <!doctype html>
 <html lang="ru">
 <head>
@@ -62,6 +61,94 @@ input,select{background:#111a29;border:1px solid var(--line);color:white;border-
 .shop-note{text-align:center;color:var(--muted);font-size:12px;line-height:1.5}
 .vip-active{color:#80c995;font-weight:bold}
 .vip-inactive{color:var(--muted);font-weight:bold}
+
+/* ВИЗУАЛЬНЫЕ ЭТАПЫ БАЗЫ */
+.base-scene{
+  position:relative;
+  height:230px;
+  margin:16px 0 12px;
+  overflow:hidden;
+  border:1px solid rgba(255,255,255,.16);
+  border-radius:18px;
+  background:linear-gradient(180deg,#73b8d5 0%,#b5d8d0 58%,#527b55 59%,#294b39 100%);
+  box-shadow:inset 0 -25px 45px rgba(0,0,0,.2);
+  transition:background .5s ease;
+}
+.base-scene:before{
+  content:"";
+  position:absolute;
+  width:180px;height:180px;
+  border-radius:50%;
+  right:35px;top:-105px;
+  background:rgba(255,231,154,.75);
+  box-shadow:0 0 45px rgba(255,231,154,.45);
+}
+.scene-ground{
+  position:absolute;left:-5%;right:-5%;bottom:-35px;
+  height:95px;border-radius:50% 50% 0 0;
+  background:linear-gradient(180deg,#628b52,#294a35);
+}
+.scene-building{
+  position:absolute;z-index:2;
+  left:50%;bottom:42px;
+  transform:translateX(-50%);
+  font-size:86px;
+  filter:drop-shadow(0 9px 5px rgba(0,0,0,.28));
+  animation:buildingAppear .5s ease;
+}
+.scene-tree{
+  position:absolute;z-index:2;bottom:42px;
+  font-size:47px;
+  filter:drop-shadow(0 5px 3px rgba(0,0,0,.25));
+}
+.scene-tree.left{left:8%}
+.scene-tree.right{right:8%}
+.scene-decoration{
+  position:absolute;z-index:3;left:23%;bottom:38px;
+  font-size:30px;
+}
+.scene-flag{
+  position:absolute;z-index:3;right:24%;bottom:47px;
+  font-size:29px;
+}
+.scene-era{
+  position:absolute;z-index:4;left:10px;bottom:10px;
+  padding:7px 11px;border-radius:20px;
+  background:rgba(12,20,30,.72);
+  color:#fff;font-size:11px;font-weight:bold;
+  letter-spacing:1px;
+}
+.base-next{
+  color:#f4d98c;font-size:12px;margin-top:12px;
+}
+.base-scene[data-stage="settlement"]{
+  background:linear-gradient(180deg,#82c7df 0%,#d4dfbd 58%,#638e58 59%,#345b3e 100%);
+}
+.base-scene[data-stage="fortress"]{
+  background:linear-gradient(180deg,#839eb8 0%,#c2c6bd 58%,#626d60 59%,#343f3b 100%);
+}
+.base-scene[data-stage="castle"]{
+  background:linear-gradient(180deg,#526b91 0%,#a7a9c2 58%,#53566e 59%,#282d46 100%);
+}
+.base-scene[data-stage="citadel"]{
+  background:linear-gradient(180deg,#282e66 0%,#7569a9 58%,#514c80 59%,#252b4e 100%);
+}
+.base-scene[data-stage="citadel"] .scene-building{
+  filter:drop-shadow(0 0 15px rgba(255,220,120,.8));
+}
+.base-scene[data-stage="citadel"] .scene-era{
+  color:#ffe28b;
+  border:1px solid rgba(255,226,139,.55);
+}
+@keyframes buildingAppear{
+  from{opacity:.3;transform:translateX(-50%) translateY(12px) scale(.85)}
+  to{opacity:1;transform:translateX(-50%) translateY(0) scale(1)}
+}
+@media(max-width:380px){
+  .base-scene{height:200px}
+  .scene-building{font-size:72px}
+  .scene-tree{font-size:38px}
+}
 </style>
 </head>
 
@@ -83,11 +170,23 @@ input,select{background:#111a29;border:1px solid var(--line);color:white;border-
 <section id="base" class="page active">
 <div class="card hero">
 <div class="pill" id="levelPill">БАЗА · УРОВЕНЬ 1</div>
-<div class="emoji" id="baseEmoji">🏕️</div>
+
+<div class="base-scene" id="baseScene" data-stage="camp">
+  <div class="scene-ground"></div>
+  <div class="scene-tree left" id="sceneTreeLeft">🌲</div>
+  <div class="scene-tree right" id="sceneTreeRight">🌲</div>
+  <div class="scene-building" id="sceneBuilding">🏕️</div>
+  <div class="scene-decoration" id="sceneDecoration">🔥</div>
+  <div class="scene-flag" id="sceneFlag">🚩</div>
+  <div class="scene-era" id="sceneEra">ЛАГЕРЬ · УР. 1</div>
+</div>
+
+<div class="emoji" id="baseEmoji" hidden>🏕️</div>
 <b id="baseTitle">Первый лагерь</b>
-<p class="muted">Строй производство и развивай поселение.</p>
+<p class="muted">Развивай поселение, открывай новые эпохи и строй свою империю.</p>
 <div class="progress"><div class="bar" id="xpBar" style="width:0%"></div></div>
 <small class="muted" id="xpText">0 / 100 опыта</small>
+<div class="base-next" id="baseNext">Следующий этап: Поселение · уровень 4</div>
 </div>
 
 <div class="grid" id="resourceGrid"></div>
@@ -144,61 +243,30 @@ input,select{background:#111a29;border:1px solid var(--line);color:white;border-
 </div>
 </section>
 
-
 <section id="shop" class="page">
   <h2>🛍️ Магазин Game World</h2>
-
   <div class="card">
     <b>👑 Статус VIP</b>
-    <p id="shopVipStatus" class="vip-inactive">
-      VIP пока не активен.
-    </p>
-    <p id="shopVipUntil" class="muted">
-      Проверяем статус...
-    </p>
+    <p id="shopVipStatus" class="vip-inactive">VIP пока не активен.</p>
+    <p id="shopVipUntil" class="muted">Проверяем статус...</p>
   </div>
-
-  <div id="shopProducts">
-    <p class="muted">Загружаем товары...</p>
-  </div>
-
-  <p class="shop-note">
-    Каталог загружается с сервера.
-    Реальная оплата пока не подключена.
-  </p>
-
-  <button class="secondary full"
-    onclick="loadShopProducts()">
-    🔄 Обновить магазин
-  </button>
+  <div id="shopProducts"><p class="muted">Загружаем товары...</p></div>
+  <p class="shop-note">Каталог загружается с сервера. Реальная оплата пока не подключена.</p>
+  <button class="secondary full" onclick="loadShopProducts()">🔄 Обновить магазин</button>
 </section>
-
 
 <section id="leaderboard" class="page">
   <h2>🏆 Таблица лидеров</h2>
-
   <div class="card">
-    <button id="baseLeaderboardBtn"
-      onclick="loadLeaderboard('base')">
-      🏰 Рейтинг баз
-    </button>
-
-    <button id="profileLeaderboardBtn"
-      class="secondary"
-      onclick="loadLeaderboard('profile')">
-      👤 Рейтинг профилей
-    </button>
+    <button id="baseLeaderboardBtn" onclick="loadLeaderboard('base')">🏰 Рейтинг баз</button>
+    <button id="profileLeaderboardBtn" class="secondary" onclick="loadLeaderboard('profile')">👤 Рейтинг профилей</button>
   </div>
-
   <div class="card">
-    <div id="leaderboardTitle">
-      👤 Лучшие игроки
-    </div>
-    <div id="leaderboardList">
-      Нажми на рейтинг, чтобы загрузить игроков.
-    </div>
+    <div id="leaderboardTitle">👤 Лучшие игроки</div>
+    <div id="leaderboardList">Нажми на рейтинг, чтобы загрузить игроков.</div>
   </div>
 </section>
+
 <section id="events" class="page">
 <h2>⚔️ Соревнования и события</h2>
 <div class="card">
@@ -279,9 +347,8 @@ input,select{background:#111a29;border:1px solid var(--line);color:white;border-
 <button class="active" onclick="tab('base',this)"><span>🏕️</span>База</button>
 <button onclick="tab('market',this)"><span>🏪</span>Рынок</button>
 <button onclick="tab('shop',this)"><span>🛍️</span>Магазин</button>
-<button onclick="tab('leaderboard',this)">
-  <span>🏆</span>Рейтинг</button>
-  <button onclick="tab('events',this)"><span>⚔️</span>События</button>
+<button onclick="tab('leaderboard',this)"><span>🏆</span>Рейтинг</button>
+<button onclick="tab('events',this)"><span>⚔️</span>События</button>
 <button onclick="tab('tasks',this)"><span>📜</span>Задания</button>
 <button onclick="tab('profile',this)"><span>👤</span>Профиль</button>
 </nav>
@@ -300,8 +367,7 @@ tg?.setBackgroundColor?.("#101522");
 
 /* SUPABASE */
 const SUPABASE_URL = "https://rooubdiygeevmvgkclex.supabase.co";
-  const SHOP_API_URL =
-  `${SUPABASE_URL}/functions/v1/rapid-worker`;
+const SHOP_API_URL = `${SUPABASE_URL}/functions/v1/rapid-worker`;
 const SUPABASE_KEY = "sb_publishable_Z-8zUHJJPWTb0nZIWDxibQ_Lav_kP5_";
 
 /* DEFAULT DATA */
@@ -564,11 +630,7 @@ function tab(id,button) {
 
   if (id === "market" && connected) loadMarket();
   if (id === "shop") renderShop();
-}
-
-
-
-/* LEADERBOARD */
+}/* LEADERBOARD */
 async function loadLeaderboard(type = "profile") {
   const container = document.getElementById("leaderboardList");
   const title = document.getElementById("leaderboardTitle");
@@ -638,6 +700,7 @@ async function loadLeaderboard(type = "profile") {
       "Не удалось загрузить рейтинг: " + error.message;
   }
 }
+
 /* SHOP */
 let shopProducts = [];
 let shopLoading = false;
@@ -748,7 +811,7 @@ function renderShop() {
     const button = document.createElement("button");
     button.className = "full";
     button.textContent = "Купить";
-   button.disabled = false;
+    button.disabled = false;
     button.title = "Оплата ещё не подключена";
 
     button.addEventListener("click", () => {
@@ -760,6 +823,7 @@ function renderShop() {
   }
 }
 
+/* CONNECTION */
 async function connectGameWorld() {
   if (busy || connectionAttempt) return;
   connectionAttempt = true;
@@ -1083,6 +1147,58 @@ function renderDailyCase() {
     String(seconds).padStart(2,"0");
 
   info.textContent = `Следующий кейс через ${time}`;
+}/* BASE VISUAL */
+function renderBaseVisual() {
+  const stages = [
+    {
+      min:1,max:3,id:"camp",name:"Лагерь",
+      building:"🏕️",left:"🌲",right:"🌲",
+      decoration:"🔥",flag:"🚩"
+    },
+    {
+      min:4,max:7,id:"settlement",name:"Поселение",
+      building:"🏡",left:"🏠",right:"🌳",
+      decoration:"🪵",flag:"🚩"
+    },
+    {
+      min:8,max:12,id:"fortress",name:"Крепость",
+      building:"🏰",left:"🛡️",right:"🏰",
+      decoration:"⚒️",flag:"🚩"
+    },
+    {
+      min:13,max:17,id:"castle",name:"Замок",
+      building:"🏯",left:"🏰",right:"🏰",
+      decoration:"⚔️",flag:"🚩"
+    },
+    {
+      min:18,max:Infinity,id:"citadel",name:"Цитадель",
+      building:"🏰",left:"✨",right:"🔮",
+      decoration:"💎",flag:"👑"
+    }
+  ];
+
+  const stage =
+    stages.find(item => s.base >= item.min && s.base <= item.max) ||
+    stages[0];
+
+  document.getElementById("baseScene").dataset.stage = stage.id;
+  document.getElementById("sceneBuilding").textContent = stage.building;
+  document.getElementById("sceneTreeLeft").textContent = stage.left;
+  document.getElementById("sceneTreeRight").textContent = stage.right;
+  document.getElementById("sceneDecoration").textContent = stage.decoration;
+  document.getElementById("sceneFlag").textContent = stage.flag;
+
+  document.getElementById("sceneEra").textContent =
+    stage.name.toUpperCase() + " · УР. " + s.base;
+
+  document.getElementById("baseTitle").textContent =
+    stage.name + " · уровень " + s.base;
+
+  const nextStage = stages.find(item => item.min > s.base);
+
+  document.getElementById("baseNext").textContent = nextStage
+    ? `Следующий этап: ${nextStage.name} · уровень ${nextStage.min}`
+    : "🏆 Максимальная эпоха развития открыта!";
 }
 
 /* RENDER */
@@ -1090,18 +1206,23 @@ function render() {
   document.getElementById("coins").textContent = s.coins;
 
   document.getElementById("resourceGrid").innerHTML = [
-    ["wood","🪵","Дерево"],["stone","🪨","Камень"],["food","🍖","Еда"]
+    ["wood","🪵","Дерево"],
+    ["stone","🪨","Камень"],
+    ["food","🍖","Еда"]
   ].map(([key,emoji,name]) =>
     `<div class="stat">${emoji}<b>${s[key]}</b><small class="muted">${name}</small></div>`
   ).join("");
 
-  document.getElementById("levelPill").textContent = "БАЗА · УРОВЕНЬ " + s.base;
-  document.getElementById("baseEmoji").textContent =
-    s.base >= 5 ? "🏰" : s.base >= 3 ? "🏡" : "🏕️";
-  document.getElementById("baseTitle").textContent =
-    s.base === 1 ? "Первый лагерь" : "Поселение уровня " + s.base;
-  document.getElementById("xpBar").style.width = (s.xp%100) + "%";
-  document.getElementById("xpText").textContent = (s.xp%100) + " / 100 опыта";
+  document.getElementById("levelPill").textContent =
+    "БАЗА · УРОВЕНЬ " + s.base;
+
+  renderBaseVisual();
+
+  document.getElementById("xpBar").style.width =
+    (s.xp % 100) + "%";
+
+  document.getElementById("xpText").textContent =
+    (s.xp % 100) + " / 100 опыта";
 
   /* BUILDINGS */
   document.getElementById("buildings").innerHTML =
@@ -1169,16 +1290,21 @@ function render() {
 
   /* EVENTS */
   const today = new Date().toISOString().slice(0,10);
+
   document.getElementById("eventBtn").disabled =
     s.lastEvent === today || !connected || busy || marketBusy;
+
   document.getElementById("eventStatus").textContent =
-    s.lastEvent === today ? "Сегодня ты уже участвовал." : "Событие доступно один раз в сутки.";
+    s.lastEvent === today
+      ? "Сегодня ты уже участвовал."
+      : "Событие доступно один раз в сутки.";
 
   /* PROFILE */
   document.getElementById("xp").textContent = s.xp;
   document.getElementById("baseLevel").textContent = s.base;
   document.getElementById("gems").textContent = s.gems;
   document.getElementById("profileCoins").textContent = s.coins;
+
   document.getElementById("profileLevel").textContent =
     "Уровень " + (1+Math.floor(s.xp/100));
 
@@ -1186,7 +1312,6 @@ function render() {
     !connected || busy || marketBusy;
 
   /*
-    ВАЖНО:
     Здесь блокируются только игровые кнопки с onclick.
     Кнопки рефералов управляются отдельно через renderReferral().
     Кнопка ежедневного кейса сохраняет собственную блокировку по таймеру.
@@ -1205,7 +1330,7 @@ document.getElementById("shareReferralBtn").addEventListener("click",shareReferr
 document.getElementById("copyReferralBtn").addEventListener("click",copyReferralLink);
 
 loadShopProducts();
-  render();
+render();
 connectGameWorld();
 
 setInterval(renderDailyCase,1000);
