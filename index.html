@@ -1,3 +1,4 @@
+
 <!doctype html>
 <html lang="ru">
 <head>
@@ -373,7 +374,7 @@ const SUPABASE_KEY = "sb_publishable_Z-8zUHJJPWTb0nZIWDxibQ_Lav_kP5_";
 /* DEFAULT DATA */
 const defaults = {
   coins:500,wood:100,stone:50,food:100,gems:0,
-  xp:0,base:1,storage:500,lastDaily:"",
+  xp:0,profileLevel:1,base:1,storage:500,lastDaily:"",
   lastDailyCaseAt:"",vipUntil:"",lastEvent:"",
   claimed:[],
   buildings:{sawmill:0,quarry:0,farm:0,warehouse:0,market:0},
@@ -583,6 +584,19 @@ function applyGame(result) {
   const saveRow = data.gameSave || result.gameSave || {};
   const saved = saveRow.game_state || saveRow || {};
 
+  const experience = Number(
+    player.experience ?? saved.xp ?? defaults.xp
+  );
+
+  const calculatedProfileLevel =
+    Math.max(1,1 + Math.floor(experience / 100));
+
+  const serverProfileLevel = Number(
+    player.level ?? player.player_level ??
+    data.profileLevel ?? result.profileLevel ??
+    saved.profileLevel ?? calculatedProfileLevel
+  );
+
   s = {
     ...structuredClone(defaults),
     ...saved,
@@ -592,7 +606,10 @@ function applyGame(result) {
     food:Number(resources.food ?? saved.food ?? defaults.food),
     gems:Number(resources.gems ?? saved.gems ?? defaults.gems),
     storage:Number(resources.storage ?? saved.storage ?? defaults.storage),
-    xp:Number(player.experience ?? saved.xp ?? defaults.xp),
+    xp:experience,
+    profileLevel:Number.isFinite(serverProfileLevel) && serverProfileLevel >= 1
+      ? Math.floor(serverProfileLevel)
+      : calculatedProfileLevel,
     base:Number(player.base_level ?? saved.base ?? defaults.base),
     gatherCount:Number(player.gather_count ?? saved.gatherCount ?? 0),
     lastDaily:player.last_daily ?? saved.lastDaily ?? "",
@@ -630,7 +647,9 @@ function tab(id,button) {
 
   if (id === "market" && connected) loadMarket();
   if (id === "shop") renderShop();
-}/* LEADERBOARD */
+}
+
+/* LEADERBOARD */
 async function loadLeaderboard(type = "profile") {
   const container = document.getElementById("leaderboardList");
   const title = document.getElementById("leaderboardTitle");
@@ -1147,7 +1166,9 @@ function renderDailyCase() {
     String(seconds).padStart(2,"0");
 
   info.textContent = `Следующий кейс через ${time}`;
-}/* BASE VISUAL */
+}
+
+/* BASE VISUAL */
 function renderBaseVisual() {
   const stages = [
     {
@@ -1306,7 +1327,7 @@ function render() {
   document.getElementById("profileCoins").textContent = s.coins;
 
   document.getElementById("profileLevel").textContent =
-    "Уровень " + (1+Math.floor(s.xp/100));
+    "Уровень " + s.profileLevel;
 
   document.getElementById("createOfferBtn").disabled =
     !connected || busy || marketBusy;
