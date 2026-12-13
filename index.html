@@ -570,6 +570,7 @@ function getGameData(result) {
   return result?.game || result;
 }
 
+
 function applyGame(result) {
   const data = getGameData(result);
   const referral = result?.referral || data?.referral;
@@ -588,36 +589,38 @@ function applyGame(result) {
     player.experience ?? saved.xp ?? defaults.xp
   );
 
-  const calculatedProfileLevel =
-    Math.max(1,1 + Math.floor(experience / 100));
-
-  const serverProfileLevel = Number(
-    player.level ?? player.player_level ??
-    data.profileLevel ?? result.profileLevel ??
-    saved.profileLevel ?? calculatedProfileLevel
+  const calculatedLevel = Math.max(
+    1,
+    1 + Math.floor(experience / 100)
   );
 
   s = {
     ...structuredClone(defaults),
     ...saved,
-    coins:Number(resources.coins ?? saved.coins ?? defaults.coins),
-    wood:Number(resources.wood ?? saved.wood ?? defaults.wood),
-    stone:Number(resources.stone ?? saved.stone ?? defaults.stone),
-    food:Number(resources.food ?? saved.food ?? defaults.food),
-    gems:Number(resources.gems ?? saved.gems ?? defaults.gems),
-    storage:Number(resources.storage ?? saved.storage ?? defaults.storage),
-    xp:experience,
-    profileLevel:Number.isFinite(serverProfileLevel) && serverProfileLevel >= 1
-      ? Math.floor(serverProfileLevel)
-      : calculatedProfileLevel,
-    base:Number(player.base_level ?? saved.base ?? defaults.base),
-    gatherCount:Number(player.gather_count ?? saved.gatherCount ?? 0),
-    lastDaily:player.last_daily ?? saved.lastDaily ?? "",
-    lastDailyCaseAt:saved.lastDailyCaseAt ?? "",
-    vipUntil:player.vip_until ?? saved.vipUntil ?? "",
-    lastEvent:player.last_event ?? saved.lastEvent ?? "",
-    claimed:Array.isArray(saved.claimed) ? saved.claimed : [],
-    buildings:{...defaults.buildings,...(saved.buildings || {})}
+
+    coins: Number(resources.coins ?? saved.coins ?? defaults.coins),
+    wood: Number(resources.wood ?? saved.wood ?? defaults.wood),
+    stone: Number(resources.stone ?? saved.stone ?? defaults.stone),
+    food: Number(resources.food ?? saved.food ?? defaults.food),
+    gems: Number(resources.gems ?? saved.gems ?? defaults.gems),
+    storage: Number(resources.storage ?? saved.storage ?? defaults.storage),
+
+    xp: experience,
+    profileLevel: calculatedLevel,
+
+    // Уровень базы автоматически зависит от опыта
+    base: calculatedLevel,
+
+    gatherCount: Number(player.gather_count ?? saved.gatherCount ?? 0),
+    lastDaily: player.last_daily ?? saved.lastDaily ?? "",
+    lastDailyCaseAt: saved.lastDailyCaseAt ?? "",
+    vipUntil: player.vip_until ?? saved.vipUntil ?? "",
+    lastEvent: player.last_event ?? saved.lastEvent ?? "",
+    claimed: Array.isArray(saved.claimed) ? saved.claimed : [],
+    buildings: {
+      ...defaults.buildings,
+      ...(saved.buildings || {})
+    }
   };
 
   const rows = data.buildings || result.buildings;
@@ -629,14 +632,18 @@ function applyGame(result) {
       }
     }
   } else if (rows && typeof rows === "object") {
-    for (const [id,b] of Object.entries(rows)) {
+    for (const [id, b] of Object.entries(rows)) {
       if (id in s.buildings) {
-        s.buildings[id] = Number(typeof b === "object" ? b.level : b);
+        s.buildings[id] = Number(
+          typeof b === "object" ? b.level : b
+        );
       }
     }
   }
+
   render();
 }
+
 
 /* TABS */
 function tab(id,button) {
