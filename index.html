@@ -144,35 +144,33 @@ input,select{background:#111a29;border:1px solid var(--line);color:white;border-
 </div>
 </section>
 
+
 <section id="shop" class="page">
-<h2>🛍️ Магазин Game World</h2>
-<div class="card">
-<b>👑 Статус VIP</b>
-<p id="shopVipStatus" class="vip-inactive">VIP пока не активен.</p>
-<p id="shopVipUntil" class="muted">VIP можно будет активировать после подключения системы покупок.</p>
-</div>
-<div class="shop-card">
-<div class="shop-icon">💎</div>
-<h3>100 гемов</h3>
-<p class="muted" style="text-align:center">Премиальная игровая валюта.</p>
-<div class="shop-price">50 ⭐</div>
-<button class="full" onclick="buyDemoProduct('gems_100')">Купить 100 гемов</button>
-</div>
-<div class="shop-card">
-<div class="shop-icon">💎💎</div>
-<h3>300 гемов</h3>
-<p class="muted" style="text-align:center">Набор из 300 премиальных гемов.</p>
-<div class="shop-price">120 ⭐</div>
-<button class="full" onclick="buyDemoProduct('gems_300')">Купить 300 гемов</button>
-</div>
-<div class="shop-card">
-<div class="shop-icon">👑</div>
-<h3>VIP на 30 дней</h3>
-<p class="muted" style="text-align:center">VIP-статус на 30 дней и ежедневный бонус.</p>
-<div class="shop-price">200 ⭐</div>
-<button class="full" onclick="buyDemoProduct('vip_30')">Активировать VIP</button>
-</div>
-<p class="shop-note">Это демонстрационный магазин. Покупки за Telegram Stars пока отключены. Кнопки не списывают деньги, не начисляют гемы и не активируют VIP.</p>
+  <h2>🛍️ Магазин Game World</h2>
+
+  <div class="card">
+    <b>👑 Статус VIP</b>
+    <p id="shopVipStatus" class="vip-inactive">
+      VIP пока не активен.
+    </p>
+    <p id="shopVipUntil" class="muted">
+      Проверяем статус...
+    </p>
+  </div>
+
+  <div id="shopProducts">
+    <p class="muted">Загружаем товары...</p>
+  </div>
+
+  <p class="shop-note">
+    Каталог загружается с сервера.
+    Реальная оплата пока не подключена.
+  </p>
+
+  <button class="secondary full"
+    onclick="loadShopProducts()">
+    🔄 Обновить магазин
+  </button>
 </section>
 
 <section id="events" class="page">
@@ -540,36 +538,129 @@ function tab(id,button) {
   if (id === "shop") renderShop();
 }
 
+
 /* SHOP */
+let shopProducts = [];
+let shopLoading = false;
+
+async function loadShopProducts() {
+  const status = document.getElementById("shopVipStatus");
+  const until = document.getElementById("shopVipUntil");
+
+  shopLoading = true;
+
+  try {
+    const response = await fetchWithTimeout(SHOP_API_URL, {
+      method: "GET",
+      headers: {
+        "apikey": SUPABASE_KEY
+      }
+    });
+
+    const result = await readResponse(response);
+
+    if (!result.success || !Array.isArray(result.products)) {
+      throw new Error("Неверный ответ магазина");
+    }
+
+    shopProducts = result.products;
+    renderShop();
+
+    if (result.payments_enabled !== true) {
+      msg("Каталог загружен. Оплата пока не подключена.");
+    }
+  } catch (error) {
+    console.error("Shop loading:", error);
+    status.textContent = "Не удалось загрузить магазин.";
+    until.textContent = error.message;
+  } finally {
+    shopLoading = false;
+  }
+}
+
 function buyDemoProduct(productId) {
-  const products = {
-    gems_100:"100 гемов",
-    gems_300:"300 гемов",
-    vip_30:"VIP на 30 дней"
-  };
-  if (!products[productId]) return msg("Неизвестный товар");
-  msg(`${products[productId]}: покупки пока отключены.`);
+  const product = shopProducts.find(
+    item => item.id === productId
+  );
+
+  if (!product) {
+    return msg("Товар не найден. Обнови магазин.");
+  }
+
+  msg(
+    `${product.title} — ${product.stars} ⭐. ` +
+    "Оплата пока не подключена."
+  );
 }
 
 function renderShop() {
   const status = document.getElementById("shopVipStatus");
   const until = document.getElementById("shopVipUntil");
+  const container = document.getElementById("shopProducts");
+
   if (!status || !until) return;
 
   const timestamp = Date.parse(s.vipUntil || "");
-  if (!Number.isFinite(timestamp) || timestamp <= Date.now()) {
+
+  if (Number.isFinite(timestamp) && timestamp > Date.now()) {
+    status.textContent = "👑 VIP активен!";
+    status.className = "vip-active";
+    until.textContent =
+      "Действует до: " +
+      new Date(timestamp).toLocaleString("ru-RU");
+  } else {
     status.textContent = "VIP пока не активен.";
     status.className = "vip-inactive";
-    until.textContent = "VIP можно будет активировать после подключения системы покупок.";
+    until.textContent = "VIP можно приобрести в магазине.";
+  }
+
+  if (!container) return;
+
+  if (!shopProducts.length) {
+    container.textContent = shopLoading
+      ? "Загружаем товары..."
+      : "Каталог пока недоступен.";
     return;
   }
 
-  status.textContent = "👑 VIP активен!";
-  status.className = "vip-active";
-  until.textContent = "Действует до: " + new Date(timestamp).toLocaleString("ru-RU");
+  const icons = {
+    gems_100: "💎",
+    gems_300: "💎💎",
+    vip_30: "👑"
+  };
+
+  container.replaceChildren();
+
+  for (const product of shopProducts) {
+    const card = document.createElement("div");
+    card.className = "shop-card";
+
+    const icon = document.createElement("div");
+    icon.className = "shop-icon";
+    icon.textContent = icons[product.id] || "🎁";
+
+    const title = document.createElement("h3");
+    title.textContent = product.title;
+
+    const price = document.createElement("div");
+    price.className = "shop-price";
+    price.textContent = `${product.stars} ⭐`;
+
+    const button = document.createElement("button");
+    button.className = "full";
+    button.textContent = "Купить";
+    button.disabled = true;
+    button.title = "Оплата ещё не подключена";
+
+    button.addEventListener("click", () => {
+      buyDemoProduct(product.id);
+    });
+
+    card.append(icon, title, price, button);
+    container.appendChild(card);
+  }
 }
 
-/* CONNECTION */
 async function connectGameWorld() {
   if (busy || connectionAttempt) return;
   connectionAttempt = true;
@@ -1014,7 +1105,8 @@ function render() {
 document.getElementById("shareReferralBtn").addEventListener("click",shareReferral);
 document.getElementById("copyReferralBtn").addEventListener("click",copyReferralLink);
 
-render();
+loadShopProducts();
+  render();
 connectGameWorld();
 
 setInterval(renderDailyCase,1000);
