@@ -258,13 +258,25 @@ input,select{background:#111a29;border:1px solid var(--line);color:white;border-
 
 <section id="leaderboard" class="page">
   <h2>🏆 Таблица лидеров</h2>
+
   <div class="card">
-    <button id="baseLeaderboardBtn" onclick="loadLeaderboard('base')">🏰 Рейтинг баз</button>
-    <button id="profileLeaderboardBtn" class="secondary" onclick="loadLeaderboard('profile')">👤 Рейтинг профилей</button>
+    <button id="baseLeaderboardBtn"
+      onclick="loadLeaderboard('base')">
+      🏰 ТОП баз
+    </button>
+
+    <button id="referralsLeaderboardBtn"
+      class="secondary"
+      onclick="loadLeaderboard('referrals')">
+      👥 ТОП рефералов
+    </button>
   </div>
+
   <div class="card">
-    <div id="leaderboardTitle">👤 Лучшие игроки</div>
-    <div id="leaderboardList">Нажми на рейтинг, чтобы загрузить игроков.</div>
+    <div id="leaderboardTitle">🏰 Лучшие базы</div>
+    <div id="leaderboardList">
+      Нажми на рейтинг, чтобы загрузить игроков.
+    </div>
   </div>
 </section>
 
@@ -657,37 +669,41 @@ function tab(id,button) {
 }
 
 /* LEADERBOARD */
-async function loadLeaderboard(type = "profile") {
+async function loadLeaderboard(type = "base") {
   const container = document.getElementById("leaderboardList");
   const title = document.getElementById("leaderboardTitle");
 
-  title.textContent = type === "base"
+  const isBase = type === "base";
+
+  title.textContent = isBase
     ? "🏰 Лучшие базы"
-    : "👤 Лучшие профили";
+    : "👥 ТОП рефералов";
 
   container.textContent = "Загружаем рейтинг...";
 
   document.getElementById("baseLeaderboardBtn").className =
-    type === "base" ? "" : "secondary";
+    isBase ? "" : "secondary";
 
-  document.getElementById("profileLeaderboardBtn").className =
-    type === "profile" ? "" : "secondary";
+  document.getElementById("referralsLeaderboardBtn").className =
+    isBase ? "secondary" : "";
 
   try {
-    const response = await fetchWithTimeout(
-      `${SUPABASE_URL}/rest/v1/rpc/get_game_leaderboard`,
-      {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          "apikey": SUPABASE_KEY
-        },
-        body: JSON.stringify({
-          p_type: type,
-          p_limit: 50
-        })
-      }
-    );
+    const url = isBase
+      ? `${SUPABASE_URL}/rest/v1/rpc/get_game_leaderboard`
+      : `${SUPABASE_URL}/rest/v1/rpc/get_referral_leaderboard`;
+
+    const body = isBase
+      ? { p_type: "base", p_limit: 50 }
+      : { p_limit: 50 };
+
+    const response = await fetchWithTimeout(url, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        "apikey": SUPABASE_KEY
+      },
+      body: JSON.stringify(body)
+    });
 
     const players = await readResponse(response);
 
@@ -698,7 +714,9 @@ async function loadLeaderboard(type = "profile") {
     container.replaceChildren();
 
     if (players.length === 0) {
-      container.textContent = "Пока нет игроков.";
+      container.textContent = isBase
+        ? "Пока нет игроков."
+        : "Пока нет приглашённых игроков.";
       return;
     }
 
@@ -710,13 +728,14 @@ async function loadLeaderboard(type = "profile") {
       name.textContent =
         `#${player.rank_position} ${player.player_name}`;
 
-      const level = document.createElement("span");
-      level.className = "gold";
-      level.textContent = type === "base"
-        ? `🏰 ${player.base_level}`
-        : `⭐ ${player.player_level}`;
+      const value = document.createElement("span");
+      value.className = "gold";
 
-      row.append(name, level);
+      value.textContent = isBase
+        ? `🏰 ${player.base_level}`
+        : `👥 ${player.referrals_count}`;
+
+      row.append(name, value);
       container.appendChild(row);
     });
 
@@ -726,7 +745,6 @@ async function loadLeaderboard(type = "profile") {
       "Не удалось загрузить рейтинг: " + error.message;
   }
 }
-
 /* SHOP */
 let shopProducts = [];
 let shopLoading = false;
