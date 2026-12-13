@@ -173,6 +173,32 @@ input,select{background:#111a29;border:1px solid var(--line);color:white;border-
   </button>
 </section>
 
+
+<section id="leaderboard" class="page">
+  <h2>🏆 Таблица лидеров</h2>
+
+  <div class="card">
+    <button id="baseLeaderboardBtn"
+      onclick="loadLeaderboard('base')">
+      🏰 Рейтинг баз
+    </button>
+
+    <button id="profileLeaderboardBtn"
+      class="secondary"
+      onclick="loadLeaderboard('profile')">
+      👤 Рейтинг профилей
+    </button>
+  </div>
+
+  <div class="card">
+    <div id="leaderboardTitle">
+      👤 Лучшие игроки
+    </div>
+    <div id="leaderboardList">
+      Нажми на рейтинг, чтобы загрузить игроков.
+    </div>
+  </div>
+</section>
 <section id="events" class="page">
 <h2>⚔️ Соревнования и события</h2>
 <div class="card">
@@ -253,7 +279,9 @@ input,select{background:#111a29;border:1px solid var(--line);color:white;border-
 <button class="active" onclick="tab('base',this)"><span>🏕️</span>База</button>
 <button onclick="tab('market',this)"><span>🏪</span>Рынок</button>
 <button onclick="tab('shop',this)"><span>🛍️</span>Магазин</button>
-<button onclick="tab('events',this)"><span>⚔️</span>События</button>
+<button onclick="tab('leaderboard',this)">
+  <span>🏆</span>Рейтинг</button>
+  <button onclick="tab('events',this)"><span>⚔️</span>События</button>
 <button onclick="tab('tasks',this)"><span>📜</span>Задания</button>
 <button onclick="tab('profile',this)"><span>👤</span>Профиль</button>
 </nav>
@@ -539,6 +567,77 @@ function tab(id,button) {
 }
 
 
+
+/* LEADERBOARD */
+async function loadLeaderboard(type = "profile") {
+  const container = document.getElementById("leaderboardList");
+  const title = document.getElementById("leaderboardTitle");
+
+  title.textContent = type === "base"
+    ? "🏰 Лучшие базы"
+    : "👤 Лучшие профили";
+
+  container.textContent = "Загружаем рейтинг...";
+
+  document.getElementById("baseLeaderboardBtn").className =
+    type === "base" ? "" : "secondary";
+
+  document.getElementById("profileLeaderboardBtn").className =
+    type === "profile" ? "" : "secondary";
+
+  try {
+    const response = await fetchWithTimeout(
+      `${SUPABASE_URL}/rest/v1/rpc/get_game_leaderboard`,
+      {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          "apikey": SUPABASE_KEY
+        },
+        body: JSON.stringify({
+          p_type: type,
+          p_limit: 50
+        })
+      }
+    );
+
+    const players = await readResponse(response);
+
+    if (!Array.isArray(players)) {
+      throw new Error("Неверный формат рейтинга");
+    }
+
+    container.replaceChildren();
+
+    if (players.length === 0) {
+      container.textContent = "Пока нет игроков.";
+      return;
+    }
+
+    players.forEach(player => {
+      const row = document.createElement("div");
+      row.className = "row";
+
+      const name = document.createElement("b");
+      name.textContent =
+        `#${player.rank_position} ${player.player_name}`;
+
+      const level = document.createElement("span");
+      level.className = "gold";
+      level.textContent = type === "base"
+        ? `🏰 ${player.base_level}`
+        : `⭐ ${player.player_level}`;
+
+      row.append(name, level);
+      container.appendChild(row);
+    });
+
+  } catch (error) {
+    console.error("Leaderboard:", error);
+    container.textContent =
+      "Не удалось загрузить рейтинг: " + error.message;
+  }
+}
 /* SHOP */
 let shopProducts = [];
 let shopLoading = false;
