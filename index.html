@@ -1,4 +1,5 @@
 
+
 <!doctype html>
 <html lang="ru">
 <head>
@@ -53,6 +54,8 @@ input,select{background:#111a29;border:1px solid var(--line);color:white;border-
 .connection{margin:10px 15px;padding:12px;border-radius:12px;background:#26344b;text-align:center;overflow-wrap:anywhere}
 .connection button{margin-top:8px}
 .danger{color:#ffb1a9}
+.case-emoji{font-size:58px;text-align:center;margin:15px 0}
+.case-reward{font-size:17px;text-align:center;font-weight:bold;color:var(--gold);margin-top:12px}
 </style>
 </head>
 
@@ -163,11 +166,13 @@ input,select{background:#111a29;border:1px solid var(--line);color:white;border-
 <h2>📜 Задания</h2>
 <div id="tasksList"></div>
 
-<div class="card">
-<b>🎁 Ежедневный бонус</b>
-<p class="muted">Получай монеты и жетоны за регулярную игру.</p>
-<button class="full" id="dailyBtn" onclick="daily()">Забрать ежедневную награду</button>
-<p class="notice" id="dailyInfo"></p>
+<div class="card" id="dailyCaseCard">
+<b>🎁 Ежедневный кейс</b>
+<p class="muted">Один бесплатный кейс каждые 24 часа. Пропущенные открытия не накапливаются.</p>
+<div class="case-emoji">🎁</div>
+<button class="full" id="dailyCaseBtn" onclick="openDailyCase()">🎁 Открыть кейс</button>
+<p class="notice" id="dailyCaseInfo">Подключись к игре, чтобы открыть кейс.</p>
+<p class="case-reward" id="dailyCaseReward" aria-live="polite"></p>
 </div>
 </section>
 
@@ -196,55 +201,46 @@ input,select{background:#111a29;border:1px solid var(--line);color:white;border-
 <div class="row"><span>Косметический значок</span><button onclick="cosmetic()">10 💎</button></div>
 </div>
 
-
 <div class="card" id="referralCard">
-  <b>👥 Пригласи друзей</b>
-  <p class="muted">Приглашай друзей и получай награды!</p>
+<b>👥 Пригласи друзей</b>
+<p class="muted">Приглашай друзей и получай награды!</p>
 
-  <div class="grid">
-    <div class="stat">
-      <b id="referralCount">0</b>
-      <small class="muted">Приглашено друзей</small>
-    </div>
-    <div class="stat">
-      <b id="referralGems">0 💎</b>
-      <small class="muted">Получено алмазов</small>
-    </div>
-  </div>
-
-  <div class="progress">
-    <div class="bar" id="referralProgress" style="width:0%"></div>
-  </div>
-
-  <p class="notice" id="referralNext">
-    Следующая награда: 3 приглашения — 1 💎
-  </p>
-
-  <b>🔗 Твоя ссылка</b>
-  <input id="referralLink" readonly
-    placeholder="Ссылка появится после подключения"
-    style="width:100%;margin-top:9px">
-
-  <button class="full" id="shareReferralBtn" disabled>
-    📨 Пригласить друзей
-  </button>
-
-  <button class="secondary full" id="copyReferralBtn" disabled>
-    📋 Скопировать ссылку
-  </button>
-
-  <div class="row">
-    <span>Заработано монет</span>
-    <b id="referralCoins">0 🪙</b>
-  </div>
-
-  <h2>🏆 Награды</h2>
-  <div class="row"><span>3 друга</span><b>1 💎</b></div>
-  <div class="row"><span>5 друзей</span><b>30 🪙 + 2 💎</b></div>
-  <div class="row"><span>10 друзей</span><b>10 💎</b></div>
-  <div class="row"><span>20 друзей</span><b>250 🪙 + 10 💎</b></div>
-  <div class="row"><span>50 друзей</span><b>700 🪙 + 25 💎</b></div>
+<div class="grid">
+<div class="stat">
+<b id="referralCount">0</b>
+<small class="muted">Приглашено друзей</small>
 </div>
+<div class="stat">
+<b id="referralGems">0 💎</b>
+<small class="muted">Получено алмазов</small>
+</div>
+</div>
+
+<div class="progress">
+<div class="bar" id="referralProgress" style="width:0%"></div>
+</div>
+
+<p class="notice" id="referralNext">Следующая награда: 3 приглашения — 1 💎</p>
+
+<b>🔗 Твоя ссылка</b>
+<input id="referralLink" readonly placeholder="Ссылка появится после подключения" style="width:100%;margin-top:9px">
+
+<button class="full" id="shareReferralBtn" disabled>📨 Пригласить друзей</button>
+<button class="secondary full" id="copyReferralBtn" disabled>📋 Скопировать ссылку</button>
+
+<div class="row">
+<span>Заработано монет</span>
+<b id="referralCoins">0 🪙</b>
+</div>
+
+<h2>🏆 Награды</h2>
+<div class="row"><span>3 друга</span><b>1 💎</b></div>
+<div class="row"><span>5 друзей</span><b>30 🪙 + 2 💎</b></div>
+<div class="row"><span>10 друзей</span><b>10 💎</b></div>
+<div class="row"><span>20 друзей</span><b>250 🪙 + 10 💎</b></div>
+<div class="row"><span>50 друзей</span><b>700 🪙 + 25 💎</b></div>
+</div>
+
 <button class="secondary full" onclick="resetGame()">Сбросить локальный прогресс</button>
 </section>
 
@@ -289,6 +285,7 @@ const defaults = {
   base:1,
   storage:500,
   lastDaily:"",
+  lastDailyCaseAt:"",
   lastEvent:"",
   claimed:[],
   buildings:{
@@ -338,7 +335,7 @@ let busy = false;
 let marketBusy = false;
 let currentPlayerId = null;
 let marketOffers = [];
-  const BOT_USERNAME = "GameWorld_Survival_Bot";
+const BOT_USERNAME = "GameWorld_Survival_Bot";
 let referralData = null;
 
 const user = tg?.initDataUnsafe?.user;
@@ -368,6 +365,7 @@ function setConnection(text,retry=false) {
   document.getElementById("retryConnection").hidden = !retry;
 }
 
+/* REFERRALS */
 
 function getReferralLink() {
   const code = referralData?.code;
@@ -476,7 +474,7 @@ async function copyReferralLink() {
   }
 }
 
-  /* RESPONSE HANDLING */
+/* RESPONSE HANDLING */
 
 async function readResponse(response) {
   const text = await response.text();
@@ -521,7 +519,6 @@ async function readResponse(response) {
 
 async function fetchWithTimeout(url,options={},timeout=15000) {
   const controller = new AbortController();
-
   const timer = setTimeout(() => controller.abort(),timeout);
 
   try {
@@ -600,6 +597,7 @@ function applyGame(result) {
   if (referral && typeof referral === "object") {
     referralData = referral;
   }
+
   if(!data) {
     throw new Error("Сервер не вернул данные игры");
   }
@@ -633,6 +631,7 @@ function applyGame(result) {
     ),
 
     lastDaily:player.last_daily ?? saved.lastDaily ?? "",
+    lastDailyCaseAt:saved.lastDailyCaseAt ?? "",
     lastEvent:player.last_event ?? saved.lastEvent ?? "",
 
     claimed:Array.isArray(saved.claimed) ? saved.claimed : [],
@@ -709,13 +708,10 @@ async function connectGameWorld() {
 
   try {
     const result = await gameRequest(null);
-
     applyGame(result);
 
     connected = true;
-
     setConnection("🟢 Игра подключена");
-
     msg("Игра подключена!");
 
     if(document.getElementById("market").classList.contains("active")) {
@@ -724,7 +720,6 @@ async function connectGameWorld() {
 
   } catch(error) {
     console.error("GameWorld connection:",error);
-
     connected = false;
 
     setConnection(
@@ -759,7 +754,6 @@ async function runAction(action,target=null,quantity=1,side=null) {
     );
 
     applyGame(result);
-
     msg("Готово!");
 
   } catch(error) {
@@ -791,8 +785,60 @@ function npcTrade(resource,side) {
   runAction("npc_trade",resource,quantity,side);
 }
 
-function daily() {
-  runAction("daily");
+/* DAILY CASE */
+
+async function openDailyCase() {
+  if (!connected) {
+    msg("Нет подключения к серверу");
+    return;
+  }
+
+  if (busy || marketBusy) return;
+
+  busy = true;
+  render();
+
+  const rewardEl = document.getElementById("dailyCaseReward");
+  rewardEl.textContent = "";
+
+  try {
+    const result = await gameRequest("daily_case");
+
+    applyGame(result);
+
+    const reward = result?.case?.reward;
+
+    const labels = {
+      gems:"💎 Самоцветы",
+      coins:"🪙 Монеты",
+      wood:"🪵 Дерево",
+      stone:"🪨 Камень",
+      food:"🍖 Еда"
+    };
+
+    if (reward && labels[reward.resource]) {
+      const rewardText =
+        `${labels[reward.resource]} × ${reward.amount}`;
+
+      rewardEl.textContent = `🎉 Твоя награда: ${rewardText}`;
+      msg(`Кейс открыт! ${rewardText}`);
+    } else {
+      msg("Кейс открыт!");
+    }
+
+  } catch(error) {
+    console.error("Daily case:",error);
+
+    if (error.message.includes("Daily case is on cooldown")) {
+      msg("Кейс пока недоступен. Возвращайся позже.");
+    } else {
+      msg(error.message || "Не удалось открыть кейс");
+    }
+
+  } finally {
+    busy = false;
+    render();
+  }
 }
 
 function joinEvent() {
@@ -861,7 +907,6 @@ function marketResourceName(resource) {
 
 function renderMarketOffers() {
   const container = document.getElementById("playerMarketList");
-
   container.replaceChildren();
 
   if(!marketOffers.length) {
@@ -915,7 +960,7 @@ async function loadMarket() {
   if(!connected || marketBusy || busy) return;
 
   marketBusy = true;
- renderReferral();
+  renderReferral();
   renderMarketOffers();
 
   try {
@@ -979,7 +1024,6 @@ async function createMarketOffer() {
     });
 
     applyGame(await gameRequest(null));
-
     msg("Объявление выставлено!");
 
   } catch(error) {
@@ -1005,9 +1049,7 @@ async function buyMarketOffer(id) {
 
   try {
     await marketRequest("buy",{offerId:id});
-
     applyGame(await gameRequest(null));
-
     msg("Покупка прошла успешно!");
 
   } catch(error) {
@@ -1033,9 +1075,7 @@ async function cancelMarketOffer(id) {
 
   try {
     await marketRequest("cancel",{offerId:id});
-
     applyGame(await gameRequest(null));
-
     msg("Объявление отменено");
 
   } catch(error) {
@@ -1051,6 +1091,54 @@ async function cancelMarketOffer(id) {
 
     render();
   }
+}
+
+/* DAILY CASE TIMER */
+
+function renderDailyCase() {
+  const btn = document.getElementById("dailyCaseBtn");
+  const info = document.getElementById("dailyCaseInfo");
+
+  if (!btn || !info) return;
+
+  const last = Date.parse(s.lastDailyCaseAt || "");
+  const next = Number.isFinite(last)
+    ? last + 24 * 60 * 60 * 1000
+    : 0;
+
+  const remaining = next - Date.now();
+  const available = !last || remaining <= 0;
+
+  btn.disabled =
+    !connected || busy || marketBusy || !available;
+
+  btn.textContent = available
+    ? "🎁 Открыть кейс"
+    : "🔒 Кейс уже открыт";
+
+  if (!connected) {
+    info.textContent = "Подключись к игре, чтобы открыть кейс.";
+    return;
+  }
+
+  if (available) {
+    info.textContent =
+      "Кейс доступен! Возможные награды: 1–10 💎, " +
+      "50–200 🪙, 20–60 🪵, 10–40 🪨 или 20–60 🍖.";
+    return;
+  }
+
+  const totalSeconds = Math.ceil(remaining / 1000);
+  const hours = Math.floor(totalSeconds / 3600);
+  const minutes = Math.floor((totalSeconds % 3600) / 60);
+  const seconds = totalSeconds % 60;
+
+  const time =
+    String(hours).padStart(2, "0") + ":" +
+    String(minutes).padStart(2, "0") + ":" +
+    String(seconds).padStart(2, "0");
+
+  info.textContent = `Следующий кейс через ${time}`;
 }
 
 /* RENDER */
@@ -1178,25 +1266,13 @@ function render() {
     </div>
   `).join("");
 
-  /* DAILY */
+  /* DAILY CASE */
 
-  const today = new Date().toISOString().slice(0,10);
-  const available = s.lastDaily !== today;
-
-  document.getElementById("dailyBtn").disabled =
-    !available || !connected || busy || marketBusy;
-
-  document.getElementById("dailyBtn").textContent =
-    available
-      ? "Забрать 50 🪙 + 1 💎"
-      : "Уже получено сегодня";
-
-  document.getElementById("dailyInfo").textContent =
-    available
-      ? "Ежедневно: 50 монет, 1 жетон и 10 опыта."
-      : "Возвращайся завтра.";
+  renderDailyCase();
 
   /* EVENTS */
+
+  const today = new Date().toISOString().slice(0,10);
 
   document.getElementById("eventBtn").disabled =
     s.lastEvent === today || !connected || busy || marketBusy;
@@ -1219,12 +1295,11 @@ function render() {
   document.getElementById("createOfferBtn").disabled =
     !connected || busy || marketBusy;
 
-  /* BUTTON STATES */
+  document.querySelectorAll("#base button,#profile button").forEach(button => {
+    button.disabled = !connected || busy || marketBusy;
+  });
 
- document.querySelectorAll("#base button,#profile button").forEach(button => {
-  button.disabled = !connected || busy || marketBusy;
-});
-
+  renderReferral();
   renderMarketOffers();
 }
 
@@ -1238,6 +1313,11 @@ document.getElementById("copyReferralBtn")
 
 render();
 connectGameWorld();
+
+setInterval(() => {
+  renderDailyCase();
+}, 1000);
+
 </script>
 </body>
 </html>
