@@ -1,3 +1,4 @@
+<!doc
 <!doctype html>
 <html lang="ru">
 <head>
@@ -54,15 +55,7 @@ input,select{background:#111a29;border:1px solid var(--line);color:white;border-
 .danger{color:#ffb1a9}
 .case-emoji{font-size:58px;text-align:center;margin:15px 0}
 .case-reward{font-size:17px;text-align:center;font-weight:bold;color:var(--gold);margin-top:12px}
-
-/* SHOP */
-.shop-card{
-  background:linear-gradient(145deg,#263a53,#1b2639);
-  border:1px solid var(--line);
-  border-radius:16px;
-  padding:16px;
-  margin:12px 0;
-}
+.shop-card{background:linear-gradient(145deg,#263a53,#1b2639);border:1px solid var(--line);border-radius:16px;padding:16px;margin:12px 0}
 .shop-icon{font-size:42px;text-align:center;margin:8px}
 .shop-card h3{text-align:center;margin:8px 0}
 .shop-price{text-align:center;color:var(--gold);font-weight:bold;font-size:18px;margin:12px}
@@ -73,7 +66,6 @@ input,select{background:#111a29;border:1px solid var(--line);color:white;border-
 </head>
 
 <body>
-
 <header>
 <div>
 <div class="brand">🌍 GAME WORLD</div>
@@ -88,7 +80,6 @@ input,select{background:#111a29;border:1px solid var(--line);color:white;border-
 </div>
 
 <main>
-
 <section id="base" class="page active">
 <div class="card hero">
 <div class="pill" id="levelPill">БАЗА · УРОВЕНЬ 1</div>
@@ -124,7 +115,6 @@ input,select{background:#111a29;border:1px solid var(--line);color:white;border-
 <div class="card">
 <b>📦 Создать объявление</b>
 <p class="muted">Выбери ресурс, количество и общую цену.</p>
-
 <div class="row">
 <label for="marketResource">Ресурс</label>
 <select id="marketResource">
@@ -133,17 +123,14 @@ input,select{background:#111a29;border:1px solid var(--line);color:white;border-
 <option value="food">🍎 Еда</option>
 </select>
 </div>
-
 <div class="row">
 <label for="marketQuantity">Количество</label>
 <input id="marketQuantity" type="number" min="1" max="100000" value="10" style="width:120px">
 </div>
-
 <div class="row">
 <label for="marketPrice">Цена за всё (🪙)</label>
 <input id="marketPrice" type="number" min="1" max="100000000" value="50" style="width:120px">
 </div>
-
 <button class="full" id="createOfferBtn" onclick="createMarketOffer()">Выставить на рынок</button>
 <p class="notice">Выставленный ресурс сразу списывается со склада.</p>
 </div>
@@ -157,58 +144,35 @@ input,select{background:#111a29;border:1px solid var(--line);color:white;border-
 </div>
 </section>
 
-<!-- SHOP -->
 <section id="shop" class="page">
 <h2>🛍️ Магазин Game World</h2>
-
 <div class="card">
 <b>👑 Статус VIP</b>
 <p id="shopVipStatus" class="vip-inactive">VIP пока не активен.</p>
-<p id="shopVipUntil" class="muted">
-VIP можно будет активировать после подключения системы покупок.
-</p>
+<p id="shopVipUntil" class="muted">VIP можно будет активировать после подключения системы покупок.</p>
 </div>
-
 <div class="shop-card">
 <div class="shop-icon">💎</div>
 <h3>100 гемов</h3>
-<p class="muted" style="text-align:center">
-Премиальная игровая валюта.
-</p>
+<p class="muted" style="text-align:center">Премиальная игровая валюта.</p>
 <div class="shop-price">50 ⭐</div>
-<button class="full" onclick="buyDemoProduct('gems_100')">
-Купить 100 гемов
-</button>
+<button class="full" onclick="buyDemoProduct('gems_100')">Купить 100 гемов</button>
 </div>
-
 <div class="shop-card">
 <div class="shop-icon">💎💎</div>
 <h3>300 гемов</h3>
-<p class="muted" style="text-align:center">
-Набор из 300 премиальных гемов.
-</p>
+<p class="muted" style="text-align:center">Набор из 300 премиальных гемов.</p>
 <div class="shop-price">120 ⭐</div>
-<button class="full" onclick="buyDemoProduct('gems_300')">
-Купить 300 гемов
-</button>
+<button class="full" onclick="buyDemoProduct('gems_300')">Купить 300 гемов</button>
 </div>
-
 <div class="shop-card">
 <div class="shop-icon">👑</div>
 <h3>VIP на 30 дней</h3>
-<p class="muted" style="text-align:center">
-VIP-статус на 30 дней и ежедневный бонус.
-</p>
+<p class="muted" style="text-align:center">VIP-статус на 30 дней и ежедневный бонус.</p>
 <div class="shop-price">200 ⭐</div>
-<button class="full" onclick="buyDemoProduct('vip_30')">
-Активировать VIP
-</button>
+<button class="full" onclick="buyDemoProduct('vip_30')">Активировать VIP</button>
 </div>
-
-<p class="shop-note">
-Это демонстрационный магазин. Покупки за Telegram Stars пока отключены.
-Кнопки не списывают деньги, не начисляют гемы и не активируют VIP.
-</p>
+<p class="shop-note">Это демонстрационный магазин. Покупки за Telegram Stars пока отключены. Кнопки не списывают деньги, не начисляют гемы и не активируют VIP.</p>
 </section>
 
 <section id="events" class="page">
@@ -222,7 +186,6 @@ VIP-статус на 30 дней и ежедневный бонус.
 </div>
 <p class="notice" id="eventStatus"></p>
 </div>
-
 <div class="card">
 <b>🛡️ Мирные союзы</b>
 <p class="muted">Совместные задания появятся после подключения общего сервера.</p>
@@ -232,7 +195,6 @@ VIP-статус на 30 дней и ежедневный бонус.
 <section id="tasks" class="page">
 <h2>📜 Задания</h2>
 <div id="tasksList"></div>
-
 <div class="card" id="dailyCaseCard">
 <b>🎁 Ежедневный кейс</b>
 <p class="muted">Один бесплатный кейс каждые 24 часа. Пропущенные открытия не накапливаются.</p>
@@ -245,21 +207,18 @@ VIP-статус на 30 дней и ежедневный бонус.
 
 <section id="profile" class="page">
 <h2>👤 Профиль игрока</h2>
-
 <div class="card" style="text-align:center">
 <div style="font-size:48px">🧑‍🚀</div>
 <b id="playerName">Игрок</b>
 <p class="muted" id="playerId">Telegram ID недоступен</p>
 <h2 class="gold" id="profileLevel">Уровень 1</h2>
 </div>
-
 <div class="card">
 <div class="row"><span>⭐ Опыт</span><b id="xp">0</b></div>
 <div class="row"><span>🏗️ Уровень базы</span><b id="baseLevel">1</b></div>
 <div class="row"><span>💎 Премиальные жетоны</span><b id="gems">0</b></div>
 <div class="row"><span>🪙 Монеты</span><b id="profileCoins">500</b></div>
 </div>
-
 <div class="card">
 <b>💎 Удобства за жетоны</b>
 <p class="muted">В этой версии нет покупки за реальные деньги.</p>
@@ -267,39 +226,20 @@ VIP-статус на 30 дней и ежедневный бонус.
 <div class="row"><span>Ускорение производства</span><button onclick="boost()">15 💎</button></div>
 <div class="row"><span>Косметический значок</span><button onclick="cosmetic()">10 💎</button></div>
 </div>
-
 <div class="card" id="referralCard">
 <b>👥 Пригласи друзей</b>
 <p class="muted">Приглашай друзей и получай награды!</p>
-
 <div class="grid">
-<div class="stat">
-<b id="referralCount">0</b>
-<small class="muted">Приглашено друзей</small>
+<div class="stat"><b id="referralCount">0</b><small class="muted">Приглашено друзей</small></div>
+<div class="stat"><b id="referralGems">0 💎</b><small class="muted">Получено алмазов</small></div>
 </div>
-<div class="stat">
-<b id="referralGems">0 💎</b>
-<small class="muted">Получено алмазов</small>
-</div>
-</div>
-
-<div class="progress">
-<div class="bar" id="referralProgress" style="width:0%"></div>
-</div>
-
+<div class="progress"><div class="bar" id="referralProgress" style="width:0%"></div></div>
 <p class="notice" id="referralNext">Следующая награда: 3 приглашения — 1 💎</p>
-
 <b>🔗 Твоя ссылка</b>
 <input id="referralLink" readonly placeholder="Ссылка появится после подключения" style="width:100%;margin-top:9px">
-
 <button class="full" id="shareReferralBtn" disabled>📨 Пригласить друзей</button>
 <button class="secondary full" id="copyReferralBtn" disabled>📋 Скопировать ссылку</button>
-
-<div class="row">
-<span>Заработано монет</span>
-<b id="referralCoins">0 🪙</b>
-</div>
-
+<div class="row"><span>Заработано монет</span><b id="referralCoins">0 🪙</b></div>
 <h2>🏆 Награды</h2>
 <div class="row"><span>3 друга</span><b>1 💎</b></div>
 <div class="row"><span>5 друзей</span><b>30 🪙 + 2 💎</b></div>
@@ -307,10 +247,8 @@ VIP-статус на 30 дней и ежедневный бонус.
 <div class="row"><span>20 друзей</span><b>250 🪙 + 10 💎</b></div>
 <div class="row"><span>50 друзей</span><b>700 🪙 + 25 💎</b></div>
 </div>
-
 <button class="secondary full" onclick="resetGame()">Сбросить локальный прогресс</button>
 </section>
-
 </main>
 
 <nav class="nav">
@@ -328,66 +266,32 @@ VIP-статус на 30 дней и ежедневный бонус.
 "use strict";
 
 /* TELEGRAM */
-
 const tg = window.Telegram?.WebApp;
-
 tg?.ready();
 tg?.expand();
 tg?.setHeaderColor?.("#171f30");
 tg?.setBackgroundColor?.("#101522");
 
 /* SUPABASE */
-
 const SUPABASE_URL = "https://rooubdiygeevmvgkclex.supabase.co";
-const SUPABASE_KEY = "sb_publishable_Z-8zUHJJPWTb0nZIWDxibQ_Lav_k5P5_";
+const SUPABASE_KEY = "sb_publishable_Z-8zUHJJPWTb0nZIWDxibQ_Lav_kP5_";
 
 /* DEFAULT DATA */
-
 const defaults = {
-  coins:500,
-  wood:100,
-  stone:50,
-  food:100,
-  gems:0,
-  xp:0,
-  base:1,
-  storage:500,
-  lastDaily:"",
-  lastDailyCaseAt:"",
-  vipUntil:"",
-  lastEvent:"",
+  coins:500,wood:100,stone:50,food:100,gems:0,
+  xp:0,base:1,storage:500,lastDaily:"",
+  lastDailyCaseAt:"",vipUntil:"",lastEvent:"",
   claimed:[],
-  buildings:{
-    sawmill:0,
-    quarry:0,
-    farm:0,
-    warehouse:0,
-    market:0
-  },
+  buildings:{sawmill:0,quarry:0,farm:0,warehouse:0,market:0},
   gatherCount:0
 };
 
 const defs = {
-  sawmill:{
-    name:"Лесопилка",ico:"🪵",
-    cost:100,wood:50,stone:20,rate:4,res:"wood"
-  },
-  quarry:{
-    name:"Каменоломня",ico:"🪨",
-    cost:150,wood:40,stone:40,rate:2,res:"stone"
-  },
-  farm:{
-    name:"Ферма",ico:"🌾",
-    cost:100,wood:60,stone:15,rate:3,res:"food"
-  },
-  warehouse:{
-    name:"Склад",ico:"📦",
-    cost:200,wood:80,stone:50,rate:0,res:"storage"
-  },
-  market:{
-    name:"Рынок",ico:"🏪",
-    cost:500,wood:150,stone:100,rate:0,res:"market"
-  }
+  sawmill:{name:"Лесопилка",ico:"🪵",cost:100,wood:50,stone:20,rate:4,res:"wood"},
+  quarry:{name:"Каменоломня",ico:"🪨",cost:150,wood:40,stone:40,rate:2,res:"stone"},
+  farm:{name:"Ферма",ico:"🌾",cost:100,wood:60,stone:15,rate:3,res:"food"},
+  warehouse:{name:"Склад",ico:"📦",cost:200,wood:80,stone:50,rate:0,res:"storage"},
+  market:{name:"Рынок",ico:"🏪",cost:500,wood:150,stone:100,rate:0,res:"market"}
 };
 
 const goods = {
@@ -397,36 +301,29 @@ const goods = {
 };
 
 /* STATE */
-
 let s = structuredClone(defaults);
 let connected = false;
 let busy = false;
 let marketBusy = false;
 let currentPlayerId = null;
 let marketOffers = [];
-const BOT_USERNAME = "GameWorld_Survival_Bot";
 let referralData = null;
+let connectionAttempt = false;
 
+const BOT_USERNAME = "GameWorld_Survival_Bot";
 const user = tg?.initDataUnsafe?.user;
 
-document.getElementById("playerName").textContent =
-  user?.first_name || "Игрок";
-
+document.getElementById("playerName").textContent = user?.first_name || "Игрок";
 document.getElementById("playerId").textContent =
   user?.id ? "Telegram ID: " + user.id : "Открой игру через Telegram";
 
 /* MESSAGES */
-
 function msg(text) {
   const el = document.getElementById("toast");
   el.textContent = String(text);
   el.style.display = "block";
-
   clearTimeout(msg.timer);
-
-  msg.timer = setTimeout(() => {
-    el.style.display = "none";
-  },3500);
+  msg.timer = setTimeout(() => el.style.display = "none",3500);
 }
 
 function setConnection(text,retry=false) {
@@ -435,97 +332,55 @@ function setConnection(text,retry=false) {
 }
 
 /* REFERRALS */
-
 function getReferralLink() {
   const code = referralData?.code;
-
-  if (
-    typeof code !== "string" ||
-    !/^[A-Z0-9_-]{1,64}$/.test(code)
-  ) {
-    return "";
-  }
-
+  if (typeof code !== "string" || !/^[A-Z0-9_-]{1,64}$/.test(code)) return "";
   return `https://t.me/${BOT_USERNAME}?startapp=${encodeURIComponent(code)}`;
 }
 
 function renderReferral() {
   const invited = Number(referralData?.invited || 0);
-
-  const goals = [3, 5, 10, 20, 50];
+  const goals = [3,5,10,20,50];
   const nextGoal = goals.find(goal => goal > invited);
-
-  const previousGoal =
-    goals.filter(goal => goal <= invited).pop() || 0;
-
-  const progress = nextGoal
-    ? ((invited - previousGoal) / (nextGoal - previousGoal)) * 100
-    : 100;
+  const previousGoal = goals.filter(goal => goal <= invited).pop() || 0;
+  const progress = nextGoal ? ((invited-previousGoal)/(nextGoal-previousGoal))*100 : 100;
 
   const rewards = {
-    3: "1 💎",
-    5: "30 🪙 + 2 💎",
-    10: "10 💎",
-    20: "250 🪙 + 10 💎",
-    50: "700 🪙 + 25 💎"
+    3:"1 💎",5:"30 🪙 + 2 💎",10:"10 💎",
+    20:"250 🪙 + 10 💎",50:"700 🪙 + 25 💎"
   };
 
   document.getElementById("referralCount").textContent = invited;
-
   document.getElementById("referralGems").textContent =
     Number(referralData?.reward_gems || 0) + " 💎";
-
   document.getElementById("referralCoins").textContent =
     Number(referralData?.reward_coins || 0) + " 🪙";
-
-  document.getElementById("referralProgress").style.width =
-    progress + "%";
-
-  document.getElementById("referralNext").textContent =
-    nextGoal
-      ? `До награды ${rewards[nextGoal]} осталось ${nextGoal - invited} приглашений.`
-      : "Все основные цели достигнуты!";
+  document.getElementById("referralProgress").style.width = progress + "%";
+  document.getElementById("referralNext").textContent = nextGoal
+    ? `До награды ${rewards[nextGoal]} осталось ${nextGoal-invited} приглашений.`
+    : "Все основные цели достигнуты!";
 
   const link = getReferralLink();
-
-  document.getElementById("referralLink").value =
-    link || "Ссылка появится после подключения";
-
-  document.getElementById("shareReferralBtn").disabled =
-    !connected || !link || busy || marketBusy;
-
-  document.getElementById("copyReferralBtn").disabled =
-    !connected || !link || busy || marketBusy;
+  document.getElementById("referralLink").value = link || "Ссылка появится после подключения";
+  document.getElementById("shareReferralBtn").disabled = !connected || !link || busy || marketBusy;
+  document.getElementById("copyReferralBtn").disabled = !connected || !link || busy || marketBusy;
 }
 
 function shareReferral() {
   const link = getReferralLink();
+  if (!link) return msg("Ссылка ещё не загружена");
 
-  if (!link) {
-    msg("Ссылка ещё не загружена");
-    return;
-  }
-
-  const shareUrl =
-    "https://t.me/share/url?url=" +
-    encodeURIComponent(link) +
-    "&text=" +
+  const shareUrl = "https://t.me/share/url?url=" +
+    encodeURIComponent(link) + "&text=" +
     encodeURIComponent("Присоединяйся ко мне в Game World! 🌍");
 
-  if (tg?.openTelegramLink) {
-    tg.openTelegramLink(shareUrl);
-  } else {
-    window.open(shareUrl, "_blank");
-  }
+  if (tg?.openTelegramLink) tg.openTelegramLink(shareUrl);
+  else window.open(shareUrl,"_blank");
 }
 
 async function copyReferralLink() {
   const link = getReferralLink();
-
-  if (!link) {
-    msg("Ссылка ещё не загружена");
-    return;
-  }
+  if (!link) return msg("Ссылка ещё не загружена");
 
   try {
     await navigator.clipboard.writeText(link);
@@ -534,76 +389,49 @@ async function copyReferralLink() {
     const field = document.getElementById("referralLink");
     field.focus();
     field.select();
-
-    if (document.execCommand("copy")) {
-      msg("Ссылка скопирована!");
-    } else {
-      msg("Скопируй выделенную ссылку вручную");
-    }
+    msg(document.execCommand("copy")
+      ? "Ссылка скопирована!"
+      : "Скопируй выделенную ссылку вручную");
   }
 }
 
 /* RESPONSE HANDLING */
-
 async function readResponse(response) {
   const text = await response.text();
-
   let result = {};
 
-  if(text) {
-    try {
-      result = JSON.parse(text);
-    } catch {
-      result = {message:text};
-    }
+  if (text) {
+    try { result = JSON.parse(text); }
+    catch { result = {message:text}; }
   }
 
-  if(!response.ok) {
-    const message =
-      result.error ||
-      result.message ||
-      result.msg ||
-      result.details ||
-      result.hint ||
+  if (!response.ok) {
+    const message = result.error || result.message || result.msg ||
+      result.details || result.hint ||
       (typeof result === "string" ? result : "");
-
-    throw new Error(
-      "HTTP " + response.status +
-      (message ? ": " + String(message).slice(0,500) : "")
-    );
+    throw new Error("HTTP " + response.status +
+      (message ? ": " + String(message).slice(0,500) : ""));
   }
 
-  if(!text) {
-    throw new Error("Сервер вернул пустой ответ");
-  }
-
-  if(typeof result !== "object" || result === null) {
+  if (!text) throw new Error("Сервер вернул пустой ответ");
+  if (typeof result !== "object" || result === null) {
     throw new Error("Неправильный формат ответа сервера");
   }
-
   return result;
 }
 
 /* NETWORK */
-
 async function fetchWithTimeout(url,options={},timeout=15000) {
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(),timeout);
 
   try {
-    return await fetch(url,{
-      ...options,
-      signal:controller.signal
-    });
+    return await fetch(url,{...options,signal:controller.signal});
   } catch(error) {
-    if(error.name === "AbortError") {
+    if (error.name === "AbortError") {
       throw new Error("Сервер долго не отвечает. Попробуй ещё раз.");
     }
-
-    if(!navigator.onLine) {
-      throw new Error("Нет подключения к интернету");
-    }
-
+    if (!navigator.onLine) throw new Error("Нет подключения к интернету");
     throw new Error(error.message || "Ошибка сети");
   } finally {
     clearTimeout(timer);
@@ -611,31 +439,20 @@ async function fetchWithTimeout(url,options={},timeout=15000) {
 }
 
 /* GAME REQUEST */
-
 async function gameRequest(action,target,quantity,side) {
-  if(!tg?.initData) {
-    throw new Error("Открой игру внутри Telegram");
+  if (!tg?.initData) throw new Error("Открой игру внутри Telegram");
+  if (!SUPABASE_KEY || SUPABASE_KEY.includes("ВСТАВЬ_")) {
+    throw new Error("В index.html не вставлен Publishable key Supabase");
   }
 
-  const body = {
-    initData:tg.initData
-  };
+  const body = {initData:tg.initData};
 
-  if(action) {
+  if (action) {
     body.action = action;
+    if (target !== undefined && target !== null) body.target = target;
 
-    if(target !== undefined && target !== null) {
-      body.target = target;
-    }
-
-    if(side) {
-      body.quantity = {
-        quantity:quantity || 1,
-        side
-      };
-    } else if(quantity !== undefined) {
-      body.quantity = quantity;
-    }
+    if (side) body.quantity = {quantity:quantity || 1,side};
+    else if (quantity !== undefined) body.quantity = quantity;
   }
 
   const response = await fetchWithTimeout(
@@ -650,11 +467,10 @@ async function gameRequest(action,target,quantity,side) {
     }
   );
 
-  return await readResponse(response);
+  return readResponse(response);
 }
 
 /* GAME DATA */
-
 function getGameData(result) {
   return result?.game || result;
 }
@@ -663,19 +479,11 @@ function applyGame(result) {
   const data = getGameData(result);
   const referral = result?.referral || data?.referral;
 
-  if (referral && typeof referral === "object") {
-    referralData = referral;
-  }
-
-  if(!data) {
-    throw new Error("Сервер не вернул данные игры");
-  }
+  if (referral && typeof referral === "object") referralData = referral;
+  if (!data) throw new Error("Сервер не вернул данные игры");
 
   const player = data.player || result.player || {};
-
-  if(player.id) {
-    currentPlayerId = player.id;
-  }
+  if (player.id) currentPlayerId = player.id;
 
   const resources = data.resources || result.resources || {};
   const saveRow = data.gameSave || result.gameSave || {};
@@ -684,139 +492,94 @@ function applyGame(result) {
   s = {
     ...structuredClone(defaults),
     ...saved,
-
     coins:Number(resources.coins ?? saved.coins ?? defaults.coins),
     wood:Number(resources.wood ?? saved.wood ?? defaults.wood),
     stone:Number(resources.stone ?? saved.stone ?? defaults.stone),
     food:Number(resources.food ?? saved.food ?? defaults.food),
     gems:Number(resources.gems ?? saved.gems ?? defaults.gems),
     storage:Number(resources.storage ?? saved.storage ?? defaults.storage),
-
     xp:Number(player.experience ?? saved.xp ?? defaults.xp),
     base:Number(player.base_level ?? saved.base ?? defaults.base),
-
-    gatherCount:Number(
-      player.gather_count ?? saved.gatherCount ?? 0
-    ),
-
+    gatherCount:Number(player.gather_count ?? saved.gatherCount ?? 0),
     lastDaily:player.last_daily ?? saved.lastDaily ?? "",
     lastDailyCaseAt:saved.lastDailyCaseAt ?? "",
     vipUntil:player.vip_until ?? saved.vipUntil ?? "",
     lastEvent:player.last_event ?? saved.lastEvent ?? "",
-
     claimed:Array.isArray(saved.claimed) ? saved.claimed : [],
-
-    buildings:{
-      ...defaults.buildings,
-      ...(saved.buildings || {})
-    }
+    buildings:{...defaults.buildings,...(saved.buildings || {})}
   };
 
   const rows = data.buildings || result.buildings;
 
-  if(Array.isArray(rows)) {
-    for(const b of rows) {
-      if(b.building_type in s.buildings) {
+  if (Array.isArray(rows)) {
+    for (const b of rows) {
+      if (b.building_type in s.buildings) {
         s.buildings[b.building_type] = Number(b.level || 0);
       }
     }
-  } else if(rows && typeof rows === "object") {
-    for(const [id,b] of Object.entries(rows)) {
-      if(id in s.buildings) {
-        s.buildings[id] = Number(
-          typeof b === "object" ? b.level : b
-        );
+  } else if (rows && typeof rows === "object") {
+    for (const [id,b] of Object.entries(rows)) {
+      if (id in s.buildings) {
+        s.buildings[id] = Number(typeof b === "object" ? b.level : b);
       }
     }
   }
-
   render();
 }
 
 /* TABS */
-
 function tab(id,button) {
-  document.querySelectorAll(".page").forEach(el => {
-    el.classList.remove("active");
-  });
-
+  document.querySelectorAll(".page").forEach(el => el.classList.remove("active"));
   document.getElementById(id).classList.add("active");
-
-  document.querySelectorAll(".nav button").forEach(el => {
-    el.classList.remove("active");
-  });
-
+  document.querySelectorAll(".nav button").forEach(el => el.classList.remove("active"));
   button.classList.add("active");
 
-  if(id === "market" && connected) {
-    loadMarket();
-  }
-
-  if(id === "shop") {
-    renderShop();
-  }
+  if (id === "market" && connected) loadMarket();
+  if (id === "shop") renderShop();
 }
 
 /* SHOP */
-
 function buyDemoProduct(productId) {
   const products = {
     gems_100:"100 гемов",
     gems_300:"300 гемов",
     vip_30:"VIP на 30 дней"
   };
-
-  if (!products[productId]) {
-    msg("Неизвестный товар");
-    return;
-  }
-
+  if (!products[productId]) return msg("Неизвестный товар");
   msg(`${products[productId]}: покупки пока отключены.`);
 }
 
 function renderShop() {
   const status = document.getElementById("shopVipStatus");
   const until = document.getElementById("shopVipUntil");
-
   if (!status || !until) return;
 
   const timestamp = Date.parse(s.vipUntil || "");
-
   if (!Number.isFinite(timestamp) || timestamp <= Date.now()) {
     status.textContent = "VIP пока не активен.";
     status.className = "vip-inactive";
-    until.textContent =
-      "VIP можно будет активировать после подключения системы покупок.";
+    until.textContent = "VIP можно будет активировать после подключения системы покупок.";
     return;
   }
 
   status.textContent = "👑 VIP активен!";
   status.className = "vip-active";
-
-  until.textContent =
-    "Действует до: " +
-    new Date(timestamp).toLocaleString("ru-RU");
+  until.textContent = "Действует до: " + new Date(timestamp).toLocaleString("ru-RU");
 }
 
 /* CONNECTION */
-
 async function connectGameWorld() {
-  if(busy) return;
-
+  if (busy || connectionAttempt) return;
+  connectionAttempt = true;
   connected = false;
   busy = true;
-
   setConnection("Подключаем игру к серверу...");
   render();
 
-  if(!tg?.initData) {
+  if (!tg?.initData) {
     busy = false;
-
-    setConnection(
-      "Открой игру через Telegram, чтобы авторизоваться.",
-      true
-    );
-
+    connectionAttempt = false;
+    setConnection("Открой игру через Telegram, чтобы авторизоваться.",true);
     render();
     return;
   }
@@ -824,170 +587,107 @@ async function connectGameWorld() {
   try {
     const result = await gameRequest(null);
     applyGame(result);
-
     connected = true;
     setConnection("🟢 Игра подключена");
     msg("Игра подключена!");
-
-   if (
-  connected &&
-  document.getElementById("market").classList.contains("active")
-) {
-  loadMarket();
-}
-
   } catch(error) {
     console.error("GameWorld connection:",error);
     connected = false;
-
-    setConnection(
-      "🔴 Ошибка подключения: " + error.message,
-      true
-    );
-
+    setConnection("🔴 Ошибка подключения: " + error.message,true);
     msg(error.message || "Ошибка подключения");
-
   } finally {
     busy = false;
+    connectionAttempt = false;
     render();
+
+    if (connected && document.getElementById("market").classList.contains("active")) {
+      loadMarket();
+    }
   }
 }
 
 /* GAME ACTIONS */
-
 async function runAction(action,target=null,quantity=1,side=null) {
-  if(!connected) {
-    msg("Нет подключения к серверу");
-    return;
-  }
-
-  if(busy || marketBusy) return;
-
-  busy = true;
-  render();
-
-  try {
-    const result = await gameRequest(
-      action,target,quantity,side
-    );
-
-    applyGame(result);
-    msg("Готово!");
-
-  } catch(error) {
-    console.error("GameWorld action:",error);
-    msg(error.message || "Не удалось выполнить действие");
-
-  } finally {
-    busy = false;
-    render();
-  }
-}
-
-function gather(resource) {
-  runAction("gather",resource);
-}
-
-function upgrade(id) {
-  runAction("upgrade",id);
-}
-
-function npcTrade(resource,side) {
-  const input = document.getElementById("qty-"+resource);
-
-  const quantity = Math.max(
-    1,
-    Math.min(999,Math.floor(Number(input?.value) || 1))
-  );
-
-  runAction("npc_trade",resource,quantity,side);
-}
-
-/* DAILY CASE */
-
-async function openDailyCase() {
-  if (!connected) {
-    msg("Нет подключения к серверу");
-    return;
-  }
-
+  if (!connected) return msg("Нет подключения к серверу");
   if (busy || marketBusy) return;
 
   busy = true;
   render();
 
-  const rewardEl = document.getElementById("dailyCaseReward");
-  rewardEl.textContent = "";
-
   try {
-    const result = await gameRequest("daily_case");
-
+    const result = await gameRequest(action,target,quantity,side);
     applyGame(result);
-
-    const reward = result?.case?.reward;
-
-    const labels = {
-      gems:"💎 Самоцветы",
-      coins:"🪙 Монеты",
-      wood:"🪵 Дерево",
-      stone:"🪨 Камень",
-      food:"🍖 Еда"
-    };
-
-    if (reward && labels[reward.resource]) {
-      const rewardText =
-        `${labels[reward.resource]} × ${reward.amount}`;
-
-      rewardEl.textContent = `🎉 Твоя награда: ${rewardText}`;
-      msg(`Кейс открыт! ${rewardText}`);
-    } else {
-      msg("Кейс открыт!");
-    }
-
+    msg("Готово!");
   } catch(error) {
-    console.error("Daily case:",error);
-
-    if (error.message.includes("Daily case is on cooldown")) {
-      msg("Кейс пока недоступен. Возвращайся позже.");
-    } else {
-      msg(error.message || "Не удалось открыть кейс");
-    }
-
+    console.error("GameWorld action:",error);
+    msg(error.message || "Не удалось выполнить действие");
   } finally {
     busy = false;
     render();
   }
 }
 
-function joinEvent() {
-  runAction("join_event");
+function gather(resource) { runAction("gather",resource); }
+function upgrade(id) { runAction("upgrade",id); }
+
+function npcTrade(resource,side) {
+  const input = document.getElementById("qty-"+resource);
+  const quantity = Math.max(1,Math.min(999,Math.floor(Number(input?.value) || 1)));
+  runAction("npc_trade",resource,quantity,side);
 }
 
-function claim(id) {
-  runAction("claim",id);
+/* DAILY CASE */
+async function openDailyCase() {
+  if (!connected) return msg("Нет подключения к серверу");
+  if (busy || marketBusy) return;
+
+  busy = true;
+  render();
+  const rewardEl = document.getElementById("dailyCaseReward");
+  rewardEl.textContent = "";
+
+  try {
+    const result = await gameRequest("daily_case");
+    applyGame(result);
+
+    const reward = result?.case?.reward;
+    const labels = {
+      gems:"💎 Самоцветы",coins:"🪙 Монеты",
+      wood:"🪵 Дерево",stone:"🪨 Камень",food:"🍖 Еда"
+    };
+
+    if (reward && labels[reward.resource]) {
+      const rewardText = `${labels[reward.resource]} × ${reward.amount}`;
+      rewardEl.textContent = `🎉 Твоя награда: ${rewardText}`;
+      msg(`Кейс открыт! ${rewardText}`);
+    } else {
+      msg("Кейс открыт!");
+    }
+  } catch(error) {
+    console.error("Daily case:",error);
+    if (error.message.includes("Daily case is on cooldown")) {
+      msg("Кейс пока недоступен. Возвращайся позже.");
+    } else {
+      msg(error.message || "Не удалось открыть кейс");
+    }
+  } finally {
+    busy = false;
+    render();
+  }
 }
 
-function buyStorage() {
-  runAction("buy_storage");
-}
-
-function boost() {
-  runAction("boost");
-}
-
-function cosmetic() {
-  runAction("cosmetic");
-}
-
-function resetGame() {
-  msg("Сброс облачного прогресса отключён");
-}
+function joinEvent() { runAction("join_event"); }
+function claim(id) { runAction("claim",id); }
+function buyStorage() { runAction("buy_storage"); }
+function boost() { runAction("boost"); }
+function cosmetic() { runAction("cosmetic"); }
+function resetGame() { msg("Сброс облачного прогресса отключён"); }
 
 /* PLAYER MARKET */
-
 async function marketRequest(marketAction,payload={}) {
-  if(!tg?.initData) {
-    throw new Error("Открой игру через Telegram");
+  if (!tg?.initData) throw new Error("Открой игру через Telegram");
+  if (!SUPABASE_KEY || SUPABASE_KEY.includes("ВСТАВЬ_")) {
+    throw new Error("Не указан Publishable key Supabase");
   }
 
   const response = await fetchWithTimeout(
@@ -998,28 +698,20 @@ async function marketRequest(marketAction,payload={}) {
         "Content-Type":"application/json",
         "apikey":SUPABASE_KEY
       },
-      body:JSON.stringify({
-        initData:tg.initData,
-        marketAction,
-        ...payload
-      })
+      body:JSON.stringify({initData:tg.initData,marketAction,...payload})
     }
   );
 
   const result = await readResponse(response);
-
-  if(!result.market && marketAction !== "list") {
+  if (!result.market && marketAction !== "list") {
     throw new Error("Сервер не вернул результат операции рынка");
   }
-
   return result.market;
 }
 
 function marketResourceName(resource) {
   return ({
-    wood:"🪵 Дерево",
-    stone:"🪨 Камень",
-    food:"🍎 Еда"
+    wood:"🪵 Дерево",stone:"🪨 Камень",food:"🍎 Еда"
   })[resource] || "Неизвестный ресурс";
 }
 
@@ -1027,7 +719,7 @@ function renderMarketOffers() {
   const container = document.getElementById("playerMarketList");
   container.replaceChildren();
 
-  if(!marketOffers.length) {
+  if (!marketOffers.length) {
     const empty = document.createElement("p");
     empty.className = "muted";
     empty.textContent = "Пока нет открытых объявлений.";
@@ -1035,7 +727,7 @@ function renderMarketOffers() {
     return;
   }
 
-  for(const offer of marketOffers) {
+  for (const offer of marketOffers) {
     const card = document.createElement("div");
     card.className = "row";
 
@@ -1047,18 +739,15 @@ function renderMarketOffers() {
 
     const details = document.createElement("div");
     details.className = "muted";
-    details.textContent =
-      `${Number(offer.quantity)} шт. · ${Number(offer.price)} 🪙`;
+    details.textContent = `${Number(offer.quantity)} шт. · ${Number(offer.price)} 🪙`;
 
     info.append(title,details);
 
     const action = document.createElement("button");
-
-    const mine =
-      currentPlayerId &&
+    const mine = currentPlayerId &&
       String(offer.seller_id) === String(currentPlayerId);
 
-    if(mine) {
+    if (mine) {
       action.className = "secondary";
       action.textContent = "Отменить";
       action.onclick = () => cancelMarketOffer(offer.id);
@@ -1068,64 +757,47 @@ function renderMarketOffers() {
     }
 
     action.disabled = !connected || marketBusy || busy;
-
     card.append(info,action);
     container.appendChild(card);
   }
 }
 
 async function loadMarket() {
-  if(!connected || marketBusy || busy) return;
+  if (!connected || marketBusy || busy) return;
 
   marketBusy = true;
-  renderReferral();
+  render();
   renderMarketOffers();
 
   try {
     const result = await marketRequest("list");
-
     marketOffers = Array.isArray(result)
       ? result
-      : Array.isArray(result?.offers)
-        ? result.offers
-        : [];
-
+      : Array.isArray(result?.offers) ? result.offers : [];
   } catch(error) {
     console.error("Market loading:",error);
-
     const container = document.getElementById("playerMarketList");
     container.textContent = error.message;
-
   } finally {
     marketBusy = false;
-    renderMarketOffers();
     render();
   }
 }
 
 async function createMarketOffer() {
-  if(!connected || marketBusy || busy) {
+  if (!connected || marketBusy || busy) {
     msg("Подожди завершения текущего действия");
     return;
   }
 
-  const resource =
-    document.getElementById("marketResource").value;
+  const resource = document.getElementById("marketResource").value;
+  const quantity = Number(document.getElementById("marketQuantity").value);
+  const price = Number(document.getElementById("marketPrice").value);
 
-  const quantity =
-    Number(document.getElementById("marketQuantity").value);
-
-  const price =
-    Number(document.getElementById("marketPrice").value);
-
-  if(
+  if (
     !["wood","stone","food"].includes(resource) ||
-    !Number.isSafeInteger(quantity) ||
-    quantity < 1 ||
-    quantity > 100000 ||
-    !Number.isSafeInteger(price) ||
-    price < 1 ||
-    price > 100000000
+    !Number.isSafeInteger(quantity) || quantity < 1 || quantity > 100000 ||
+    !Number.isSafeInteger(price) || price < 1 || price > 100000000
   ) {
     msg("Проверь количество и цену");
     return;
@@ -1135,33 +807,21 @@ async function createMarketOffer() {
   render();
 
   try {
-    await marketRequest("create",{
-      resource,
-      quantity,
-      price
-    });
-
+    await marketRequest("create",{resource,quantity,price});
     applyGame(await gameRequest(null));
     msg("Объявление выставлено!");
-
   } catch(error) {
     console.error("Market create:",error);
     msg(error.message || "Ошибка создания объявления");
-
   } finally {
     marketBusy = false;
-
-    if(connected) {
-      await loadMarket();
-    }
-
     render();
+    if (connected) loadMarket();
   }
 }
 
 async function buyMarketOffer(id) {
-  if(!connected || marketBusy || busy) return;
-
+  if (!connected || marketBusy || busy) return;
   marketBusy = true;
   render();
 
@@ -1169,25 +829,18 @@ async function buyMarketOffer(id) {
     await marketRequest("buy",{offerId:id});
     applyGame(await gameRequest(null));
     msg("Покупка прошла успешно!");
-
   } catch(error) {
     console.error("Market buy:",error);
     msg(error.message || "Ошибка покупки");
-
   } finally {
     marketBusy = false;
-
-    if(connected) {
-      await loadMarket();
-    }
-
     render();
+    if (connected) loadMarket();
   }
 }
 
 async function cancelMarketOffer(id) {
-  if(!connected || marketBusy || busy) return;
-
+  if (!connected || marketBusy || busy) return;
   marketBusy = true;
   render();
 
@@ -1195,44 +848,29 @@ async function cancelMarketOffer(id) {
     await marketRequest("cancel",{offerId:id});
     applyGame(await gameRequest(null));
     msg("Объявление отменено");
-
   } catch(error) {
     console.error("Market cancel:",error);
     msg(error.message || "Ошибка отмены");
-
   } finally {
     marketBusy = false;
-
-    if(connected) {
-      await loadMarket();
-    }
-
     render();
+    if (connected) loadMarket();
   }
 }
 
 /* DAILY CASE TIMER */
-
 function renderDailyCase() {
   const btn = document.getElementById("dailyCaseBtn");
   const info = document.getElementById("dailyCaseInfo");
-
   if (!btn || !info) return;
 
   const last = Date.parse(s.lastDailyCaseAt || "");
-  const next = Number.isFinite(last)
-    ? last + 24 * 60 * 60 * 1000
-    : 0;
-
+  const next = Number.isFinite(last) ? last + 24*60*60*1000 : 0;
   const remaining = next - Date.now();
   const available = !last || remaining <= 0;
 
-  btn.disabled =
-    !connected || busy || marketBusy || !available;
-
-  btn.textContent = available
-    ? "🎁 Открыть кейс"
-    : "🔒 Кейс уже открыт";
+  btn.disabled = !connected || busy || marketBusy || !available;
+  btn.textContent = available ? "🎁 Открыть кейс" : "🔒 Кейс уже открыт";
 
   if (!connected) {
     info.textContent = "Подключись к игре, чтобы открыть кейс.";
@@ -1240,102 +878,73 @@ function renderDailyCase() {
   }
 
   if (available) {
-    info.textContent =
-      "Кейс доступен! Возможные награды: 1–10 💎, " +
-      "50–200 🪙, 20–60 🪵, 10–40 🪨 или 20–60 🍖.";
+    info.textContent = "Кейс доступен! Возможные награды: 1–10 💎, 50–200 🪙, 20–60 🪵, 10–40 🪨 или 20–60 🍖.";
     return;
   }
 
-  const totalSeconds = Math.ceil(remaining / 1000);
-  const hours = Math.floor(totalSeconds / 3600);
-  const minutes = Math.floor((totalSeconds % 3600) / 60);
-  const seconds = totalSeconds % 60;
-
-  const time =
-    String(hours).padStart(2, "0") + ":" +
-    String(minutes).padStart(2, "0") + ":" +
-    String(seconds).padStart(2, "0");
+  const totalSeconds = Math.ceil(remaining/1000);
+  const hours = Math.floor(totalSeconds/3600);
+  const minutes = Math.floor((totalSeconds%3600)/60);
+  const seconds = totalSeconds%60;
+  const time = String(hours).padStart(2,"0")+":"+
+    String(minutes).padStart(2,"0")+":"+
+    String(seconds).padStart(2,"0");
 
   info.textContent = `Следующий кейс через ${time}`;
 }
 
 /* RENDER */
-
 function render() {
   document.getElementById("coins").textContent = s.coins;
 
   document.getElementById("resourceGrid").innerHTML = [
-    ["wood","🪵","Дерево"],
-    ["stone","🪨","Камень"],
-    ["food","🍖","Еда"]
+    ["wood","🪵","Дерево"],["stone","🪨","Камень"],["food","🍖","Еда"]
   ].map(([key,emoji,name]) =>
-    `<div class="stat">
-      ${emoji}
-      <b>${s[key]}</b>
-      <small class="muted">${name}</small>
-    </div>`
+    `<div class="stat">${emoji}<b>${s[key]}</b><small class="muted">${name}</small></div>`
   ).join("");
 
-  document.getElementById("levelPill").textContent =
-    "БАЗА · УРОВЕНЬ " + s.base;
-
+  document.getElementById("levelPill").textContent = "БАЗА · УРОВЕНЬ " + s.base;
   document.getElementById("baseEmoji").textContent =
     s.base >= 5 ? "🏰" : s.base >= 3 ? "🏡" : "🏕️";
-
   document.getElementById("baseTitle").textContent =
     s.base === 1 ? "Первый лагерь" : "Поселение уровня " + s.base;
-
-  document.getElementById("xpBar").style.width =
-    (s.xp % 100) + "%";
-
-  document.getElementById("xpText").textContent =
-    (s.xp % 100) + " / 100 опыта";
+  document.getElementById("xpBar").style.width = (s.xp%100) + "%";
+  document.getElementById("xpText").textContent = (s.xp%100) + " / 100 опыта";
 
   /* BUILDINGS */
-
   document.getElementById("buildings").innerHTML =
     Object.entries(defs).map(([id,d]) => {
       const level = s.buildings[id] || 0;
       const mult = Math.pow(1.65,level);
+      const cost = Math.ceil(d.cost*mult);
+      const wood = Math.ceil(d.wood*mult);
+      const stone = Math.ceil(d.stone*mult);
+      const rate = d.res === "storage"
+        ? "Лимит склада +100/ур."
+        : d.res === "market"
+          ? "Открывает торговлю NPC"
+          : "Производство: " + (d.rate*level) + " ед./ч";
 
-      const cost = Math.ceil(d.cost * mult);
-      const wood = Math.ceil(d.wood * mult);
-      const stone = Math.ceil(d.stone * mult);
-
-      const rate =
-        d.res === "storage"
-          ? "Лимит склада +100/ур."
-          : d.res === "market"
-            ? "Открывает торговлю NPC"
-            : "Производство: " + (d.rate * level) + " ед./ч";
-
-      return `
-        <div class="card building">
-          <div class="ico">${d.ico}</div>
-          <div class="info">
-            <b>${d.name} · ур. ${level}</b>
-            <div class="muted">${level ? rate : "Строительство"}</div>
-            <small class="muted">
-              🪙 ${cost} · 🪵 ${wood} · 🪨 ${stone}
-            </small>
-          </div>
-          <button onclick="upgrade('${id}')" ${!connected || busy || marketBusy ? "disabled" : ""}>
-            ${level ? "Улучшить" : "Построить"}
-          </button>
+      return `<div class="card building">
+        <div class="ico">${d.ico}</div>
+        <div class="info">
+          <b>${d.name} · ур. ${level}</b>
+          <div class="muted">${level ? rate : "Строительство"}</div>
+          <small class="muted">🪙 ${cost} · 🪵 ${wood} · 🪨 ${stone}</small>
         </div>
-      `;
+        <button onclick="upgrade('${id}')" ${!connected || busy || marketBusy ? "disabled" : ""}>
+          ${level ? "Улучшить" : "Построить"}
+        </button>
+      </div>`;
     }).join("");
 
   /* NPC MARKET */
-
   document.getElementById("npcMarket").innerHTML =
     Object.entries(goods).map(([key,g]) => `
       <div class="row">
         <div>
           <b>${g.label}</b>
-          <div class="muted">
-            Купить ${g.buy} 🪙 · Продать ${g.sell} 🪙
-          </div>
+          <div class="muted">Купить ${g.buy} 🪙 · Продать ${g.sell} 🪙</div>
         </div>
         <div>
           <input id="qty-${key}" type="number" min="1" max="999" value="10" style="width:65px">
@@ -1346,37 +955,17 @@ function render() {
     `).join("");
 
   /* TASKS */
-
   document.getElementById("tasksList").innerHTML = [
-    [
-      "wood",
-      "Собиратель",
-      "Сделай 10 действий добычи",
-      s.gatherCount >= 10,
-      "30 🪙"
-    ],
-    [
-      "build",
-      "Первый строитель",
-      "Построй или улучши здание",
-      Object.values(s.buildings).some(x => x >= 1),
-      "60 🪙 + 1 💎"
-    ],
-    [
-      "xp",
-      "Путь выжившего",
-      "Набери 50 опыта",
-      s.xp >= 50,
-      "30 🪙"
-    ]
+    ["wood","Собиратель","Сделай 10 действий добычи",s.gatherCount>=10,"30 🪙"],
+    ["build","Первый строитель","Построй или улучши здание",Object.values(s.buildings).some(x=>x>=1),"60 🪙 + 1 💎"],
+    ["xp","Путь выжившего","Набери 50 опыта",s.xp>=50,"30 🪙"]
   ].map(([id,name,desc,ready,reward]) => `
     <div class="card">
       <b>${name}</b>
       <p class="muted">${desc}</p>
       <div class="row">
         <span>${reward}</span>
-        <button
-          ${!ready || s.claimed.includes(id) || !connected || busy || marketBusy ? "disabled" : ""}
+        <button ${!ready || s.claimed.includes(id) || !connected || busy || marketBusy ? "disabled" : ""}
           onclick="claim('${id}')">
           ${s.claimed.includes(id) ? "Получено" : "Забрать"}
         </button>
@@ -1384,62 +973,49 @@ function render() {
     </div>
   `).join("");
 
-  /* DAILY CASE */
-
   renderDailyCase();
 
   /* EVENTS */
-
   const today = new Date().toISOString().slice(0,10);
-
   document.getElementById("eventBtn").disabled =
     s.lastEvent === today || !connected || busy || marketBusy;
-
   document.getElementById("eventStatus").textContent =
-    s.lastEvent === today
-      ? "Сегодня ты уже участвовал."
-      : "Событие доступно один раз в сутки.";
+    s.lastEvent === today ? "Сегодня ты уже участвовал." : "Событие доступно один раз в сутки.";
 
   /* PROFILE */
-
   document.getElementById("xp").textContent = s.xp;
   document.getElementById("baseLevel").textContent = s.base;
   document.getElementById("gems").textContent = s.gems;
   document.getElementById("profileCoins").textContent = s.coins;
-
   document.getElementById("profileLevel").textContent =
-    "Уровень " + (1 + Math.floor(s.xp / 100));
+    "Уровень " + (1+Math.floor(s.xp/100));
 
   document.getElementById("createOfferBtn").disabled =
     !connected || busy || marketBusy;
 
- document.querySelectorAll(
-  "#base button:not(#dailyCaseBtn), #profile button:not(#shareReferralBtn):not(#copyReferralBtn)"
-).forEach(button => {
-  if (!connected || busy || marketBusy) {
-    button.disabled = true;
-  }
-});
+  /*
+    ВАЖНО:
+    Здесь блокируются только игровые кнопки с onclick.
+    Кнопки рефералов управляются отдельно через renderReferral().
+    Кнопка ежедневного кейса сохраняет собственную блокировку по таймеру.
+  */
+  document.querySelectorAll("#base button[onclick],#profile button[onclick]").forEach(button => {
+    button.disabled = !connected || busy || marketBusy;
+  });
+
   renderReferral();
   renderMarketOffers();
   renderShop();
 }
 
 /* START */
-
-document.getElementById("shareReferralBtn")
-  ?.addEventListener("click", shareReferral);
-
-document.getElementById("copyReferralBtn")
-  ?.addEventListener("click", copyReferralLink);
+document.getElementById("shareReferralBtn").addEventListener("click",shareReferral);
+document.getElementById("copyReferralBtn").addEventListener("click",copyReferralLink);
 
 render();
 connectGameWorld();
 
-setInterval(() => {
-  renderDailyCase();
-}, 1000);
-
+setInterval(renderDailyCase,1000);
 </script>
 </body>
 </html>
