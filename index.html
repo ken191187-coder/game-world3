@@ -1410,10 +1410,13 @@ function render() {
   document.getElementById("createOfferBtn").disabled =
     !connected || busy || marketBusy;
 
-  document.querySelectorAll("#base button,#profile button").forEach(button => {
-    button.disabled = !connected || busy || marketBusy;
-  });
-
+ document.querySelectorAll(
+  "#base button:not(#dailyCaseBtn), #profile button:not(#shareReferralBtn):not(#copyReferralBtn)"
+).forEach(button => {
+  if (!connected || busy || marketBusy) {
+    button.disabled = true;
+  }
+});
   renderReferral();
   renderMarketOffers();
   renderShop();
