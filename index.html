@@ -1,639 +1,191 @@
 
-
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ru">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<meta name="theme-color" content="#071827">
 <title>Game World — Зов снежных земель</title>
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
 <style>
-:root {
-  --bg:#091522;
-  --panel:#12263a;
-  --panel2:#19334b;
-  --blue:#65c9ff;
-  --gold:#ffd77a;
-  --text:#f0f7ff;
-  --muted:#9bb2c8;
-  --green:#75e0a2;
-  --red:#ff8585;
+:root{--bg:#071827;--panel:#102b40;--panel2:#163b55;--line:#2d607d;--ice:#8be1ff;--gold:#ffd98c;--txt:#f1f9ff;--muted:#a7c1d3;--green:#7ce2ae}
+*{box-sizing:border-box}body{margin:0;color:var(--txt);font-family:Inter,system-ui,Arial,sans-serif;background:radial-gradient(ellipse at 50% -10%,#28617d 0,#102b40 34%,#071827 75%);padding-bottom:104px;min-height:100vh}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.25;background-image:radial-gradient(#dff8ff 1px,transparent 1px);background-size:34px 34px;mask-image:linear-gradient(#000,transparent 70%)}
+header{padding:22px 15px 14px;text-align:center;position:relative}
+.brand{font-size:27px;font-weight:1000;letter-spacing:2px;text-shadow:0 0 22px #67d8ff}
+.season{font-size:11px;letter-spacing:3px;color:var(--gold);margin-top:6px}
+.wrap{max-width:720px;margin:auto;padding:0 13px;position:relative}
+.card{position:relative;overflow:hidden;border:1px solid #2a5872;border-radius:20px;padding:16px;margin:11px 0;background:linear-gradient(145deg,rgba(26,65,91,.96),rgba(12,34,52,.98));box-shadow:0 12px 30px #0004}
+.card:after{content:"";position:absolute;width:150px;height:150px;right:-80px;top:-90px;border-radius:50%;background:#7edfff18;filter:blur(4px);pointer-events:none}
+h2,h3,h4,p{margin-top:0}h3{font-size:16px;margin-bottom:13px;color:#d8f3ff}
+h2{font-size:22px;margin:5px 0}.muted{color:var(--muted);font-size:12px}
+.hero{background:linear-gradient(135deg,#1b4b68,#10263b 75%);border-color:#4a91b2}
+.heroTop{display:flex;justify-content:space-between;align-items:center;gap:12px}.castle{font-size:48px;filter:drop-shadow(0 5px 10px #0008)}
+.pill{display:inline-flex;border:1px solid #6daac4;background:#0a2438;border-radius:30px;padding:6px 10px;color:#c9efff;font-size:11px}
+.xpbar{height:9px;border-radius:20px;background:#061522;margin:12px 0 6px;overflow:hidden}.xpbar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#58bce9,#b3f2ff);box-shadow:0 0 12px #69d7ff}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.stat{padding:12px;border-radius:14px;background:#081e30;border:1px solid #234a64}.stat small{display:block;color:var(--muted);font-size:11px}.stat b{display:block;font-size:19px;margin-top:5px}
+button{border:0;border-radius:12px;padding:11px 13px;font-weight:800;color:#062033;background:linear-gradient(135deg,#b4efff,#62bce6);cursor:pointer;box-shadow:0 4px 12px #0002}
+button:active{transform:scale(.98)}button.secondary{color:#eaf8ff;background:#234c67;border:1px solid #47718a;box-shadow:none}button.gold{background:linear-gradient(135deg,#ffe7ac,#d6a84d)}button.full{width:100%;margin-top:9px}
+.tile{background:linear-gradient(145deg,#0a2235,#102e45);border:1px solid #2b536c;border-radius:16px;padding:13px;min-width:0}.tile .emoji{font-size:27px}.tile h4{font-size:14px;margin:7px 0 4px}.tile p{font-size:11px;color:var(--muted);min-height:30px;margin-bottom:8px}.tile button{width:100%;font-size:12px;padding:10px 5px}
+.row{display:flex;align-items:center;justify-content:space-between;gap:10px}.line{height:1px;background:#31556b;margin:10px 0}
+.page{display:none}.page.active{display:block}
+.nav{
+ position:fixed;bottom:0;left:0;right:0;z-index:20;
+ display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;
+ padding:9px 10px calc(9px + env(safe-area-inset-bottom));
+ background:linear-gradient(180deg,rgba(10,31,48,.94),rgba(4,17,29,.99));
+ border-top:1px solid rgba(116,205,239,.28);
+ box-shadow:0 -10px 35px #0006;
+ backdrop-filter:blur(18px);
 }
-*{box-sizing:border-box}
-body{
-  margin:0;
-  background:radial-gradient(circle at top,#1c4260 0,#091522 55%);
-  color:var(--text);
-  font-family:Arial,sans-serif;
-  padding-bottom:95px;
+.nav button{
+ position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;
+ gap:4px;min-width:0;min-height:57px;padding:7px 3px;
+ color:#91aec2;background:transparent;border:1px solid transparent;
+ border-radius:15px;box-shadow:none;font-size:10px;font-weight:750;
+ letter-spacing:.15px;transition:background .18s ease,border-color .18s ease,color .18s ease;
 }
-button{font:inherit}
-.top{
-  padding:18px 15px 12px;
-  text-align:center;
+.nav button span{
+ display:grid;place-items:center;width:29px;height:27px;font-size:20px;line-height:1;
+ filter:saturate(.8);transition:transform .18s ease,filter .18s ease;
 }
-.logo{
-  font-size:25px;
-  font-weight:900;
-  color:#dff5ff;
-  text-shadow:0 0 18px #65c9ff;
+.nav button.active{
+ color:#eafaff;
+ background:linear-gradient(145deg,rgba(74,166,207,.28),rgba(31,83,115,.38));
+ border-color:rgba(125,215,248,.42);
+ box-shadow:inset 0 1px 0 #d6f6ff22,0 3px 14px #2a9acb22;
 }
-.season{
-  color:var(--gold);
-  font-size:13px;
-  margin-top:5px;
+.nav button.active:before{
+ content:"";position:absolute;top:-1px;left:28%;right:28%;height:2px;
+ border-radius:0 0 5px 5px;background:#9ceaff;box-shadow:0 0 10px #65d8ff;
 }
-.container{padding:0 12px;max-width:700px;margin:auto}
-.card{
-  background:linear-gradient(145deg,#19364f,#102338);
-  border:1px solid #31536e;
-  border-radius:17px;
-  padding:15px;
-  margin:10px 0;
-  box-shadow:0 7px 20px #0004;
-}
-.card h3{margin:0 0 12px;color:#c8eaff}
-.stats{
-  display:grid;
-  grid-template-columns:repeat(2,1fr);
-  gap:9px;
-}
-.stat{
-  background:#0b1d2e;
-  padding:10px;
-  border-radius:12px;
-  font-size:13px;
-}
-.stat b{display:block;font-size:17px;margin-top:4px}
-.muted{color:var(--muted);font-size:12px}
-.progress{
-  height:10px;
-  background:#071421;
-  border-radius:20px;
-  overflow:hidden;
-  margin:9px 0;
-}
-.progress div{
-  height:100%;
-  width:0%;
-  background:linear-gradient(90deg,#4da9e5,#8ce4ff);
-}
-button{
-  border:0;
-  border-radius:11px;
-  padding:11px 13px;
-  color:#061725;
-  font-weight:800;
-  background:linear-gradient(135deg,#8cddff,#4da9e5);
-  cursor:pointer;
-}
-button:disabled{opacity:.45}
-button.secondary{
-  background:#294760;color:#eaf7ff;
-  border:1px solid #456985;
-}
-button.gold{
-  background:linear-gradient(135deg,#ffe6a2,#dcae4d);
-}
-button.red{background:#a84655;color:white}
-button.full{width:100%;margin-top:8px}
-.grid{
-  display:grid;
-  grid-template-columns:repeat(2,minmax(0,1fr));
-  gap:9px;
-}
-.item{
-  background:#0c2032;
-  border:1px solid #294760;
-  border-radius:13px;
-  padding:12px;
-}
-.item .emoji{font-size:27px}
-.item h4{margin:7px 0 4px}
-.item p{font-size:12px;color:var(--muted);min-height:30px}
-.item button{width:100%;margin-top:7px}
-.row{
-  display:flex;justify-content:space-between;
-  align-items:center;gap:8px;
-}
-.hidden{display:none!important}
-.page{display:none}
-.page.active{display:block}
-.tabs{
-  position:fixed;bottom:0;left:0;right:0;
-  display:grid;grid-template-columns:repeat(4,1fr);
-  gap:4px;padding:9px 7px calc(9px + env(safe-area-inset-bottom));
-  background:#081522f5;border-top:1px solid #31516a;
-  z-index:10;
-}
-.tab{
-  background:transparent;color:#9fb8cd;
-  padding:9px 2px;font-size:11px;
-  border-radius:10px;
-}
-.tab.active{background:#1c405c;color:#fff}
-.tab span{display:block;font-size:20px;margin-bottom:3px}
-.notice{
-  background:#173d4b;border:1px solid #327184;
-  padding:10px;border-radius:10px;
-  font-size:12px;margin:8px 0;
-}
-.reward{color:var(--gold)}
-.listrow{
-  display:flex;justify-content:space-between;
-  padding:10px 0;border-bottom:1px solid #29445b;
-  gap:10px;font-size:13px;
-}
-.smallbtn{padding:7px 10px;font-size:12px}
-#toast{
-  position:fixed;left:50%;bottom:90px;
-  transform:translateX(-50%);
-  background:#eaf7ff;color:#102235;
-  padding:12px 17px;border-radius:12px;
-  z-index:30;display:none;max-width:90%;
-  font-size:13px;font-weight:bold;
-}
-input{
-  width:100%;padding:12px;border-radius:10px;
-  background:#081a2a;border:1px solid #456985;
-  color:white;margin:6px 0;
-}
+.nav button.active span{transform:translateY(-1px) scale(1.08);filter:drop-shadow(0 0 7px #6ddcff)}
+.nav button:active{transform:scale(.97)}
+@media(max-width:360px){.nav{gap:3px;padding-left:6px;padding-right:6px}.nav button{font-size:9px}}
+.notice{padding:11px;border:1px solid #356780;background:#0b293d;border-radius:13px;color:#c9e8f7;font-size:12px;line-height:1.5}
+.refLink{word-break:break-all;padding:11px;background:#071c2c;border:1px solid #3a6c86;border-radius:11px;font-size:12px;color:#c8edff}
+.rewardrow{display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid #25465d;font-size:12px}.rewardrow b{color:var(--gold);text-align:right}
+.badge{font-size:10px;border:1px solid #4e809a;border-radius:30px;padding:4px 7px;color:#bcecff}
+#toast{display:none;position:fixed;z-index:40;left:50%;bottom:92px;transform:translateX(-50%);max-width:90%;background:#e7f8ff;color:#082237;padding:12px 17px;border-radius:13px;font-size:13px;font-weight:800;box-shadow:0 8px 25px #0008}
+input{width:100%;padding:12px;border-radius:11px;border:1px solid #3b6b84;background:#061b2b;color:#dff7ff}
+.small{font-size:11px;color:var(--muted)}
+@media(min-width:560px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 </style>
 </head>
 <body>
+<header><div class="brand">❄ GAME WORLD ❄</div><div class="season">СЕЗОН I · ЗОВ СНЕЖНЫХ ЗЕМЕЛЬ</div></header>
+<main class="wrap">
+<section id="home" class="page active">
+ <div class="card hero">
+  <div class="heroTop"><div><span class="pill">ТВОЯ СЕВЕРНАЯ БАЗА</span><h2 id="baseName">Снежное поселение</h2><div class="muted">Уровень <b id="level">1</b> · <b id="xp">0</b> XP</div></div><div class="castle">🏰</div></div>
+  <div class="xpbar"><i id="xpBar"></i></div><div class="small" id="xpText">Прогресс следующего уровня</div>
+ </div>
+ <div class="card"><h3>💠 Казна и запасы</h3><div class="grid">
+  <div class="stat"><small>🪵 Дерево</small><b id="wood">0</b></div><div class="stat"><small>🪨 Камень</small><b id="stone">0</b></div>
+  <div class="stat"><small>⛓️ Железо</small><b id="iron">0</b></div><div class="stat"><small>💎 Кристаллы</small><b id="gems">0</b></div>
+  <div class="stat"><small>🪙 Монеты</small><b id="coins">0</b></div><div class="stat"><small>🗝️ Ключи</small><b id="keys">0</b></div>
+ </div></div>
+ <div class="card"><h3>🌌 Зов Севера</h3><div class="notice">Снежные земли открыты! Добывай ресурсы, развивай поселение, строй укрепления и собирай редкие награды. Твоё приключение начинается здесь.</div></div>
+</section>
 
-<header class="top">
-  <div class="logo">❄️ GAME WORLD ❄️</div>
-  <div class="season">СЕЗОН I · ЗОВ СНЕЖНЫХ ЗЕМЕЛЬ</div>
-</header>
+<section id="game" class="page">
+ <div class="card"><h3>⛏️ Добыча ресурсов</h3><div class="grid">
+  <div class="tile"><div class="emoji">🪵</div><h4>Лес</h4><p>Добыча древесины для строительства.</p><button onclick="act('gather',{resource:'wood'})">Рубить дерево</button></div>
+  <div class="tile"><div class="emoji">🪨</div><h4>Каменоломня</h4><p>Камень для укрепления базы.</p><button onclick="act('gather',{resource:'stone'})">Добывать камень</button></div>
+  <div class="tile"><div class="emoji">⛓️</div><h4>Железная жила</h4><p>Редкий металл для улучшений.</p><button onclick="act('gather',{resource:'iron'})">Добывать железо</button></div>
+  <div class="tile"><div class="emoji">💎</div><h4>Кристальная пещера</h4><p>Ценные северные кристаллы.</p><button onclick="act('gather',{resource:'gems'})">Искать кристаллы</button></div>
+ </div></div>
+ <div class="card"><h3>🏗️ Развитие поселения</h3><div class="notice" id="upgradeInfo">Улучшай базу, чтобы открывать новые этапы развития.</div><button class="gold full" onclick="act('upgrade_base',{})">⬆ Улучшить базу</button></div>
+ <div class="card"><h3>🛠️ Постройки</h3><div class="grid">
+  <div class="tile"><div class="emoji">🪓</div><h4>Лесопилка</h4><p>Производственный объект.</p><button onclick="build('sawmill')">Построить</button></div>
+  <div class="tile"><div class="emoji">⛏️</div><h4>Шахта</h4><p>Добывающий объект.</p><button onclick="build('mine')">Построить</button></div>
+  <div class="tile"><div class="emoji">🏠</div><h4>Дом</h4><p>Расширяй своё поселение.</p><button onclick="build('house')">Построить</button></div>
+  <div class="tile"><div class="emoji">🏰</div><h4>Крепость</h4><p>Мощь и защита Севера.</p><button onclick="build('fortress')">Построить</button></div>
+ </div><div class="notice" id="buildings" style="margin-top:10px">Твои постройки появятся здесь.</div></div>
+ <div class="card"><h3>🎁 Сокровищница кейсов</h3><div class="grid">
+  <div class="tile"><div class="emoji">📦</div><h4>Обычный</h4><p id="case_normal">0 шт.</p><button onclick="openCase('normal')">Открыть</button></div>
+  <div class="tile"><div class="emoji">⛏️</div><h4>Шахтёрский</h4><p id="case_miner">0 шт.</p><button onclick="openCase('miner')">Открыть</button></div>
+  <div class="tile"><div class="emoji">👑</div><h4>Королевский</h4><p id="case_royal">0 шт.</p><button onclick="openCase('royal')">Открыть</button></div>
+  <div class="tile"><div class="emoji">🏆</div><h4>Императорский</h4><p id="case_imperial">0 шт.</p><button onclick="openCase('imperial')">Открыть</button></div>
+  <div class="tile"><div class="emoji">🍀</div><h4>На удачу</h4><p>Испытай удачу с монетами.</p><button onclick="showLuck()">Испытать</button></div>
+  <div class="tile"><div class="emoji">🎄</div><h4>Зимний</h4><p id="case_winter">0 шт.</p><button onclick="openCase('winter')">Открыть</button></div>
+ </div><div class="small" style="margin-top:10px">В королевском кейсе есть небольшой шанс получить Telegram-розу, в императорском — Telegram-торт. Пока это заявки на выдачу, а не автоматическая отправка подарка.</div></div>
+ <div class="card" id="luckBox"><h3>🍀 Испытание удачи</h3><div class="notice">Ставка — 50 монет. При успехе выплата зависит от множителя.</div><div class="grid" style="margin-top:10px"><button onclick="luck(2)">x2</button><button onclick="luck(4)">x4</button><button onclick="luck(6)">x6</button></div></div>
+</section>
 
-<div class="container">
+<section id="community" class="page">
+ <div class="card"><h3>🏆 Рейтинг игроков</h3><div class="row"><button class="secondary" onclick="loadTop('base')">По базе</button><button class="secondary" onclick="loadTop('referrals')">По друзьям</button></div><div id="leaderboard" style="margin-top:12px" class="notice">Загружаем рейтинг...</div></div>
+ <div class="card"><h3>🤝 Сообщество Севера</h3><div class="notice">Приглашай друзей через свой профиль, вместе развивайте базы и соревнуйтесь за место в рейтинге!</div></div>
+</section>
 
-  <section id="home" class="page active">
-    <div class="card">
-      <div class="row">
-        <div>
-          <div class="muted">ТВОЯ БАЗА</div>
-          <h2 id="baseName">Снежное поселение</h2>
-          <div class="muted">Уровень <b id="level">1</b> · <span id="xp">0</span> XP</div>
-        </div>
-        <div style="font-size:42px">🏰</div>
-      </div>
-      <div class="progress"><div id="xpBar"></div></div>
-      <div class="muted" id="xpText">Прогресс следующего уровня</div>
-    </div>
+<section id="profile" class="page">
+ <div class="card hero"><div class="row"><div><span class="pill">ПРОФИЛЬ ИССЛЕДОВАТЕЛЯ</span><h2 id="playerName">Игрок</h2><div class="muted" id="playerId">Telegram ID: —</div></div><div class="castle">🧭</div></div><div class="line"></div><div class="row"><span class="muted">Твоя база</span><b id="profileBase">Снежное поселение</b></div><div class="row" style="margin-top:8px"><span class="muted">Уровень</span><b id="profileLevel">1</b></div></div>
 
-    <div class="card">
-      <h3>📦 Твои ресурсы</h3>
-      <div class="stats">
-        <div class="stat">🪵 Дерево<b id="wood">0</b></div>
-        <div class="stat">🪨 Камень<b id="stone">0</b></div>
-        <div class="stat">⛓️ Железо<b id="iron">0</b></div>
-        <div class="stat">💎 Кристаллы<b id="gems">0</b></div>
-        <div class="stat">🪙 Монеты<b id="coins">0</b></div>
-        <div class="stat">🗝️ Ключи<b id="keys">0</b></div>
-      </div>
-    </div>
+ <div class="card"><div class="row"><h3 style="margin:0">👥 Твоя реферальная система</h3><span class="badge">НАГРАДЫ</span></div>
+  <p class="muted" style="margin-top:10px">Приглашай новых игроков. Когда приглашённый впервые совершит добычу, он будет засчитан в твою реферальную систему.</p>
+  <div class="grid" style="margin:12px 0"><div class="stat"><small>Приглашено игроков</small><b id="friendsCount">0</b></div><div class="stat"><small>Следующая награда</small><b id="nextReward">1 друг</b></div></div>
+  <div class="small">Твоя персональная ссылка</div><div id="inviteLink" class="refLink" style="margin-top:7px">Загружаем ссылку...</div>
+  <button class="full" onclick="copyInvite()">📋 Скопировать приглашение</button><button class="secondary full" onclick="shareInvite()">📨 Отправить другу</button>
+  <div class="line"></div><h3>🎯 Прогресс наград</h3><div id="refProgress"></div>
+ </div>
 
-    <div class="card">
-      <h3>📊 Статистика добычи</h3>
-      <div class="stats">
-        <div class="stat">🪵 Всего дерева<b id="totalWood">0</b></div>
-        <div class="stat">🪨 Всего камня<b id="totalStone">0</b></div>
-        <div class="stat">⛓️ Всего железа<b id="totalIron">0</b></div>
-        <div class="stat">👥 Приглашено друзей<b id="friends">0</b></div>
-      </div>
-    </div>
-
-    <div class="card">
-      <h3>🌨️ Новости сезона</h3>
-      <div class="notice">
-        Северные земли ждут своих исследователей.
-        Развивай базу, собирай ресурсы, открывай кейсы
-        и приглашай друзей!
-      </div>
-    </div>
-  </section>
-
-  <section id="game" class="page">
-    <div class="card">
-      <h3>⛏️ Ручная добыча</h3>
-      <div class="grid">
-        <div class="item">
-          <div class="emoji">🪵</div>
-          <h4>Дерево</h4>
-          <p>Собирай древесину для развития поселения.</p>
-          <button onclick="act('gather',{resource:'wood'})">Рубить</button>
-        </div>
-        <div class="item">
-          <div class="emoji">🪨</div>
-          <h4>Камень</h4>
-          <p>Камень нужен для строительства.</p>
-          <button onclick="act('gather',{resource:'stone'})">Добывать</button>
-        </div>
-        <div class="item">
-          <div class="emoji">⛓️</div>
-          <h4>Железо</h4>
-          <p>Ценный материал для улучшений.</p>
-          <button onclick="act('gather',{resource:'iron'})">Добывать</button>
-        </div>
-        <div class="item">
-          <div class="emoji">💎</div>
-          <h4>Кристаллы</h4>
-          <p>Редкий ресурс северных земель.</p>
-          <button onclick="act('gather',{resource:'gems'})">Искать</button>
-        </div>
-      </div>
-    </div>
-
-    <div class="card">
-      <h3>🏗️ Развитие базы</h3>
-      <p class="muted">Улучшай базу, чтобы открывать новые этапы.</p>
-      <div class="notice" id="upgradeInfo">Загрузка стоимости улучшения...</div>
-      <button class="gold full" onclick="act('upgrade_base',{})">⬆️ Улучшить базу</button>
-    </div>
-
-    <div class="card">
-      <h3>🛠️ Постройки</h3>
-      <div class="grid">
-        <div class="item">
-          <div class="emoji">🪓</div>
-          <h4>Лесопилка</h4>
-          <p>Помогает развивать добычу дерева.</p>
-          <button onclick="build('sawmill')">Построить</button>
-        </div>
-        <div class="item">
-          <div class="emoji">⛏️</div>
-          <h4>Шахта</h4>
-          <p>Открывает новые возможности добычи.</p>
-          <button onclick="build('mine')">Построить</button>
-        </div>
-        <div class="item">
-          <div class="emoji">🏠</div>
-          <h4>Дом</h4>
-          <p>Развивай своё поселение.</p>
-          <button onclick="build('house')">Построить</button>
-        </div>
-        <div class="item">
-          <div class="emoji">🏰</div>
-          <h4>Крепость</h4>
-          <p>Символ могущества твоей базы.</p>
-          <button onclick="build('fortress')">Построить</button>
-        </div>
-      </div>
-      <div id="buildings" class="notice">Постройки загружаются...</div>
-    </div>
-
-    <div class="card">
-      <h3>🎁 Кейсы</h3>
-      <div class="grid">
-        <div class="item">
-          <div class="emoji">📦</div>
-          <h4>Обычный кейс</h4>
-          <p>Небольшие полезные награды.</p>
-          <button onclick="openCase('normal')">Открыть</button>
-        </div>
-        <div class="item">
-          <div class="emoji">⛏️</div>
-          <h4>Шахтёрский</h4>
-          <p>Ресурсы для развития.</p>
-          <button onclick="openCase('miner')">Открыть</button>
-        </div>
-        <div class="item">
-          <div class="emoji">👑</div>
-          <h4>Королевский</h4>
-          <p>Редкие награды и небольшой шанс на Telegram-розу.</p>
-          <button onclick="openCase('royal')">Открыть</button>
-        </div>
-        <div class="item">
-          <div class="emoji">🏆</div>
-          <h4>Императорский</h4>
-          <p>Ценные награды и небольшой шанс на Telegram-торт.</p>
-          <button onclick="openCase('imperial')">Открыть</button>
-        </div>
-        <div class="item">
-          <div class="emoji">🍀</div>
-          <h4>На удачу</h4>
-          <p>Попробуй увеличить ставку в 2, 4 или 6 раз.</p>
-          <button onclick="showLuck()">Испытать удачу</button>
-        </div>
-        <div class="item">
-          <div class="emoji">🎄</div>
-          <h4>Зимний кейс</h4>
-          <p>Особые сезонные награды.</p>
-          <button onclick="openCase('winter')">Открыть</button>
-        </div>
-      </div>
-    </div>
-
-    <div class="card">
-      <h3>🍀 Испытание удачи</h3>
-      <p class="muted">Ставка списывается в монетах. Выигрыш зависит от результата игры.</p>
-      <div class="grid">
-        <button onclick="luck(2)">Множитель x2</button>
-        <button onclick="luck(4)">Множитель x4</button>
-        <button onclick="luck(6)">Множитель x6</button>
-      </div>
-    </div>
-  </section>
-
-  <section id="community" class="page">
-    <div class="card">
-      <h3>👥 Приглашай друзей</h3>
-      <p class="muted">Отправляй свою ссылку. Награды выдаются за достижение определённых рубежей.</p>
-      <input id="inviteLink" readonly value="">
-      <button class="full" onclick="copyInvite()">📋 Скопировать ссылку</button>
-      <button class="secondary full" onclick="shareInvite()">📨 Пригласить друга</button>
-    </div>
-
-    <div class="card">
-      <h3>🎯 Реферальные награды</h3>
-      <div class="listrow"><span>1 друг</span><b class="reward">50 дерева</b></div>
-      <div class="listrow"><span>3 друга</span><b class="reward">50 камня</b></div>
-      <div class="listrow"><span>5 друзей</span><b class="reward">50 железа</b></div>
-      <div class="listrow"><span>10 друзей</span><b class="reward">1 обычный кейс</b></div>
-      <div class="listrow"><span>15 друзей</span><b class="reward">100 дерева + 100 камня</b></div>
-      <div class="listrow"><span>20 друзей</span><b class="reward">1 шахтёрский кейс</b></div>
-      <div class="listrow"><span>25 друзей</span><b class="reward">100 железа</b></div>
-      <div class="listrow"><span>30 друзей</span><b class="reward">1 обычный кейс</b></div>
-      <div class="listrow"><span>35 друзей</span><b class="reward">Шахтёрский кейс + ключ</b></div>
-      <div class="listrow"><span>40 друзей</span><b class="reward">1 королевский кейс</b></div>
-      <div class="listrow"><span>45 друзей</span><b class="reward">2 ключа + королевский кейс</b></div>
-      <div class="listrow"><span>50 друзей</span><b class="reward">Императорский кейс + ключ</b></div>
-      <p class="muted">Каждый рубеж выдаётся один раз. Промежуточные приглашения отдельных наград не дают.</p>
-    </div>
-
-    <div class="card">
-      <h3>🏆 Рейтинг игроков</h3>
-      <button class="secondary" onclick="loadTop('base')">По развитию базы</button>
-      <button class="secondary" onclick="loadTop('referrals')">По приглашениям</button>
-      <div id="leaderboard" style="margin-top:12px">Загрузка рейтинга...</div>
-    </div>
-  </section>
-
-  <section id="profile" class="page">
-    <div class="card">
-      <h3>👤 Профиль игрока</h3>
-      <div class="row">
-        <div>
-          <div id="playerName">Игрок</div>
-          <div class="muted" id="playerId">Telegram ID: —</div>
-        </div>
-        <div style="font-size:40px">🧑‍🚀</div>
-      </div>
-      <div class="notice">Твоя база: <b id="profileBase">Снежное поселение</b></div>
-      <div class="notice">Приглашено друзей: <b id="profileFriends">0</b></div>
-    </div>
-
-    <div class="card">
-      <h3>🖼️ Рамки профиля</h3>
-      <div class="grid">
-        <div class="item">❄️<h4>Снежная</h4><button onclick="selectFrame('snow')">Выбрать</button></div>
-        <div class="item">👑<h4>Королевская</h4><button onclick="selectFrame('royal')">Выбрать</button></div>
-        <div class="item">🏆<h4>Императорская</h4><button onclick="selectFrame('imperial')">Выбрать</button></div>
-        <div class="item">🌌<h4>Северное сияние</h4><button onclick="selectFrame('aurora')">Выбрать</button></div>
-      </div>
-    </div>
-
-    <div class="card">
-      <h3>🏅 Достижения</h3>
-      <div id="achievements" class="notice">Достижения появятся здесь.</div>
-    </div>
-
-    <div class="card">
-      <h3>🎫 Ключи</h3>
-      <p class="muted">Ключи начисляются администрацией. Временная система выдачи ключей — вручную.</p>
-      <div class="stat">Твои ключи: <b id="profileKeys">0</b></div>
-    </div>
-  </section>
-
-</div>
-
-<nav class="tabs">
-  <button class="tab active" onclick="showPage('home',this)"><span>🏠</span>Главная</button>
-  <button class="tab" onclick="showPage('game',this)"><span>⚒️</span>Игра</button>
-  <button class="tab" onclick="showPage('community',this)"><span>👥</span>Сообщество</button>
-  <button class="tab" onclick="showPage('profile',this)"><span>👤</span>Профиль</button>
-</nav>
-
+ <div class="card"><h3>🖼️ Рамка профиля</h3><div class="grid">
+  <div class="tile"><div class="emoji">❄️</div><h4>Снежная</h4><button onclick="selectFrame('snow')">Выбрать</button></div>
+  <div class="tile"><div class="emoji">👑</div><h4>Королевская</h4><button onclick="selectFrame('royal')">Выбрать</button></div>
+  <div class="tile"><div class="emoji">🏆</div><h4>Императорская</h4><button onclick="selectFrame('imperial')">Выбрать</button></div>
+  <div class="tile"><div class="emoji">🌌</div><h4>Северное сияние</h4><button onclick="selectFrame('aurora')">Выбрать</button></div>
+ </div><div class="notice" style="margin-top:10px">Текущая рамка: <b id="currentFrame">Снежная</b></div></div>
+ <div class="card"><h3>🏅 Достижения</h3><div id="achievements" class="notice">Первые достижения ждут тебя впереди.</div></div>
+ <div class="card"><h3>🗝️ Ключи</h3><div class="notice">Ключи временно начисляются администратором вручную. В наличии: <b id="profileKeys">0</b></div></div>
+</section>
+</main>
+<nav class="nav"><button class="active" onclick="showPage('home',this)"><span>🏠</span>Главная</button><button onclick="showPage('game',this)"><span>⚒️</span>Игра</button><button onclick="showPage('community',this)"><span>👥</span>Сообщество</button><button onclick="showPage('profile',this)"><span>🧭</span>Профиль</button></nav>
 <div id="toast"></div>
-
 <script>
-const SUPABASE_URL = "https://rooubdiygeevmvgkclex.supabase.co";
-const SUPABASE_KEY = "sb_publishable_Z-8zUHJJPWTb0nZIWDxibQ_Lav_k5P_";
-const API_URL = SUPABASE_URL + "/functions/v1/gameworld-api";
-
-const tg = window.Telegram?.WebApp;
-if(tg){
-  tg.ready();
-  tg.expand();
+const SUPABASE_URL="https://rooubdiygeevmvgkclex.supabase.co";
+const SUPABASE_KEY="sb_publishable_Z-8zUHJJPWTb0nZIWDxibQ_Lav_k5P_";
+const API_URL=SUPABASE_URL+"/functions/v1/gameworld-api";
+const tg=window.Telegram?.WebApp; if(tg){tg.ready();tg.expand();}
+let player={}, referral={count:0,claimed:[]}, topType="base";
+const milestones=[
+[1,"50 дерева"],[3,"50 камня"],[5,"50 железа"],[10,"Обычный кейс"],
+[15,"100 дерева + 100 камня"],[20,"Шахтёрский кейс"],[25,"100 железа"],
+[30,"Обычный кейс"],[35,"Шахтёрский кейс + ключ"],[40,"Королевский кейс"],
+[45,"2 ключа + королевский кейс"],[50,"Императорский кейс + ключ"]
+];
+const stages=["Снежное поселение","Зимняя деревня","Зимний городок","Зимний город","Зимняя провинция","Зимняя губерния","Северное княжество","Зимнее королевство","Северное царство","Зимняя империя"];
+function stageName(l){return stages[Math.min(9,Math.max(0,Math.floor((l-1)/5)))];}
+function toast(t){let e=document.getElementById("toast");e.textContent=t;e.style.display="block";clearTimeout(window.tt);window.tt=setTimeout(()=>e.style.display="none",2600);}
+function showPage(id,b){document.querySelectorAll(".page").forEach(x=>x.classList.remove("active"));document.getElementById(id).classList.add("active");document.querySelectorAll(".nav button").forEach(x=>x.classList.remove("active"));if(b)b.classList.add("active");if(id==="community")loadTop(topType);}
+async function api(action,data={}){const initData=tg?.initData||"";if(!initData)throw Error("Открой Game World через Telegram.");const res=await fetch(API_URL,{method:"POST",headers:{"Content-Type":"application/json","apikey":SUPABASE_KEY,"Authorization":"Bearer "+SUPABASE_KEY},body:JSON.stringify({action,initData,...data})});let j=await res.json();if(!res.ok||j.error)throw Error(j.error||"Ошибка сервера");return j;}
+async function refresh(){const j=await api("load");player=j.player||{};referral=j.referral||{count:player.friends_count||0,claimed:[]};render();}
+function el(id,v){let x=document.getElementById(id);if(x)x.textContent=v??0;}
+function render(){
+ const s=player||{},r=s.resources||{},c=r.cases||{},l=Number(s.level||1),xp=Number(s.xp||0);
+ el("baseName",stageName(l));el("profileBase",stageName(l));el("level",l);el("profileLevel",l);el("xp",xp);
+ el("wood",r.wood);el("stone",r.stone);el("iron",r.iron);el("gems",r.gems);el("coins",r.coins);el("keys",r.keys);el("profileKeys",r.keys);
+ let remaining=xp;for(let i=1;i<l;i++)remaining-=100+(i-1)*50;const need=l>=50?0:100+(l-1)*50;document.getElementById("xpBar").style.width=(need?Math.min(100,Math.max(0,remaining)/need*100):100)+"%";el("xpText",l>=50?"Максимальный уровень достигнут":Math.max(0,remaining)+" / "+need+" XP до следующего уровня");
+ const user=tg?.initDataUnsafe?.user;el("playerName",user?.first_name||"Игрок");el("playerId",user?.id?"Telegram ID: "+user.id:"Telegram ID: —");
+ const cases=["normal","miner","royal","imperial","winter"];cases.forEach(k=>el("case_"+k,(c[k]||0)+" шт."));
+ const b=s.buildings||{};el("buildings",Object.entries(b).filter(([k,v])=>v).map(([k,v])=>k+": "+v).join(" · ")||"Построек пока нет");
+ el("currentFrame",({snow:"Снежная",royal:"Королевская",imperial:"Императорская",aurora:"Северное сияние"})[s.frame]||"Снежная");
+ el("achievements",(s.achievements||[]).join(" · ")||"Первые достижения ждут тебя впереди.");
+ const count=Number(referral.count??s.friends_count??0);el("friendsCount",count);
+ const next=milestones.find(([n])=>n>count);el("nextReward",next?next[0]+" друзей":"Все рубежи пройдены!");
+ const claimed=new Set(referral.claimed||[]);
+ document.getElementById("refProgress").innerHTML=milestones.map(([n,reward])=>`<div class="rewardrow"><span>${n} ${n===1?"друг":"друзей"} ${claimed.has(n)?"✓":""}</span><b>${reward}${claimed.has(n)?" · получено":count>=n?" · начисляется":" · "+Math.max(0,n-count)+" осталось"}</b></div>`).join("");
+ const link="https://t.me/GameWorld_Survival_Bot?startapp=ref_"+(user?.id||"");el("inviteLink",user?.id?link:"Открой игру в Telegram, чтобы получить ссылку.");
 }
-
-let player = {};
-let currentTop = "base";
-
-function toast(message){
-  const el=document.getElementById("toast");
-  el.textContent=message;
-  el.style.display="block";
-  clearTimeout(window.toastTimer);
-  window.toastTimer=setTimeout(()=>el.style.display="none",2800);
-}
-
-function showPage(id,btn){
-  document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
-  document.getElementById(id).classList.add("active");
-  document.querySelectorAll(".tab").forEach(t=>t.classList.remove("active"));
-  if(btn)btn.classList.add("active");
-  if(id==="community")loadTop(currentTop);
-}
-
-function getInitData(){
-  return tg?.initData || "";
-}
-
-async function api(action,data={}){
-  const initData=getInitData();
-  if(!initData){
-    throw new Error("Открой игру через Telegram, чтобы войти в аккаунт.");
-  }
-
-  const response=await fetch(API_URL,{
-    method:"POST",
-    headers:{
-      "Content-Type":"application/json",
-      "apikey":SUPABASE_KEY,
-      "Authorization":"Bearer "+SUPABASE_KEY
-    },
-    body:JSON.stringify({
-      action,
-      initData,
-      ...data
-    })
-  });
-
-  let result;
-  try{result=await response.json()}catch(e){
-    throw new Error("Сервер вернул неправильный ответ.");
-  }
-
-  if(!response.ok || result.error){
-    throw new Error(result.error || "Ошибка сервера.");
-  }
-  return result;
-}
-
-async function act(action,data){
-  try{
-    toast("Выполняется...");
-    const result=await api(action,data);
-    if(result.player)player=result.player;
-    else if(result.state)player=result.state;
-    else if(result.resources)player=result;
-    await refresh();
-    toast(result.message || "Готово!");
-  }catch(e){
-    toast(e.message);
-  }
-}
-
-async function build(name){
-  await act("build",{building:name});
-}
-
-async function openCase(type){
-  if(!confirm("Открыть этот кейс?"))return;
-  await act("open_case",{case_type:type});
-}
-
-async function luck(multiplier){
-  if(!confirm("Испытать удачу с множителем x"+multiplier+"?"))return;
-  await act("luck",{multiplier});
-}
-
-function showLuck(){
-  document.querySelector("#game .card:last-child").scrollIntoView({behavior:"smooth"});
-}
-
-async function selectFrame(frame){
-  await act("select_frame",{frame});
-}
-
-function copyInvite(){
-  const input=document.getElementById("inviteLink");
-  if(!input.value)return toast("Ссылка ещё не готова.");
-  input.select();
-  if(navigator.clipboard){
-    navigator.clipboard.writeText(input.value).then(()=>toast("Ссылка скопирована!"))
-      .catch(()=>toast("Выдели и скопируй ссылку вручную."));
-  }else{
-    toast("Выдели и скопируй ссылку вручную.");
-  }
-}
-
-function shareInvite(){
-  const link=document.getElementById("inviteLink").value;
-  if(!link)return toast("Ссылка ещё не готова.");
-  const text=encodeURIComponent("Заходи в Game World! Развивай свою базу вместе со мной ❄️");
-  const url="https://t.me/share/url?url="+encodeURIComponent(link)+"&text="+text;
-  if(tg?.openTelegramLink)tg.openTelegramLink(url);
-  else window.open(url,"_blank");
-}
-
-function getBaseName(level){
-  const stages=[
-    "Снежное поселение",
-    "Зимняя деревня",
-    "Зимний городок",
-    "Зимний город",
-    "Зимняя провинция",
-    "Зимняя губерния",
-    "Северное княжество",
-    "Зимнее королевство",
-    "Северное царство",
-    "Зимняя империя"
-  ];
-  const index=Math.min(9,Math.max(0,Math.floor((level-1)/5)));
-  return stages[index];
-}
-
-function setText(id,value){
-  const el=document.getElementById(id);
-  if(el)el.textContent=value ?? 0;
-}
-
-function refreshUI(){
-  const p=player || {};
-  const resources=p.resources || p;
-  const gathered=p.gathered || p.total_gathered || {};
-  const level=Number(p.level || p.base_level || 1);
-  const xp=Number(p.xp || 0);
-  const base=p.base_name || getBaseName(level);
-
-  setText("baseName",base);
-  setText("profileBase",base);
-  setText("level",level);
-  setText("xp",xp);
-  setText("wood",resources.wood);
-  setText("stone",resources.stone);
-  setText("iron",resources.iron);
-  setText("gems",resources.gems);
-  setText("coins",resources.coins);
-  setText("keys",resources.keys ?? p.keys);
-  setText("profileKeys",resources.keys ?? p.keys);
-  setText("totalWood",gathered.wood);
-  setText("totalStone",gathered.stone);
-  setText("totalIron",gathered.iron);
-  setText("friends",p.friends_count ?? p.friends ?? 0);
-  setText("profileFriends",p.friends_count ?? p.friends ?? 0);
-
-  const nextXP=Number(p.next_level_xp || (100+Math.max(0,level-1)*50));
-  const progress=nextXP>0?Math.min(100,xp/nextXP*100):0;
-  document.getElementById("xpBar").style.width=progress+"%";
-  setText("xpText",xp+" / "+nextXP+" XP до следующего уровня");
-
-  const user=tg?.initDataUnsafe?.user;
-  setText("playerName",user?.first_name || "Игрок");
-  setText("playerId",user?.id ? "Telegram ID: "+user.id : "Telegram ID: —");
-
-  const buildings=p.buildings || {};
-  document.getElementById("buildings").textContent=
-    "Постройки: "+Object.entries(buildings)
-      .filter(([k,v])=>v)
-      .map(([k,v])=>k+" ("+v+")").join(", ") || "Пока нет построек";
-
-  const achievements=p.achievements || [];
-  document.getElementById("achievements").textContent=
-    achievements.length ? achievements.join(" · ") : "Пока нет открытых достижений.";
-
-  document.getElementById("upgradeInfo").textContent=
-    "Текущий уровень: "+level+". Стоимость следующего улучшения рассчитывается сервером.";
-}
-
-async function refresh(){
-  try{
-    const result=await api("load");
-    player=result.player || result.state || result;
-    refreshUI();
-    setupInvite();
-  }catch(e){
-    toast(e.message);
-  }
-}
-
-function setupInvite(){
-  const user=tg?.initDataUnsafe?.user;
-  if(!user?.id)return;
-  const link="https://t.me/GameWorld_Survival_Bot?startapp=ref_"+user.id;
-  document.getElementById("inviteLink").value=link;
-}
-
-async function loadTop(type){
-  currentTop=type;
-  const box=document.getElementById("leaderboard");
-  box.textContent="Загрузка...";
-  try{
-    const result=await api("leaderboard",{type});
-    const rows=result.players || result.leaderboard || [];
-    if(!rows.length){
-      box.textCo
+async function act(a,d){try{toast("Обрабатываем...");const j=await api(a,d);if(j.player)player=j.player;if(j.referral)referral=j.referral;await refresh();toast(j.message||"Готово!");}catch(e){toast(e.message);}}
+function build(n){act("build",{building:n});}
+function openCase(n){if(confirm("Открыть кейс?"))act("open_case",{case_type:n});}
+function luck(n){if(confirm("Испытать удачу с множителем x"+n+"?"))act("luck",{multiplier:n});}
+function showLuck(){document.getElementById("luckBox").scrollIntoView({behavior:"smooth"});}
+function selectFrame(n){act("select_frame",{frame:n});}
+function copyInvite(){const t=document.getElementById("inviteLink").textContent;if(!t.startsWith("https://"))return toast("Ссылка пока недоступна.");if(navigator.clipboard)navigator.clipboard.writeText(t).then(()=>toast("Ссылка скопирована!")).catch(()=>toast("Не удалось скопировать."));else toast("Выдели ссылку и скопируй её.");}
+function shareInvite(){const t=document.getElementById("inviteLink").textContent;if(!t.startsWith("https://"))return toast("Ссылка пока недоступна.");const u="https://t.me/share/url?url="+encodeURIComponent(t)+"&text="+encodeURIComponent("Присоединяйся к Game World! ❄️");if(tg?.openTelegramLink)tg.openTelegramLink(u);else location.href=u;}
+async function loadTop(type){topType=type;const box=document.getElementById("leaderboard");box.textContent="Загрузка рейтинга...";try{const j=await api("leaderboard",{type});box.innerHTML="";(j.players||[]).forEach((p,i)=>{let d=document.createElement("div");d.className="rewardrow";let a=document.createElement("span"),b=document.createElement("b");a.textContent=(i+1)+". "+p.name;b.textContent=type==="referrals"?p.referrals+" друзей":"Уровень "+p.level;d.append(a,b);box.append(d);});if(!box.children.length)box.textContent="Пока нет игроков в рейтинге.";}catch(e){box.textContent=e.message;}}
+async function boot(){try{await refresh();}catch(e){toast(e.message);}}
+boot();
+</script>
+</body></html>
