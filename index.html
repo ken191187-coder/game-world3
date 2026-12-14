@@ -601,10 +601,26 @@ function applyGame(result) {
     player.experience ?? saved.xp ?? defaults.xp
   );
 
-  const calculatedLevel = Math.max(
-    1,
-    1 + Math.floor(experience / 100)
-  );
+ const calculatedLevel = Math.max(
+  1,
+  1 + Math.floor(experience / 100)
+);
+
+const levelTitles = [
+  "Зарождение",
+  "Поселение",
+  "Лагерь",
+  "Деревня",
+  "Городок",
+  "Город",
+  "Мегаполис",
+  "Регион",
+  "Держава",
+  "Империя"
+];
+
+const calculatedLevelName =
+  levelTitles[Math.min(9, Math.floor((calculatedLevel - 1) / 5))];
 
   s = {
     ...structuredClone(defaults),
