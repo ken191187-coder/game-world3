@@ -1,1427 +1,576 @@
 
-<!doctype html>
+
+<!DOCTYPE html>
 <html lang="ru">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<meta name="theme-color" content="#101522">
-<title>Game World</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Game World — Зов снежных земель</title>
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
-
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
-:root{
---bg:#101522;--panel:#1b2639;--panel2:#26344b;
---line:#34435b;--gold:#f2c45e;--muted:#9baac0;
---txt:#f4f6fb;--green:#80c995
+:root {
+  --bg:#071626;
+  --panel:#102940;
+  --panel2:#173750;
+  --blue:#65caff;
+  --gold:#ffd477;
+  --text:#f1f8ff;
+  --muted:#a8c1d4;
+  --border:#315a76;
+  --green:#70e0a2;
+  --red:#ff8585;
 }
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--txt);font:15px Arial,sans-serif;padding-bottom:84px}
-header{background:#171f30;padding:16px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:3}
-.brand{font-weight:900;color:var(--gold);font-size:20px}
-.wallet{background:var(--panel2);padding:10px;border-radius:12px;color:var(--gold);font-weight:bold}
-main{max-width:680px;margin:auto;padding:15px}
-.page{display:none}
-.page.active{display:block}
-h2{font-size:19px;margin:12px 0}
-.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:15px;margin:12px 0}
-.hero{text-align:center;background:linear-gradient(145deg,#29445a,#1b2639);padding:22px}
-.hero .emoji{font-size:65px}
-.muted{color:var(--muted);font-size:13px}
-.gold{color:var(--gold)}
-.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:9px}
-.stat{background:var(--panel2);border-radius:12px;padding:12px;text-align:center}
-.stat b{display:block;font-size:20px;margin:5px}
-.row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}
-.row:last-child{border:0}
-button{border:0;border-radius:11px;background:var(--gold);color:#171b24;font-weight:bold;padding:11px 13px;font-size:13px;cursor:pointer}
-button.secondary{background:#34445e;color:white}
-button:disabled{opacity:.4;cursor:not-allowed}
-.full{width:100%;margin-top:9px}
-.nav{position:fixed;bottom:0;left:0;right:0;background:#171f30;border-top:1px solid var(--line);display:flex;justify-content:space-around;padding:8px 2px max(8px,env(safe-area-inset-bottom));z-index:5}
-.nav button{background:transparent;color:var(--muted);padding:6px 2px;flex:1;font-size:10px}
-.nav button.active{color:var(--gold)}
-.nav span{display:block;font-size:19px;margin-bottom:3px}
-.pill{display:inline-block;background:#31435a;border-radius:20px;padding:5px 9px;font-size:11px;color:#cbd6e6}
-.progress{height:8px;background:#35445a;border-radius:9px;overflow:hidden;margin:8px 0}
-.bar{height:100%;background:var(--green)}
-input,select{background:#111a29;border:1px solid var(--line);color:white;border-radius:9px;padding:10px;max-width:100%}
-.notice{font-size:12px;color:var(--muted);line-height:1.45}
-.building{display:flex;gap:12px;align-items:center}
-.building .ico{font-size:29px}
-.building .info{flex:1;min-width:0}
-.toast{position:fixed;top:75px;left:50%;transform:translateX(-50%);background:#263b32;border:1px solid #47745a;padding:11px 16px;border-radius:12px;display:none;z-index:9;max-width:90%;text-align:center}
-.connection{margin:10px 15px;padding:12px;border-radius:12px;background:#26344b;text-align:center;overflow-wrap:anywhere}
-.connection button{margin-top:8px}
-.danger{color:#ffb1a9}
-.case-emoji{font-size:58px;text-align:center;margin:15px 0}
-.case-reward{font-size:17px;text-align:center;font-weight:bold;color:var(--gold);margin-top:12px}
-.shop-card{background:linear-gradient(145deg,#263a53,#1b2639);border:1px solid var(--line);border-radius:16px;padding:16px;margin:12px 0}
-.shop-icon{font-size:42px;text-align:center;margin:8px}
-.shop-card h3{text-align:center;margin:8px 0}
-.shop-price{text-align:center;color:var(--gold);font-weight:bold;font-size:18px;margin:12px}
-.shop-note{text-align:center;color:var(--muted);font-size:12px;line-height:1.5}
-.vip-active{color:#80c995;font-weight:bold}
-.vip-inactive{color:var(--muted);font-weight:bold}
-
-/* ВИЗУАЛЬНЫЕ ЭТАПЫ БАЗЫ */
-.base-scene{
+* {box-sizing:border-box}
+body {
+  margin:0;
+  color:var(--text);
+  background:
+    radial-gradient(circle at 50% 0%,#244e70 0%,transparent 45%),
+    linear-gradient(180deg,#071626,#0a2034 65%,#061321);
+  font-family:Arial,sans-serif;
+  min-height:100vh;
+}
+.snow {
+  position:fixed;
+  top:-20px;
+  color:#fff;
+  opacity:.65;
+  pointer-events:none;
+  z-index:1;
+  animation:fall linear infinite;
+}
+@keyframes fall {to{transform:translateY(110vh) rotate(360deg)}}
+header {
   position:relative;
-  height:230px;
-  margin:16px 0 12px;
-  overflow:hidden;
-  border:1px solid rgba(255,255,255,.16);
-  border-radius:18px;
-  background:linear-gradient(180deg,#73b8d5 0%,#b5d8d0 58%,#527b55 59%,#294b39 100%);
-  box-shadow:inset 0 -25px 45px rgba(0,0,0,.2);
-  transition:background .5s ease;
+  z-index:2;
+  text-align:center;
+  padding:18px 12px 12px;
+  background:linear-gradient(90deg,#102c46,#1b4866,#102c46);
+  border-bottom:2px solid #79cfff;
 }
-.base-scene:before{
-  content:"";
-  position:absolute;
-  width:180px;height:180px;
+header h1 {margin:0;font-size:25px;color:#d8f3ff}
+header p {margin:6px 0 0;color:#c0d9e9;font-size:12px}
+.lights {
+  height:8px;
+  margin-top:12px;
+  background:repeating-linear-gradient(90deg,#ffdc70 0 7px,transparent 7px 22px,#70e0a2 22px 29px,transparent 29px 44px);
   border-radius:50%;
-  right:35px;top:-105px;
-  background:rgba(255,231,154,.75);
-  box-shadow:0 0 45px rgba(255,231,154,.45);
+  filter:drop-shadow(0 0 5px #ffe7a0);
 }
-.scene-ground{
-  position:absolute;left:-5%;right:-5%;bottom:-35px;
-  height:95px;border-radius:50% 50% 0 0;
-  background:linear-gradient(180deg,#628b52,#294a35);
+main {
+  position:relative;
+  z-index:2;
+  max-width:650px;
+  margin:auto;
+  padding:12px 12px 100px;
 }
-.scene-building{
-  position:absolute;z-index:2;
-  left:50%;bottom:42px;
+.panel {
+  background:linear-gradient(145deg,rgba(23,55,80,.97),rgba(10,34,54,.97));
+  border:1px solid var(--border);
+  border-radius:16px;
+  padding:14px;
+  margin-bottom:12px;
+  box-shadow:0 5px 18px #0004;
+}
+h2 {font-size:18px;margin:0 0 12px;color:#d9f2ff}
+h3 {font-size:15px;margin:0 0 7px}
+.small {font-size:12px;color:var(--muted)}
+.muted {color:var(--muted)}
+button {
+  border:1px solid #83cfff;
+  border-radius:10px;
+  padding:10px 12px;
+  background:linear-gradient(180deg,#3e91c0,#23618b);
+  color:white;
+  font-weight:bold;
+  cursor:pointer;
+}
+button:disabled {opacity:.45}
+button.secondary {background:#29485f;border-color:#55758c}
+button.gold {background:linear-gradient(180deg,#c99b45,#8f6425);border-color:#ffe0a0}
+button.green {background:linear-gradient(180deg,#31996b,#176342);border-color:#8af0b8}
+button.red {background:linear-gradient(180deg,#a74b54,#743039);border-color:#ff9da4}
+button:active {transform:scale(.98)}
+.row {display:flex;align-items:center;justify-content:space-between;gap:9px}
+.resource-grid {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:8px;
+}
+.resource {
+  background:#0a2034;
+  border:1px solid #31536c;
+  border-radius:11px;
+  padding:10px 5px;
+  text-align:center;
+  font-size:13px;
+}
+.resource b {display:block;font-size:17px;margin-top:5px;color:#fff}
+.progress {
+  height:10px;
+  background:#071725;
+  border-radius:20px;
+  overflow:hidden;
+  border:1px solid #41617a;
+}
+.progress div {
+  height:100%;
+  background:linear-gradient(90deg,#4daee5,#a6eaff);
+  width:0%;
+  transition:width .3s;
+}
+.profile-top {display:flex;align-items:center;gap:13px}
+.avatar {
+  width:76px;height:76px;border-radius:50%;
+  object-fit:cover;background:#31536c;
+  border:4px solid #9bdfff;
+  box-shadow:0 0 15px #62caff88;
+}
+.avatar.frame-ice {border-color:#8cecff}
+.avatar.frame-christmas {border-color:#65e0a1}
+.avatar.frame-royal {border-color:#e8bd65;box-shadow:0 0 15px #ffd477}
+.avatar.frame-imperial {border-color:#d6a5ff;box-shadow:0 0 18px #c58cff}
+.avatar.frame-legend {border-color:#ff8dbe;box-shadow:0 0 18px #ff8dbe}
+.profile-info {flex:1;min-width:0}
+.profile-info strong {font-size:18px;display:block;overflow:hidden;text-overflow:ellipsis}
+.tabs {
+  position:fixed;
+  z-index:10;
+  bottom:0;left:0;right:0;
+  display:flex;
+  justify-content:space-around;
+  gap:3px;
+  padding:8px 3px calc(8px + env(safe-area-inset-bottom));
+  background:#071725f2;
+  border-top:1px solid #315a76;
+}
+.tabs button {
+  flex:1;
+  padding:9px 2px;
+  font-size:11px;
+  background:#15334b;
+  border-color:#345d78;
+}
+.tabs button.active {background:#287caf;border-color:#9bdfff}
+.page {display:none}
+.page.active {display:block}
+.cards {
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:9px;
+}
+.game-card {
+  background:linear-gradient(145deg,#1a405c,#0c263d);
+  border:1px solid #3b6580;
+  border-radius:13px;
+  padding:12px;
+  text-align:center;
+}
+.game-card .emoji {font-size:35px;margin:4px}
+.game-card button {width:100%;margin-top:9px}
+.tag {
+  display:inline-block;
+  padding:4px 8px;
+  background:#244b65;
+  border-radius:20px;
+  font-size:11px;
+  color:#ccecff;
+}
+.item {
+  padding:11px 0;
+  border-bottom:1px solid #31536c;
+}
+.item:last-child {border:0}
+select,input {
+  background:#071c2e;color:white;
+  border:1px solid #426782;border-radius:9px;
+  padding:10px;width:100%;margin:6px 0;
+}
+.notice {
+  background:#102d43;
+  border-left:3px solid var(--gold);
+  padding:10px;border-radius:7px;
+  font-size:12px;color:#d8eaf5;margin:8px 0;
+}
+.toast {
+  position:fixed;z-index:30;bottom:85px;left:50%;
   transform:translateX(-50%);
-  font-size:86px;
-  filter:drop-shadow(0 9px 5px rgba(0,0,0,.28));
-  animation:buildingAppear .5s ease;
+  background:#173d57;border:1px solid #7acfff;
+  padding:12px 18px;border-radius:12px;
+  display:none;max-width:90%;text-align:center;
 }
-.scene-tree{
-  position:absolute;z-index:2;bottom:42px;
-  font-size:47px;
-  filter:drop-shadow(0 5px 3px rgba(0,0,0,.25));
-}
-.scene-tree.left{left:8%}
-.scene-tree.right{right:8%}
-.scene-decoration{
-  position:absolute;z-index:3;left:23%;bottom:38px;
-  font-size:30px;
-}
-.scene-flag{
-  position:absolute;z-index:3;right:24%;bottom:47px;
-  font-size:29px;
-}
-.scene-era{
-  position:absolute;z-index:4;left:10px;bottom:10px;
-  padding:7px 11px;border-radius:20px;
-  background:rgba(12,20,30,.72);
-  color:#fff;font-size:11px;font-weight:bold;
-  letter-spacing:1px;
-}
-.base-next{
-  color:#f4d98c;font-size:12px;margin-top:12px;
-}
-.base-scene[data-stage="settlement"]{
-  background:linear-gradient(180deg,#82c7df 0%,#d4dfbd 58%,#638e58 59%,#345b3e 100%);
-}
-.base-scene[data-stage="fortress"]{
-  background:linear-gradient(180deg,#839eb8 0%,#c2c6bd 58%,#626d60 59%,#343f3b 100%);
-}
-.base-scene[data-stage="castle"]{
-  background:linear-gradient(180deg,#526b91 0%,#a7a9c2 58%,#53566e 59%,#282d46 100%);
-}
-.base-scene[data-stage="citadel"]{
-  background:linear-gradient(180deg,#282e66 0%,#7569a9 58%,#514c80 59%,#252b4e 100%);
-}
-.base-scene[data-stage="citadel"] .scene-building{
-  filter:drop-shadow(0 0 15px rgba(255,220,120,.8));
-}
-.base-scene[data-stage="citadel"] .scene-era{
-  color:#ffe28b;
-  border:1px solid rgba(255,226,139,.55);
-}
-@keyframes buildingAppear{
-  from{opacity:.3;transform:translateX(-50%) translateY(12px) scale(.85)}
-  to{opacity:1;transform:translateX(-50%) translateY(0) scale(1)}
-}
-@media(max-width:380px){
-  .base-scene{height:200px}
-  .scene-building{font-size:72px}
-  .scene-tree{font-size:38px}
-}
+.center {text-align:center}
+.hidden {display:none!important}
 </style>
 </head>
-
 <body>
 <header>
-<div>
-<div class="brand">🌍 GAME WORLD</div>
-<div class="muted">Выживание · развитие · торговля</div>
-</div>
-<div class="wallet">🪙 <span id="coins">500</span></div>
+  <h1>❄️ GAME WORLD ❄️</h1>
+  <p>Первый сезон — «Зов снежных земель»</p>
+  <div class="lights"></div>
 </header>
 
-<div class="connection" id="connectionBox">
-<span id="connectionText">Подключение к серверу...</span>
-<button id="retryConnection" onclick="connectGameWorld()" hidden>Повторить подключение</button>
-</div>
-
 <main>
-<section id="base" class="page active">
-<div class="card hero">
-<div class="pill" id="levelPill">БАЗА · УРОВЕНЬ 1</div>
-
-<div class="base-scene" id="baseScene" data-stage="origin">
-  <div class="scene-ground"></div>
-  <div class="scene-tree left" id="sceneTreeLeft">🌱</div>
-  <div class="scene-tree right" id="sceneTreeLeft">🌱</div>
-  <div class="scene-building" id="sceneBuilding">🪨</div>
-  <div class="scene-decoration" id="sceneDecoration">🔥</div>
-  <div class="scene-flag" id="sceneFlag">🚩</div>
-  <div class="scene-era" id="sceneEra">ЗАРОЖДЕНИЕ · УР. 1</div>
-
-<div class="emoji" id="baseEmoji" hidden>🪨</div>
-<b id="baseTitle">Зарождение</b>
-<p class="muted">Развивай поселение, открывай новые эпохи и строй свою империю.</p>
-<div class="progress"><div class="bar" id="xpBar" style="width:0%"></div></div>
-<small class="muted" id="xpText">0 / 100 опыта</small>
-<div class="base-next" id="baseNext">Следующий этап: Поселение · уровень 4</div>
-</div>
-
-<div class="grid" id="resourceGrid"></div>
-
-<h2>⛏️ Ручная добыча</h2>
-<div class="card">
-<div class="row"><span>🪵 Дерево <small class="muted">+5</small></span><button onclick="gather('wood')">Рубить</button></div>
-<div class="row"><span>🪨 Камень <small class="muted">+3</small></span><button onclick="gather('stone')">Добывать</button></div>
-<div class="row"><span>🌾 Еда <small class="muted">+4</small></span><button onclick="gather('food')">Собирать</button></div>
-<p class="notice">Ручная добыча даёт опыт. Еда не расходуется автоматически.</p>
-</div>
-
-<h2>🏗️ Постройки</h2>
-<div id="buildings"></div>
-</section>
-
-<section id="market" class="page">
-<h2>🏪 Рынок NPC</h2>
-<div class="card">
-<p class="muted">Покупай нужное и продавай излишки.</p>
-<div id="npcMarket"></div>
-</div>
-
-<h2>🤝 Торговля игроков</h2>
-<div class="card">
-<b>📦 Создать объявление</b>
-<p class="muted">Выбери ресурс, количество и общую цену.</p>
-<div class="row">
-<label for="marketResource">Ресурс</label>
-<select id="marketResource">
-<option value="wood">🪵 Дерево</option>
-<option value="stone">🪨 Камень</option>
-<option value="food">🍎 Еда</option>
-</select>
-</div>
-<div class="row">
-<label for="marketQuantity">Количество</label>
-<input id="marketQuantity" type="number" min="1" max="100000" value="10" style="width:120px">
-</div>
-<div class="row">
-<label for="marketPrice">Цена за всё (🪙)</label>
-<input id="marketPrice" type="number" min="1" max="100000000" value="50" style="width:120px">
-</div>
-<button class="full" id="createOfferBtn" onclick="createMarketOffer()">Выставить на рынок</button>
-<p class="notice">Выставленный ресурс сразу списывается со склада.</p>
-</div>
-
-<div class="card">
-<div class="row">
-<b>🛒 Объявления игроков</b>
-<button class="secondary" onclick="loadMarket()">Обновить</button>
-</div>
-<div id="playerMarketList"><p class="muted">Загружаем объявления...</p></div>
-</div>
-</section>
-
-<section id="shop" class="page">
-  <h2>🛍️ Магазин Game World</h2>
-  <div class="card">
-    <b>👑 Статус VIP</b>
-    <p id="shopVipStatus" class="vip-inactive">VIP пока не активен.</p>
-    <p id="shopVipUntil" class="muted">Проверяем статус...</p>
-  </div>
-  <div id="shopProducts"><p class="muted">Загружаем товары...</p></div>
-  <p class="shop-note">Каталог загружается с сервера. Реальная оплата пока не подключена.</p>
-  <button class="secondary full" onclick="loadShopProducts()">🔄 Обновить магазин</button>
-</section>
-
-<section id="leaderboard" class="page">
-  <h2>🏆 Таблица лидеров</h2>
-
-  <div class="card">
-    <button id="baseLeaderboardBtn"
-      onclick="loadLeaderboard('base')">
-      🏰 ТОП баз
-    </button>
-
-    <button id="referralsLeaderboardBtn"
-      class="secondary"
-      onclick="loadLeaderboard('referrals')">
-      👥 ТОП рефералов
-    </button>
-  </div>
-
-  <div class="card">
-    <div id="leaderboardTitle">🏰 Лучшие базы</div>
-    <div id="leaderboardList">
-      Нажми на рейтинг, чтобы загрузить игроков.
+  <section id="home" class="page active">
+    <div class="panel">
+      <div class="profile-top">
+        <img id="avatar" class="avatar" src="https://placehold.co/100x100/173750/ffffff?text=GW">
+        <div class="profile-info">
+          <strong id="playerName">Путешественник</strong>
+          <div class="small" id="playerLevel">Уровень 1</div>
+          <div class="small" id="playerStage">🏕️ Зимнее поселение</div>
+          <div style="margin-top:8px" class="progress"><div id="xpBar"></div></div>
+          <div class="small" id="xpText">0 / 100 XP</div>
+        </div>
+      </div>
     </div>
-  </div>
-</section>
 
-<section id="events" class="page">
-<h2>⚔️ Соревнования и события</h2>
-<div class="card">
-<b>🏁 Испытание собирателей</b>
-<p class="muted">Потрать 20 еды на участие.</p>
-<div class="row">
-<span>Взнос: 20 🍖</span>
-<button id="eventBtn" onclick="joinEvent()">Участвовать</button>
-</div>
-<p class="notice" id="eventStatus"></p>
-</div>
-<div class="card">
-<b>🛡️ Мирные союзы</b>
-<p class="muted">Совместные задания появятся после подключения общего сервера.</p>
-</div>
-</section>
+    <div class="panel">
+      <h2>🎒 Твои ресурсы</h2>
+      <div class="resource-grid">
+        <div class="resource">🪵 Дерево<b id="wood">0</b></div>
+        <div class="resource">🪨 Камень<b id="stone">0</b></div>
+        <div class="resource">⛓️ Железо<b id="iron">0</b></div>
+        <div class="resource">💎 Кристаллы<b id="crystals">0</b></div>
+        <div class="resource">🪙 Монеты<b id="coins">0</b></div>
+        <div class="resource">🔑 Ключи<b id="keys">0</b></div>
+      </div>
+    </div>
 
-<section id="tasks" class="page">
-<h2>📜 Задания</h2>
-<div id="tasksList"></div>
-<div class="card" id="dailyCaseCard">
-<b>🎁 Ежедневный кейс</b>
-<p class="muted">Один бесплатный кейс каждые 24 часа. Пропущенные открытия не накапливаются.</p>
-<div class="case-emoji">🎁</div>
-<button class="full" id="dailyCaseBtn" onclick="openDailyCase()">🎁 Открыть кейс</button>
-<p class="notice" id="dailyCaseInfo">Подключись к игре, чтобы открыть кейс.</p>
-<p class="case-reward" id="dailyCaseReward" aria-live="polite"></p>
-</div>
-</section>
+    <div class="panel">
+      <h2>🏔️ Твоя зимняя база</h2>
+      <div class="center" style="font-size:55px" id="baseEmoji">🏕️</div>
+      <h3 class="center" id="baseName">Зимнее поселение</h3>
+      <div class="small center" id="baseStage">Этап 1 из 10</div>
+      <div class="progress" style="margin:10px 0"><div id="baseBar"></div></div>
+      <button class="gold" style="width:100%" onclick="upgradeBase()">⬆️ Улучшить базу</button>
+      <div class="small center" style="margin-top:7px" id="upgradeCost"></div>
+    </div>
 
-<section id="profile" class="page">
-<h2>👤 Профиль игрока</h2>
-<div class="card" style="text-align:center">
-<div style="font-size:48px">🧑‍🚀</div>
-<b id="playerName">Игрок</b>
-<p class="muted" id="playerId">Telegram ID недоступен</p>
-<h2 class="gold" id="profileLevel">Уровень 1</h2>
-</div>
-<div class="card">
-<div class="row"><span>⭐ Опыт</span><b id="xp">0</b></div>
-<div class="row"><span>🏗️ Уровень базы</span><b id="baseLevel">1</b></div>
-<div class="row"><span>💎 Премиальные жетоны</span><b id="gems">0</b></div>
-<div class="row"><span>🪙 Монеты</span><b id="profileCoins">500</b></div>
-</div>
-<div class="card">
-<b>💎 Удобства за жетоны</b>
-<p class="muted">В этой версии нет покупки за реальные деньги.</p>
-<div class="row"><span>Дополнительный склад (+100)</span><button onclick="buyStorage()">25 💎</button></div>
-<div class="row"><span>Ускорение производства</span><button onclick="boost()">15 💎</button></div>
-<div class="row"><span>Косметический значок</span><button onclick="cosmetic()">10 💎</button></div>
-</div>
-<div class="card" id="referralCard">
-<b>👥 Пригласи друзей</b>
-<p class="muted">Приглашай друзей и получай награды!</p>
-<div class="grid">
-<div class="stat"><b id="referralCount">0</b><small class="muted">Приглашено друзей</small></div>
-<div class="stat"><b id="referralGems">0 💎</b><small class="muted">Получено алмазов</small></div>
-</div>
-<div class="progress"><div class="bar" id="referralProgress" style="width:0%"></div></div>
-<p class="notice" id="referralNext">Следующая награда: 3 приглашения — 1 💎</p>
-<b>🔗 Твоя ссылка</b>
-<input id="referralLink" readonly placeholder="Ссылка появится после подключения" style="width:100%;margin-top:9px">
-<button class="full" id="shareReferralBtn" disabled>📨 Пригласить друзей</button>
-<button class="secondary full" id="copyReferralBtn" disabled>📋 Скопировать ссылку</button>
-<div class="row"><span>Заработано монет</span><b id="referralCoins">0 🪙</b></div>
-<h2>🏆 Награды</h2>
-<div class="row"><span>3 друга</span><b>1 💎</b></div>
-<div class="row"><span>5 друзей</span><b>30 🪙 + 2 💎</b></div>
-<div class="row"><span>10 друзей</span><b>10 💎</b></div>
-<div class="row"><span>20 друзей</span><b>250 🪙 + 10 💎</b></div>
-<div class="row"><span>50 друзей</span><b>700 🪙 + 25 💎</b></div>
-</div>
-<button class="secondary full" onclick="resetGame()">Сбросить локальный прогресс</button>
-</section>
+    <div class="panel">
+      <h2>⛏️ Быстрая добыча</h2>
+      <div class="cards">
+        <div class="game-card"><div class="emoji">🪵</div><b>Дерево</b><p class="small">+5 дерева</p><button onclick="gather('wood')">Рубить</button></div>
+        <div class="game-card"><div class="emoji">🪨</div><b>Камень</b><p class="small">+5 камня</p><button onclick="gather('stone')">Добывать</button></div>
+        <div class="game-card"><div class="emoji">⛓️</div><b>Железо</b><p class="small">+2 железа</p><button onclick="gather('iron')">Копать</button></div>
+        <div class="game-card"><div class="emoji">💎</div><b>Кристаллы</b><p class="small">Редкая добыча</p><button onclick="gather('crystals')">Искать</button></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="cases" class="page">
+    <div class="panel">
+      <h2>🎁 Сундуки и кейсы</h2>
+      <p class="small">Открывай кейсы, собирай награды и развивай свою зимнюю империю.</p>
+      <div class="cards">
+        <div class="game-card">
+          <div class="emoji">📦</div><b>Обычный кейс</b>
+          <p class="small">Базовые ресурсы и монеты</p><span class="tag">1 ключ</span>
+          <button onclick="openCase('wooden')">Открыть</button>
+        </div>
+        <div class="game-card">
+          <div class="emoji">⛏️</div><b>Шахтёрский кейс</b>
+          <p class="small">Железо и кристаллы</p><span class="tag">2 ключа</span>
+          <button onclick="openCase('miner')">Открыть</button>
+        </div>
+        <div class="game-card">
+          <div class="emoji">👑</div><b>Королевский кейс</b>
+          <p class="small">Ценные награды и небольшой шанс на Telegram-подарок «Роза»</p><span class="tag">5 ключей</span>
+          <button class="gold" onclick="openCase('royal')">Открыть</button>
+        </div>
+        <div class="game-card">
+          <div class="emoji">🎲</div><b>На удачу</b>
+          <p class="small">Рискни ради большой награды</p>
+          <select id="luckMultiplier">
+            <option value="2">Множитель x2</option>
+            <option value="4">Множитель x4</option>
+            <option value="6">Множитель x6</option>
+          </select>
+          <button onclick="playLuck()">Испытать удачу</button>
+        </div>
+        <div class="game-card">
+          <div class="emoji">🏰</div><b>Императорский кейс</b>
+          <p class="small">Редкие награды и небольшой шанс на Telegram-подарок «Торт»</p><span class="tag">10 ключей</span>
+          <button class="gold" onclick="openCase('imperial')">Открыть</button>
+        </div>
+        <div class="game-card">
+          <div class="emoji">🎄</div><b>Зимний кейс</b>
+          <p class="small">Временный сезонный сундук</p><span class="tag">3 ключа</span>
+          <button class="green" onclick="openCase('winter')">Открыть</button>
+        </div>
+      </div>
+      <div class="notice">🎁 Выпадение настоящих Telegram-подарков требует отдельной интеграции и подтверждения администратором. Сам кейс не гарантирует автоматическую отправку подарка.</div>
+    </div>
+  </section>
+
+  <section id="buildings" class="page">
+    <div class="panel">
+      <h2>🏗️ Постройки</h2>
+      <div id="buildingList"></div>
+    </div>
+  </section>
+
+  <section id="profile" class="page">
+    <div class="panel">
+      <h2>👤 Профиль игрока</h2>
+      <div class="profile-top">
+        <img id="profileAvatar" class="avatar" src="https://placehold.co/100x100/173750/ffffff?text=GW">
+        <div class="profile-info">
+          <strong id="profileName">Путешественник</strong>
+          <p class="small" id="profileLevel">Уровень 1</p>
+          <p class="small" id="profileXP">0 XP</p>
+        </div>
+      </div>
+      <div class="notice">Твоя рамка и уровень показывают достижения в Game World.</div>
+    </div>
+    <div class="panel">
+      <h2>🖼️ Коллекция рамок</h2>
+      <div id="frameList"></div>
+    </div>
+    <div class="panel">
+      <h2>🏆 Достижения</h2>
+      <div id="achievements">Пока нет открытых достижений.</div>
+    </div>
+  </section>
+
+  <section id="friends" class="page">
+    <div class="panel">
+      <h2>🤝 Друзья и приглашения</h2>
+      <p class="small">Приглашай друзей и развивай свой отряд.</p>
+      <button style="width:100%" onclick="shareInvite()">Пригласить друга</button>
+      <div class="item row"><span>👥 Приглашено друзей</span><b id="friendsCount">0</b></div>
+      <div class="item row"><span>🎁 Награды за друзей</span><b id="friendsRewards">0</b></div>
+    </div>
+  </section>
+
+  <section id="rating" class="page">
+    <div class="panel">
+      <h2>🏆 Рейтинг игроков</h2>
+      <div id="leaderboard"><p class="small">Загрузка рейтинга...</p></div>
+      <button style="width:100%" onclick="loadLeaderboard()">Обновить рейтинг</button>
+    </div>
+  </section>
+
+  <section id="shop" class="page">
+    <div class="panel">
+      <h2>🛒 Магазин</h2>
+      <div class="notice">Бета-версия магазина. Покупки за Telegram Stars должны быть подключены на сервере.</div>
+      <div class="game-card">
+        <div class="emoji">⭐</div>
+        <b>Поддержать Game World</b>
+        <p class="small">Покупки и донаты Telegram Stars появятся после подключения платёжного обработчика.</p>
+        <button onclick="toast('Платёжная система пока находится в бета-разработке')">Подробнее</button>
+      </div>
+    </div>
+  </section>
 </main>
 
-<nav class="nav">
-<button class="active" onclick="tab('base',this)"><span>🏕️</span>База</button>
-<button onclick="tab('market',this)"><span>🏪</span>Рынок</button>
-<button onclick="tab('shop',this)"><span>🛍️</span>Магазин</button>
-<button onclick="tab('leaderboard',this)"><span>🏆</span>Рейтинг</button>
-<button onclick="tab('events',this)"><span>⚔️</span>События</button>
-<button onclick="tab('tasks',this)"><span>📜</span>Задания</button>
-<button onclick="tab('profile',this)"><span>👤</span>Профиль</button>
+<nav class="tabs">
+  <button class="active" onclick="showPage('home',this)">🏠 Главная</button>
+  <button onclick="showPage('cases',this)">🎁 Кейсы</button>
+  <button onclick="showPage('buildings',this)">🏗️ База</button>
+  <button onclick="showPage('profile',this)">👤 Профиль</button>
+  <button onclick="showPage('friends',this)">🤝 Друзья</button>
+  <button onclick="showPage('rating',this)">🏆 Топ</button>
+  <button onclick="showPage('shop',this)">🛒 Магазин</button>
 </nav>
 
 <div class="toast" id="toast"></div>
 
 <script>
-"use strict";
-
-/* TELEGRAM */
-const tg = window.Telegram?.WebApp;
-tg?.ready();
-tg?.expand();
-tg?.setHeaderColor?.("#171f30");
-tg?.setBackgroundColor?.("#101522");
-
-/* SUPABASE */
 const SUPABASE_URL = "https://rooubdiygeevmvgkclex.supabase.co";
-const SHOP_API_URL = `${SUPABASE_URL}/functions/v1/rapid-worker`;
-const SUPABASE_KEY = "sb_publishable_Z-8zUHJJPWTb0nZIWDxibQ_Lav_kP5_";
+const SUPABASE_ANON_KEY = "sb_publishable_Z-8zUHJJPWTb0nZIWDxibQ_Lav_kP5_";
 
-/* DEFAULT DATA */
-const defaults = {
-  coins:500,wood:100,stone:50,food:100,gems:0,
-  xp:0,profileLevel:1,base:1,storage:500,lastDaily:"",
-  lastDailyCaseAt:"",vipUntil:"",lastEvent:"",
-  claimed:[],
-  buildings:{sawmill:0,quarry:0,farm:0,warehouse:0,market:0},
-  gatherCount:0
+const API_URL = SUPABASE_URL + "/functions/v1/gameworld-api";
+const tg = window.Telegram?.WebApp;
+if (tg) {
+  tg.ready();
+  tg.expand();
+  tg.setHeaderColor("#102c46");
+  tg.setBackgroundColor("#071626");
+}
+
+const user = tg?.initDataUnsafe?.user || {};
+const initData = tg?.initData || "";
+
+let player = {
+  wood:0, stone:0, iron:0, crystals:0, coins:0, keys:0,
+  xp:0, level:1, base_stage:1, frame:"basic",
+  friends:0, friends_rewards:0, buildings:{}
 };
 
-const defs = {
-  sawmill:{name:"Лесопилка",ico:"🪵",cost:100,wood:50,stone:20,rate:4,res:"wood"},
-  quarry:{name:"Каменоломня",ico:"🪨",cost:150,wood:40,stone:40,rate:2,res:"stone"},
-  farm:{name:"Ферма",ico:"🌾",cost:100,wood:60,stone:15,rate:3,res:"food"},
-  warehouse:{name:"Склад",ico:"📦",cost:200,wood:80,stone:50,rate:0,res:"storage"},
-  market:{name:"Рынок",ico:"🏪",cost:500,wood:150,stone:100,rate:0,res:"market"}
-};
-
-const goods = {
-  wood:{label:"🪵 Дерево",buy:8,sell:4},
-  stone:{label:"🪨 Камень",buy:12,sell:6},
-  food:{label:"🍖 Еда",buy:6,sell:3}
-};
-
-/* STATE */
-let s = structuredClone(defaults);
-let connected = false;
-let busy = false;
-let marketBusy = false;
-let currentPlayerId = null;
-let marketOffers = [];
-let referralData = null;
-let connectionAttempt = false;
-
-const BOT_USERNAME = "GameWorld_Survival_Bot";
-const user = tg?.initDataUnsafe?.user;
-
-document.getElementById("playerName").textContent = user?.first_name || "Игрок";
-document.getElementById("playerId").textContent =
-  user?.id ? "Telegram ID: " + user.id : "Открой игру через Telegram";
-
-/* MESSAGES */
-function msg(text) {
-  const el = document.getElementById("toast");
-  el.textContent = String(text);
-  el.style.display = "block";
-  clearTimeout(msg.timer);
-  msg.timer = setTimeout(() => el.style.display = "none",3500);
-}
-
-function setConnection(text,retry=false) {
-  document.getElementById("connectionText").textContent = text;
-  document.getElementById("retryConnection").hidden = !retry;
-}
-
-/* REFERRALS */
-function getReferralLink() {
-  const code = referralData?.code;
-  if (typeof code !== "string" || !/^[A-Z0-9_-]{1,64}$/.test(code)) return "";
-  return `https://t.me/${BOT_USERNAME}?startapp=${encodeURIComponent(code)}`;
-}
-
-function renderReferral() {
-  const invited = Number(referralData?.invited || 0);
-  const goals = [3,5,10,20,50];
-  const nextGoal = goals.find(goal => goal > invited);
-  const previousGoal = goals.filter(goal => goal <= invited).pop() || 0;
-  const progress = nextGoal ? ((invited-previousGoal)/(nextGoal-previousGoal))*100 : 100;
-
-  const rewards = {
-    3:"1 💎",5:"30 🪙 + 2 💎",10:"10 💎",
-    20:"250 🪙 + 10 💎",50:"700 🪙 + 25 💎"
-  };
-
-  document.getElementById("referralCount").textContent = invited;
-  document.getElementById("referralGems").textContent =
-    Number(referralData?.reward_gems || 0) + " 💎";
-  document.getElementById("referralCoins").textContent =
-    Number(referralData?.reward_coins || 0) + " 🪙";
-  document.getElementById("referralProgress").style.width = progress + "%";
-  document.getElementById("referralNext").textContent = nextGoal
-    ? `До награды ${rewards[nextGoal]} осталось ${nextGoal-invited} приглашений.`
-    : "Все основные цели достигнуты!";
-
-  const link = getReferralLink();
-  document.getElementById("referralLink").value = link || "Ссылка появится после подключения";
-  document.getElementById("shareReferralBtn").disabled = !connected || !link || busy || marketBusy;
-  document.getElementById("copyReferralBtn").disabled = !connected || !link || busy || marketBusy;
-}
-
-function shareReferral() {
-  const link = getReferralLink();
-  if (!link) return msg("Ссылка ещё не загружена");
-
-  const shareUrl = "https://t.me/share/url?url=" +
-    encodeURIComponent(link) + "&text=" +
-    encodeURIComponent("Присоединяйся ко мне в Game World! 🌍");
-
-  if (tg?.openTelegramLink) tg.openTelegramLink(shareUrl);
-  else window.open(shareUrl,"_blank");
-}
-
-async function copyReferralLink() {
-  const link = getReferralLink();
-  if (!link) return msg("Ссылка ещё не загружена");
-
-  try {
-    await navigator.clipboard.writeText(link);
-    msg("Ссылка скопирована!");
-  } catch {
-    const field = document.getElementById("referralLink");
-    field.focus();
-    field.select();
-    msg(document.execCommand("copy")
-      ? "Ссылка скопирована!"
-      : "Скопируй выделенную ссылку вручную");
-  }
-}
-
-/* RESPONSE HANDLING */
-async function readResponse(response) {
-  const text = await response.text();
-  let result = {};
-
-  if (text) {
-    try { result = JSON.parse(text); }
-    catch { result = {message:text}; }
-  }
-
-  if (!response.ok) {
-    const message = result.error || result.message || result.msg ||
-      result.details || result.hint ||
-      (typeof result === "string" ? result : "");
-    throw new Error("HTTP " + response.status +
-      (message ? ": " + String(message).slice(0,500) : ""));
-  }
-
-  if (!text) throw new Error("Сервер вернул пустой ответ");
-  if (typeof result !== "object" || result === null) {
-    throw new Error("Неправильный формат ответа сервера");
-  }
-  return result;
-}
-
-/* NETWORK */
-async function fetchWithTimeout(url,options={},timeout=15000) {
-  const controller = new AbortController();
-  const timer = setTimeout(() => controller.abort(),timeout);
-
-  try {
-    return await fetch(url,{...options,signal:controller.signal});
-  } catch(error) {
-    if (error.name === "AbortError") {
-      throw new Error("Сервер долго не отвечает. Попробуй ещё раз.");
-    }
-    if (!navigator.onLine) throw new Error("Нет подключения к интернету");
-    throw new Error(error.message || "Ошибка сети");
-  } finally {
-    clearTimeout(timer);
-  }
-}
-
-/* GAME REQUEST */
-async function gameRequest(action,target,quantity,side) {
-  if (!tg?.initData) throw new Error("Открой игру внутри Telegram");
-  if (!SUPABASE_KEY || SUPABASE_KEY.includes("ВСТАВЬ_")) {
-    throw new Error("В index.html не вставлен Publishable key Supabase");
-  }
-
-  const body = {initData:tg.initData};
-
-  if (action) {
-    body.action = action;
-    if (target !== undefined && target !== null) body.target = target;
-
-    if (side) body.quantity = {quantity:quantity || 1,side};
-    else if (quantity !== undefined) body.quantity = quantity;
-  }
-
-  const response = await fetchWithTimeout(
-    `${SUPABASE_URL}/functions/v1/gameworld-api`,
-    {
-      method:"POST",
-      headers:{
-        "Content-Type":"application/json",
-        "apikey":SUPABASE_KEY
-      },
-      body:JSON.stringify(body)
-    }
-  );
-
-  return readResponse(response);
-}
-
-/* GAME DATA */
-function getGameData(result) {
-  return result?.game || result;
-}
-
-
-function applyGame(result) {
-  const data = getGameData(result);
-  const referral = result?.referral || data?.referral;
-
-  if (referral && typeof referral === "object") referralData = referral;
-  if (!data) throw new Error("Сервер не вернул данные игры");
-
-  const player = data.player || result.player || {};
-  if (player.id) currentPlayerId = player.id;
-
-  const resources = data.resources || result.resources || {};
-  const saveRow = data.gameSave || result.gameSave || {};
-  const saved = saveRow.game_state || saveRow || {};
-
-  const experience = Number(
-    player.experience ?? saved.xp ?? defaults.xp
-  );
-
- const calculatedLevel = Math.max(
-  1,
-  1 + Math.floor(experience / 100)
-);
-
-const levelTitles = [
-  "Зарождение",
-  "Поселение",
-  "Лагерь",
-  "Деревня",
-  "Городок",
-  "Город",
-  "Мегаполис",
-  "Регион",
-  "Держава",
-  "Империя"
-];
-
-const calculatedLevelName =
-  levelTitles[Math.min(9, Math.floor((calculatedLevel - 1) / 5))];
-
-  s = {
-    ...structuredClone(defaults),
-    ...saved,
-
-    coins: Number(resources.coins ?? saved.coins ?? defaults.coins),
-    wood: Number(resources.wood ?? saved.wood ?? defaults.wood),
-    stone: Number(resources.stone ?? saved.stone ?? defaults.stone),
-    food: Number(resources.food ?? saved.food ?? defaults.food),
-    gems: Number(resources.gems ?? saved.gems ?? defaults.gems),
-    storage: Number(resources.storage ?? saved.storage ?? defaults.storage),
-
-    xp: experience,
-    profileLevel: calculatedLevel,
-
-    // Уровень базы автоматически зависит от опыта
-    base: calculatedLevel,
-
-    gatherCount: Number(player.gather_count ?? saved.gatherCount ?? 0),
-    lastDaily: player.last_daily ?? saved.lastDaily ?? "",
-    lastDailyCaseAt: saved.lastDailyCaseAt ?? "",
-    vipUntil: player.vip_until ?? saved.vipUntil ?? "",
-    lastEvent: player.last_event ?? saved.lastEvent ?? "",
-    claimed: Array.isArray(saved.claimed) ? saved.claimed : [],
-    buildings: {
-      ...defaults.buildings,
-      ...(saved.buildings || {})
-    }
-  };
-
-  const rows = data.buildings || result.buildings;
-
-  if (Array.isArray(rows)) {
-    for (const b of rows) {
-      if (b.building_type in s.buildings) {
-        s.buildings[b.building_type] = Number(b.level || 0);
-      }
-    }
-  } else if (rows && typeof rows === "object") {
-    for (const [id, b] of Object.entries(rows)) {
-      if (id in s.buildings) {
-        s.buildings[id] = Number(
-          typeof b === "object" ? b.level : b
-        );
-      }
-    }
-  }
-
-  render();
-}
-
-
-/* TABS */
-function tab(id,button) {
-  document.querySelectorAll(".page").forEach(el => el.classList.remove("active"));
-  document.getElementById(id).classList.add("active");
-  document.querySelectorAll(".nav button").forEach(el => el.classList.remove("active"));
-  button.classList.add("active");
-
-  if (id === "market" && connected) loadMarket();
-  if (id === "shop") renderShop();
-}
-
-/* LEADERBOARD */
-async function loadLeaderboard(type = "base") {
-  const container = document.getElementById("leaderboardList");
-  const title = document.getElementById("leaderboardTitle");
-
-  const isBase = type === "base";
-
-  title.textContent = isBase
-    ? "🏰 Лучшие базы"
-    : "👥 ТОП рефералов";
-
-  container.textContent = "Загружаем рейтинг...";
-
-  document.getElementById("baseLeaderboardBtn").className =
-    isBase ? "" : "secondary";
-
-  document.getElementById("referralsLeaderboardBtn").className =
-    isBase ? "secondary" : "";
-
-  try {
-    const url = isBase
-      ? `${SUPABASE_URL}/rest/v1/rpc/get_game_leaderboard`
-      : `${SUPABASE_URL}/rest/v1/rpc/get_referral_leaderboard`;
-
-    const body = isBase
-      ? { p_type: "base", p_limit: 50 }
-      : { p_limit: 50 };
-
-    const response = await fetchWithTimeout(url, {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-        "apikey": SUPABASE_KEY
-      },
-      body: JSON.stringify(body)
-    });
-
-    const players = await readResponse(response);
-
-    if (!Array.isArray(players)) {
-      throw new Error("Неверный формат рейтинга");
-    }
-
-    container.replaceChildren();
-
-    if (players.length === 0) {
-      container.textContent = isBase
-        ? "Пока нет игроков."
-        : "Пока нет приглашённых игроков.";
-      return;
-    }
-
-    players.forEach(player => {
-      const row = document.createElement("div");
-      row.className = "row";
-
-      const name = document.createElement("b");
-      name.textContent =
-        `#${player.rank_position} ${player.player_name}`;
-
-      const value = document.createElement("span");
-      value.className = "gold";
-
-      value.textContent = isBase
-        ? `🏰 ${player.base_level}`
-        : `👥 ${player.referrals_count}`;
-
-      row.append(name, value);
-      container.appendChild(row);
-    });
-
-  } catch (error) {
-    console.error("Leaderboard:", error);
-    container.textContent =
-      "Не удалось загрузить рейтинг: " + error.message;
-  }
-}
-/* SHOP */
-let shopProducts = [];
-let shopLoading = false;
-
-async function loadShopProducts() {
-  const status = document.getElementById("shopVipStatus");
-  const until = document.getElementById("shopVipUntil");
-
-  shopLoading = true;
-
-  try {
-    const response = await fetchWithTimeout(SHOP_API_URL, {
-      method: "GET",
-      headers: {
-        "apikey": SUPABASE_KEY
-      }
-    });
-
-    const result = await readResponse(response);
-
-    if (!result.success || !Array.isArray(result.products)) {
-      throw new Error("Неверный ответ магазина");
-    }
-
-    shopProducts = result.products;
-    renderShop();
-
-    if (result.payments_enabled !== true) {
-      msg("Каталог загружен. Оплата пока не подключена.");
-    }
-  } catch (error) {
-    console.error("Shop loading:", error);
-    status.textContent = "Не удалось загрузить магазин.";
-    until.textContent = error.message;
-  } finally {
-    shopLoading = false;
-  }
-}
-
-function buyDemoProduct(productId) {
-  const product = shopProducts.find(
-    item => item.id === productId
-  );
-
-  if (!product) {
-    return msg("Товар не найден. Обнови магазин.");
-  }
-
-  msg(
-    `${product.title} — ${product.stars} ⭐. ` +
-    "Оплата пока не подключена."
-  );
-}
-
-function renderShop() {
-  const status = document.getElementById("shopVipStatus");
-  const until = document.getElementById("shopVipUntil");
-  const container = document.getElementById("shopProducts");
-
-  if (!status || !until) return;
-
-  const timestamp = Date.parse(s.vipUntil || "");
-
-  if (Number.isFinite(timestamp) && timestamp > Date.now()) {
-    status.textContent = "👑 VIP активен!";
-    status.className = "vip-active";
-    until.textContent =
-      "Действует до: " +
-      new Date(timestamp).toLocaleString("ru-RU");
-  } else {
-    status.textContent = "VIP пока не активен.";
-    status.className = "vip-inactive";
-    until.textContent = "VIP можно приобрести в магазине.";
-  }
-
-  if (!container) return;
-
-  if (!shopProducts.length) {
-    container.textContent = shopLoading
-      ? "Загружаем товары..."
-      : "Каталог пока недоступен.";
-    return;
-  }
-
-  const icons = {
-    gems_100: "💎",
-    gems_300: "💎💎",
-    vip_30: "👑"
-  };
-
-  container.replaceChildren();
-
-  for (const product of shopProducts) {
-    const card = document.createElement("div");
-    card.className = "shop-card";
-
-    const icon = document.createElement("div");
-    icon.className = "shop-icon";
-    icon.textContent = icons[product.id] || "🎁";
-
-    const title = document.createElement("h3");
-    title.textContent = product.title;
-
-    const price = document.createElement("div");
-    price.className = "shop-price";
-    price.textContent = `${product.stars} ⭐`;
-
-    const button = document.createElement("button");
-    button.className = "full";
-    button.textContent = "Купить";
-    button.disabled = false;
-    button.title = "Оплата ещё не подключена";
-
-    button.addEventListener("click", () => {
-      buyDemoProduct(product.id);
-    });
-
-    card.append(icon, title, price, button);
-    container.appendChild(card);
-  }
-}
-
-/* CONNECTION */
-async function connectGameWorld() {
-  if (busy || connectionAttempt) return;
-  connectionAttempt = true;
-  connected = false;
-  busy = true;
-  setConnection("Подключаем игру к серверу...");
-  render();
-
-  if (!tg?.initData) {
-    busy = false;
-    connectionAttempt = false;
-    setConnection("Открой игру через Telegram, чтобы авторизоваться.",true);
-    render();
-    return;
-  }
-
-  try {
-    const result = await gameRequest(null);
-    applyGame(result);
-    connected = true;
-    setConnection("🟢 Игра подключена");
-    msg("Игра подключена!");
-  } catch(error) {
-    console.error("GameWorld connection:",error);
-    connected = false;
-    setConnection("🔴 Ошибка подключения: " + error.message,true);
-    msg(error.message || "Ошибка подключения");
-  } finally {
-    busy = false;
-    connectionAttempt = false;
-    render();
-
-    if (connected && document.getElementById("market").classList.contains("active")) {
-      loadMarket();
-    }
-  }
-}
-
-/* GAME ACTIONS */
-async function runAction(action,target=null,quantity=1,side=null) {
-  if (!connected) return msg("Нет подключения к серверу");
-  if (busy || marketBusy) return;
-
-  busy = true;
-  render();
-
-  try {
-    const result = await gameRequest(action,target,quantity,side);
-    applyGame(result);
-    msg("Готово!");
-  } catch(error) {
-    console.error("GameWorld action:",error);
-    msg(error.message || "Не удалось выполнить действие");
-  } finally {
-    busy = false;
-    render();
-  }
-}
-
-function gather(resource) { runAction("gather",resource); }
-function upgrade(id) { runAction("upgrade",id); }
-
-function npcTrade(resource,side) {
-  const input = document.getElementById("qty-"+resource);
-  const quantity = Math.max(1,Math.min(999,Math.floor(Number(input?.value) || 1)));
-  runAction("npc_trade",resource,quantity,side);
-}
-
-/* DAILY CASE */
-async function openDailyCase() {
-  if (!connected) return msg("Нет подключения к серверу");
-  if (busy || marketBusy) return;
-
-  busy = true;
-  render();
-  const rewardEl = document.getElementById("dailyCaseReward");
-  rewardEl.textContent = "";
-
-  try {
-    const result = await gameRequest("daily_case");
-    applyGame(result);
-
-    const reward = result?.case?.reward;
-    const labels = {
-      gems:"💎 Самоцветы",coins:"🪙 Монеты",
-      wood:"🪵 Дерево",stone:"🪨 Камень",food:"🍖 Еда"
-    };
-
-    if (reward && labels[reward.resource]) {
-      const rewardText = `${labels[reward.resource]} × ${reward.amount}`;
-      rewardEl.textContent = `🎉 Твоя награда: ${rewardText}`;
-      msg(`Кейс открыт! ${rewardText}`);
-    } else {
-      msg("Кейс открыт!");
-    }
-  } catch(error) {
-    console.error("Daily case:",error);
-    if (error.message.includes("Daily case is on cooldown")) {
-      msg("Кейс пока недоступен. Возвращайся позже.");
-    } else {
-      msg(error.message || "Не удалось открыть кейс");
-    }
-  } finally {
-    busy = false;
-    render();
-  }
-}
-
-function joinEvent() { runAction("join_event"); }
-function claim(id) { runAction("claim",id); }
-function buyStorage() { runAction("buy_storage"); }
-function boost() { runAction("boost"); }
-function cosmetic() { runAction("cosmetic"); }
-function resetGame() { msg("Сброс облачного прогресса отключён"); }
-
-/* PLAYER MARKET */
-async function marketRequest(marketAction,payload={}) {
-  if (!tg?.initData) throw new Error("Открой игру через Telegram");
-  if (!SUPABASE_KEY || SUPABASE_KEY.includes("ВСТАВЬ_")) {
-    throw new Error("Не указан Publishable key Supabase");
-  }
-
-  const response = await fetchWithTimeout(
-    `${SUPABASE_URL}/functions/v1/gameworld-api`,
-    {
-      method:"POST",
-      headers:{
-        "Content-Type":"application/json",
-        "apikey":SUPABASE_KEY
-      },
-      body:JSON.stringify({initData:tg.initData,marketAction,...payload})
-    }
-  );
-
-  const result = await readResponse(response);
-  if (!result.market && marketAction !== "list") {
-    throw new Error("Сервер не вернул результат операции рынка");
-  }
-  return result.market;
-}
-
-function marketResourceName(resource) {
-  return ({
-    wood:"🪵 Дерево",stone:"🪨 Камень",food:"🍎 Еда"
-  })[resource] || "Неизвестный ресурс";
-}
-
-function renderMarketOffers() {
-  const container = document.getElementById("playerMarketList");
-  container.replaceChildren();
-
-  if (!marketOffers.length) {
-    const empty = document.createElement("p");
-    empty.className = "muted";
-    empty.textContent = "Пока нет открытых объявлений.";
-    container.appendChild(empty);
-    return;
-  }
-
-  for (const offer of marketOffers) {
-    const card = document.createElement("div");
-    card.className = "row";
-
-    const info = document.createElement("div");
-    info.style.flex = "1";
-
-    const title = document.createElement("b");
-    title.textContent = marketResourceName(offer.resource);
-
-    const details = document.createElement("div");
-    details.className = "muted";
-    details.textContent = `${Number(offer.quantity)} шт. · ${Number(offer.price)} 🪙`;
-
-    info.append(title,details);
-
-    const action = document.createElement("button");
-    const mine = currentPlayerId &&
-      String(offer.seller_id) === String(currentPlayerId);
-
-    if (mine) {
-      action.className = "secondary";
-      action.textContent = "Отменить";
-      action.onclick = () => cancelMarketOffer(offer.id);
-    } else {
-      action.textContent = "Купить";
-      action.onclick = () => buyMarketOffer(offer.id);
-    }
-
-    action.disabled = !connected || marketBusy || busy;
-    card.append(info,action);
-    container.appendChild(card);
-  }
-}
-
-async function loadMarket() {
-  if (!connected || marketBusy || busy) return;
-
-  marketBusy = true;
-  render();
-  renderMarketOffers();
-
-  try {
-    const result = await marketRequest("list");
-    marketOffers = Array.isArray(result)
-      ? result
-      : Array.isArray(result?.offers) ? result.offers : [];
-  } catch(error) {
-    console.error("Market loading:",error);
-    const container = document.getElementById("playerMarketList");
-    container.textContent = error.message;
-  } finally {
-    marketBusy = false;
-    render();
-  }
-}
-
-async function createMarketOffer() {
-  if (!connected || marketBusy || busy) {
-    msg("Подожди завершения текущего действия");
-    return;
-  }
-
-  const resource = document.getElementById("marketResource").value;
-  const quantity = Number(document.getElementById("marketQuantity").value);
-  const price = Number(document.getElementById("marketPrice").value);
-
-  if (
-    !["wood","stone","food"].includes(resource) ||
-    !Number.isSafeInteger(quantity) || quantity < 1 || quantity > 100000 ||
-    !Number.isSafeInteger(price) || price < 1 || price > 100000000
-  ) {
-    msg("Проверь количество и цену");
-    return;
-  }
-
-  marketBusy = true;
-  render();
-
-  try {
-    await marketRequest("create",{resource,quantity,price});
-    applyGame(await gameRequest(null));
-    msg("Объявление выставлено!");
-  } catch(error) {
-    console.error("Market create:",error);
-    msg(error.message || "Ошибка создания объявления");
-  } finally {
-    marketBusy = false;
-    render();
-    if (connected) loadMarket();
-  }
-}
-
-async function buyMarketOffer(id) {
-  if (!connected || marketBusy || busy) return;
-  marketBusy = true;
-  render();
-
-  try {
-    await marketRequest("buy",{offerId:id});
-    applyGame(await gameRequest(null));
-    msg("Покупка прошла успешно!");
-  } catch(error) {
-    console.error("Market buy:",error);
-    msg(error.message || "Ошибка покупки");
-  } finally {
-    marketBusy = false;
-    render();
-    if (connected) loadMarket();
-  }
-}
-
-async function cancelMarketOffer(id) {
-  if (!connected || marketBusy || busy) return;
-  marketBusy = true;
-  render();
-
-  try {
-    await marketRequest("cancel",{offerId:id});
-    applyGame(await gameRequest(null));
-    msg("Объявление отменено");
-  } catch(error) {
-    console.error("Market cancel:",error);
-    msg(error.message || "Ошибка отмены");
-  } finally {
-    marketBusy = false;
-    render();
-    if (connected) loadMarket();
-  }
-}
-
-/* DAILY CASE TIMER */
-function renderDailyCase() {
-  const btn = document.getElementById("dailyCaseBtn");
-  const info = document.getElementById("dailyCaseInfo");
-  if (!btn || !info) return;
-
-  const last = Date.parse(s.lastDailyCaseAt || "");
-  const next = Number.isFinite(last) ? last + 24*60*60*1000 : 0;
-  const remaining = next - Date.now();
-  const available = !last || remaining <= 0;
-
-  btn.disabled = !connected || busy || marketBusy || !available;
-  btn.textContent = available ? "🎁 Открыть кейс" : "🔒 Кейс уже открыт";
-
-  if (!connected) {
-    info.textContent = "Подключись к игре, чтобы открыть кейс.";
-    return;
-  }
-
-  if (available) {
-    info.textContent = "Кейс доступен! Возможные награды: 1–10 💎, 50–200 🪙, 20–60 🪵, 10–40 🪨 или 20–60 🍖.";
-    return;
-  }
-
-  const totalSeconds = Math.ceil(remaining/1000);
-  const hours = Math.floor(totalSeconds/3600);
-  const minutes = Math.floor((totalSeconds%3600)/60);
-  const seconds = totalSeconds%60;
-  const time = String(hours).padStart(2,"0")+":"+
-    String(minutes).padStart(2,"0")+":"+
-    String(seconds).padStart(2,"0");
-
-  info.textContent = `Следующий кейс через ${time}`;
-}
-
-/* BASE VISUAL */
-function renderBaseVisual() {
-   
 const stages = [
-  {
-    min:1,max:5,id:"origin",name:"Зарождение",
-    building:"🪨",left:"🌱",right:"🌱",
-    decoration:"🔥",flag:"🚩"
-  },
-  {
-    min:6,max:10,id:"settlement",name:"Поселение",
-    building:"🏠",left:"🌳",right:"🌳",
-    decoration:"🪵",flag:"🚩"
-  },
-  {
-    min:11,max:15,id:"camp",name:"Лагерь",
-    building:"🏕️",left:"🌲",right:"🌲",
-    decoration:"🔥",flag:"🚩"
-  },
-  {
-    min:16,max:20,id:"village",name:"Деревня",
-    building:"🏡",left:"🌳",right:"🌳",
-    decoration:"🌾",flag:"🚩"
-  },
-  {
-    min:21,max:25,id:"town",name:"Городок",
-    building:"🏘️",left:"🌲",right:"🌳",
-    decoration:"🏮",flag:"🚩"
-  },
-  {
-    min:26,max:30,id:"city",name:"Город",
-    building:"🏙️",left:"🌳",right:"🌳",
-    decoration:"💡",flag:"🚩"
-  },
-  {
-    min:31,max:35,id:"metropolis",name:"Мегаполис",
-    building:"🌆",left:"🏢",right:"🏢",
-    decoration:"✨",flag:"🚩"
-  },
-  {
-    min:36,max:40,id:"region",name:"Регион",
-    building:"🏛️",left:"🌲",right:"🌲",
-    decoration:"💎",flag:"🚩"
-  },
-  {
-    min:41,max:45,id:"state",name:"Держава",
-    building:"🏰",left:"🏛️",right:"🏛️",
-    decoration:"⚔️",flag:"🚩"
-  },
-  {
-    min:46,max:50,id:"empire",name:"Империя",
-    building:"👑",left:"🏰",right:"🏰",
-    decoration:"💎",flag:"👑"
-  }
+  "Зимнее поселение",
+  "Зимняя деревня",
+  "Зимний городок",
+  "Зимний город",
+  "Зимняя провинция",
+  "Зимняя губерния",
+  "Северное княжество",
+  "Зимнее королевство",
+  "Северное царство",
+  "Зимняя империя"
 ];
 
+const stageEmojis = ["🏕️","🏘️","🏡","🏙️","🌲","🏰","❄️","👑","🏯","🏛️"];
 
-  const stage =
-    stages.find(item => s.base >= item.min && s.base <= item.max) ||
-    stages[0];
+const frames = [
+  {id:"basic",name:"Стартовая рамка",emoji:"🔹",stage:1},
+  {id:"ice",name:"Ледяная рамка",emoji:"🧊",stage:2},
+  {id:"christmas",name:"Новогодняя рамка",emoji:"🎄",stage:3},
+  {id:"royal",name:"Королевская рамка",emoji:"👑",stage:5},
+  {id:"imperial",name:"Императорская рамка",emoji:"🏰",stage:8},
+  {id:"legend",name:"Легендарная рамка",emoji:"✨",stage:10}
+];
 
-  document.getElementById("baseScene").dataset.stage = stage.id;
-  document.getElementById("sceneBuilding").textContent = stage.building;
-  document.getElementById("sceneTreeLeft").textContent = stage.left;
-  document.getElementById("sceneTreeRight").textContent = stage.right;
-  document.getElementById("sceneDecoration").textContent = stage.decoration;
-  document.getElementById("sceneFlag").textContent = stage.flag;
+const buildings = [
+  {id:"house",name:"🏠 Жилой дом",description:"Развивает твоё поселение",wood:30,stone:15},
+  {id:"mine",name:"⛏️ Шахта",description:"Открывает путь к богатствам",wood:40,stone:35},
+  {id:"sawmill",name:"🪚 Лесопилка",description:"Помогает добывать дерево",wood:50,stone:20},
+  {id:"forge",name:"🔥 Кузница",description:"Место обработки железа",wood:45,stone:45,iron:10},
+  {id:"tower",name:"🗼 Сторожевая башня",description:"Защищает северные земли",wood:70,stone:80,iron:20}
+];
 
-  document.getElementById("sceneEra").textContent =
-    stage.name.toUpperCase() + " · УР. " + s.base;
-
-  document.getElementById("baseTitle").textContent =
-    stage.name + " · уровень " + s.base;
-
-  const nextStage = stages.find(item => item.min > s.base);
-
-  document.getElementById("baseNext").textContent = nextStage
-    ? `Следующий этап: ${nextStage.name} · уровень ${nextStage.min}`
-    : "🏆 Максимальная эпоха развития открыта!";
+function toast(message) {
+  const el=document.getElementById("toast");
+  el.textContent=message;
+  el.style.display="block";
+  clearTimeout(window.toastTimer);
+  window.toastTimer=setTimeout(()=>el.style.display="none",2600);
 }
 
-/* RENDER */
+function showPage(id,btn) {
+  document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+  document.getElementById(id).classList.add("active");
+  document.querySelectorAll(".tabs button").forEach(b=>b.classList.remove("active"));
+  if(btn) btn.classList.add("active");
+  if(id==="rating") loadLeaderboard();
+  if(id==="buildings") renderBuildings();
+  if(id==="profile") renderFrames();
+}
+
+async function api(action,data={}) {
+  try {
+    const response=await fetch(API_URL,{
+      method:"POST",
+      headers:{
+        "Content-Type":"application/json",
+        "apikey":SUPABASE_ANON_KEY,
+        "Authorization":"Bearer "+SUPABASE_ANON_KEY
+      },
+      body:JSON.stringify({
+        action,
+        initData,
+        user_id:user.id,
+        ...data
+      })
+    });
+    const result=await response.json();
+    if(!response.ok || result.error) throw new Error(result.error || "Ошибка сервера");
+    return result;
+  } catch(error) {
+    console.error(action,error);
+    toast("Ошибка: "+error.message);
+    return null;
+  }
+}
+
+function applyPlayer(data) {
+  if(!data) return;
+  const p=data.player || data.data || data;
+  if(typeof p==="object") player={...player,...p};
+  render();
+}
+
+async function loadGame() {
+  if(!user.id) {
+    document.getElementById("playerName").textContent="Открой игру через Telegram";
+    toast("Открой Mini App через Telegram-бота");
+    return;
+  }
+  const result=await api("load");
+  if(result) applyPlayer(result);
+  else render();
+  loadLeaderboard();
+}
+
 function render() {
-  document.getElementById("coins").textContent = s.coins;
+  const name=user.first_name || player.username || "Путешественник";
+  document.getElementById("playerName").textContent=name;
+  document.getElementById("profileName").textContent=name;
+  document.getElementById("playerLevel").textContent="⭐ Уровень "+(player.level||1);
+  document.getElementById("profileLevel").textContent="⭐ Уровень "+(player.level||1);
+  document.getElementById("profileXP").textContent=(player.xp||0)+" XP";
+  document.getElementById("playerStage").textContent="❄️ "+stages[Math.min(9,Math.max(0,(player.base_stage||1)-1))];
 
-  document.getElementById("resourceGrid").innerHTML = [
-    ["wood","🪵","Дерево"],
-    ["stone","🪨","Камень"],
-    ["food","🍖","Еда"]
-  ].map(([key,emoji,name]) =>
-    `<div class="stat">${emoji}<b>${s[key]}</b><small class="muted">${name}</small></div>`
-  ).join("");
-
-  document.getElementById("levelPill").textContent =
-    "БАЗА · УРОВЕНЬ " + s.base;
-
-  renderBaseVisual();
-
-  document.getElementById("xpBar").style.width =
-    (s.xp % 100) + "%";
-
-  document.getElementById("xpText").textContent =
-    (s.xp % 100) + " / 100 опыта";
-
-  /* BUILDINGS */
-  document.getElementById("buildings").innerHTML =
-    Object.entries(defs).map(([id,d]) => {
-      const level = s.buildings[id] || 0;
-      const mult = Math.pow(1.65,level);
-      const cost = Math.ceil(d.cost*mult);
-      const wood = Math.ceil(d.wood*mult);
-      const stone = Math.ceil(d.stone*mult);
-      const rate = d.res === "storage"
-        ? "Лимит склада +100/ур."
-        : d.res === "market"
-          ? "Открывает торговлю NPC"
-          : "Производство: " + (d.rate*level) + " ед./ч";
-
-      return `<div class="card building">
-        <div class="ico">${d.ico}</div>
-        <div class="info">
-          <b>${d.name} · ур. ${level}</b>
-          <div class="muted">${level ? rate : "Строительство"}</div>
-          <small class="muted">🪙 ${cost} · 🪵 ${wood} · 🪨 ${stone}</small>
-        </div>
-        <button onclick="upgrade('${id}')" ${!connected || busy || marketBusy ? "disabled" : ""}>
-          ${level ? "Улучшить" : "Построить"}
-        </button>
-      </div>`;
-    }).join("");
-
-  /* NPC MARKET */
-  document.getElementById("npcMarket").innerHTML =
-    Object.entries(goods).map(([key,g]) => `
-      <div class="row">
-        <div>
-          <b>${g.label}</b>
-          <div class="muted">Купить ${g.buy} 🪙 · Продать ${g.sell} 🪙</div>
-        </div>
-        <div>
-          <input id="qty-${key}" type="number" min="1" max="999" value="10" style="width:65px">
-          <button onclick="npcTrade('${key}','buy')" ${!connected || busy || marketBusy ? "disabled" : ""}>Купить</button>
-          <button class="secondary" onclick="npcTrade('${key}','sell')" ${!connected || busy || marketBusy ? "disabled" : ""}>Продать</button>
-        </div>
-      </div>
-    `).join("");
-
-  /* TASKS */
-  document.getElementById("tasksList").innerHTML = [
-    ["wood","Собиратель","Сделай 10 действий добычи",s.gatherCount>=10,"30 🪙"],
-    ["build","Первый строитель","Построй или улучши здание",Object.values(s.buildings).some(x=>x>=1),"60 🪙 + 1 💎"],
-    ["xp","Путь выжившего","Набери 50 опыта",s.xp>=50,"30 🪙"]
-  ].map(([id,name,desc,ready,reward]) => `
-    <div class="card">
-      <b>${name}</b>
-      <p class="muted">${desc}</p>
-      <div class="row">
-        <span>${reward}</span>
-        <button ${!ready || s.claimed.includes(id) || !connected || busy || marketBusy ? "disabled" : ""}
-          onclick="claim('${id}')">
-          ${s.claimed.includes(id) ? "Получено" : "Забрать"}
-        </button>
-      </div>
-    </div>
-  `).join("");
-
-  renderDailyCase();
-
-  /* EVENTS */
-  const today = new Date().toISOString().slice(0,10);
-
-  document.getElementById("eventBtn").disabled =
-    s.lastEvent === today || !connected || busy || marketBusy;
-
-  document.getElementById("eventStatus").textContent =
-    s.lastEvent === today
-      ? "Сегодня ты уже участвовал."
-      : "Событие доступно один раз в сутки.";
-
-  /* PROFILE */
-  document.getElementById("xp").textContent = s.xp;
-  document.getElementById("baseLevel").textContent = s.base;
-  document.getElementById("gems").textContent = s.gems;
-  document.getElementById("profileCoins").textContent = s.coins;
-
-  document.getElementById("profileLevel").textContent =
-    "Уровень " + s.profileLevel;
-
-  document.getElementById("createOfferBtn").disabled =
-    !connected || busy || marketBusy;
-
-  /*
-    Здесь блокируются только игровые кнопки с onclick.
-    Кнопки рефералов управляются отдельно через renderReferral().
-    Кнопка ежедневного кейса сохраняет собственную блокировку по таймеру.
-  */
-  document.querySelectorAll("#base button[onclick],#profile button[onclick]").forEach(button => {
-    button.disabled = !connected || busy || marketBusy;
+  ["wood","stone","iron","crystals","coins","keys"].forEach(k=>{
+    document.getElementById(k).textContent=Number(player[k]||0).toLocaleString("ru-RU");
   });
 
-  renderReferral();
-  renderMarketOffers();
-  renderShop();
+  const xp=Number(player.xp||0);
+  document.getElementById("xpBar").style.width=(xp%100)+"%";
+  document.getElementById("xpText").textContent=(xp%100)+" / 100 XP";
+  document.getElementById("baseName").textContent=stages[Math.min(9,(player.base_stage||1)-1)];
+  document.getElementById("baseStage").textContent="Этап "+(player.base_stage||1)+" из 10";
+  document.getElementById("baseEmoji").textContent=stageEmojis[Math.min(9,(player.base_stage||1)-1)];
+  document.getElementById("baseBar").style.width=((player.base_stage||1)*10)+"%";
+  document.getElementById("upgradeCost").textContent=getUpgradeCostText();
+
+  const avatar=user.photo_url || "https://placehold.co/100x100/173750/ffffff?text=GW";
+  ["avatar","profileAvatar"].forEach(id=>{
+    const el=document.getElementById(id);
+    el.src=avatar;
+    el.className="avatar frame-"+(player.frame||"basic");
+  });
+
+  document.getElementById("friendsCount").textContent=player.friends||0;
+  document.getElementById("friendsRewards").textContent=player.friends_rewards||0;
+  document.getElementById("achievements").textContent=player.achievements?.length
+    ? player.achievements.join(", ")
+    : "Продолжай развивать базу, чтобы открыть достижения.";
 }
 
-/* START */
-document.getElementById("shareReferralBtn").addEventListener("click",shareReferral);
-document.getElementById("copyReferralBtn").addEventListener("click",copyReferralLink);
+function getUpgradeCost() {
+  const s=Number(player.base_stage||1);
+  return {wood:s*50,stone:s*35,iron:s*10};
+}
+function getUpgradeCostText() {
+  if((player.base_stage||1)>=10) return "🏆 Максимальный этап развития!";
+  const c=getUpgradeCost();
+  return "Стоимость: 🪵 "+c.wood+" · 🪨 "+c.stone+" · ⛓️ "+c.iron;
+}
 
-loadShopProducts();
-render();
-connectGameWorld();
+async function gather(resource) {
+  const result=await api("gather",{resource});
+  if(result) applyPlayer(result);
+}
 
-setInterval(renderDailyCase,1000);
-</script>
-</body>
-</html>
+async function upgradeBase() {
+  if((player.base_stage||1)>=10) return toast("У тебя максимальный этап!");
+  const result=await api("upgrade_base");
+  if(result) {
+    applyPlayer(result);
+    toast("🏰 База улучшена!");
+  }
+}
+
+async function openCase(type) {
+  const costs={wooden:1,miner:2,royal:5,imperial:10,winter:3};
+  const cost=costs[type]||1;
+  if(Number(player.keys||0)<cost) return toast("Не хватает ключей. Нужно: "+cost);
+  if(!confirm("Открыть кейс? Будет потрачено "+cost+" ключей.")) return;
+  const result=await api("open_case",{case_type:type});
+  if(result) {
+    applyPlayer(result);
+    const reward=result.reward || result.message || "Награда получена!";
+    toast("🎁 "+(typeof reward==="string"?reward:"Кейс открыт!"));
+  }
+}
+
+async function playLuck() {
+  const multiplier=Number(document.getElementById("luckMultiplier").value);
+  if(!confirm("Испытать удачу с множителем x"+multiplier+"?")) return;
+  const result=await api("luck",{multiplier});
+  if(result) {
+    applyPlayer(result)
