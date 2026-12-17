@@ -216,6 +216,15 @@ header{
 .case-chest{font-size:100px;line-height:1.3;margin:20px auto 12px;filter:drop-shadow(0 10px 20px #0008);transform-origin:50% 80%}
 .case-chest.shake{animation:caseShake .65s ease-in-out infinite}
 .case-chest.open{animation:casePop .65s ease both}
+.case-roulette{display:none;position:relative;overflow:hidden;height:94px;margin:12px -8px 16px;border:1px solid #527895;border-radius:13px;background:#081a2b;box-shadow:inset 0 0 20px #0008}
+.case-roulette.show{display:block;animation:rewardReveal .35s ease both}
+.case-roulette:before,.case-roulette:after{content:"";position:absolute;z-index:2;top:0;bottom:0;width:38px;pointer-events:none}
+.case-roulette:before{left:0;background:linear-gradient(90deg,#081a2b,transparent)}
+.case-roulette:after{right:0;background:linear-gradient(270deg,#081a2b,transparent)}
+.roulette-pointer{position:absolute;z-index:3;top:-2px;left:50%;transform:translateX(-50%);color:#ffe19a;text-shadow:0 2px 6px #000;font-size:16px}
+.case-roulette-track{height:100%;display:flex;align-items:center;gap:7px;width:max-content;padding:12px}
+.roulette-card{width:72px;height:66px;flex:none;border:1px solid #45627d;border-radius:10px;background:linear-gradient(145deg,#294967,#132b42);display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff}
+.roulette-card b{font-size:25px}.roulette-card small{font-size:9px;color:#c5d8e8;margin-top:3px}
 .case-status{min-height:44px;color:#dce5f4;font-weight:700;font-size:15px}
 .case-reward{display:none;margin:14px 0 18px;padding:17px 12px;border:1px solid #8e7446;border-radius:16px;background:#111b2bcc}
 .case-reward.show{display:block;animation:rewardReveal .65s cubic-bezier(.2,.8,.2,1) both}
@@ -589,7 +598,7 @@ header{background:linear-gradient(135deg,#123954,#0b2035 70%);border-bottom:1px 
 <div id="caseModal" class="case-modal" role="dialog" aria-modal="true" aria-labelledby="caseModalTitle">
   <div class="case-dialog">
     <div class="case-eyebrow" id="caseModalTitle">GAME WORLD · ОТКРЫТИЕ КЕЙСА</div>
-    <div id="caseChest" class="case-chest">🎁</div>
+    <div id="caseChest" class="case-chest">🎁</div><div id="caseRoulette" class="case-roulette"><div class="roulette-pointer">▼</div><div id="caseRouletteTrack" class="case-roulette-track"></div></div>
     <div id="caseStatus" class="case-status">Готовим награду...</div>
     <div id="caseReward" class="case-reward">
       <div id="caseRewardIcon" class="case-reward-icon">✨</div>
@@ -638,10 +647,16 @@ const caseInfo = {
 };
 
 const frameInfo = [
-  {id:"snow_basic",name:"❄️ Стартовая рамка",unlock:"Открыта",style:"snow_basic"},
-  {id:"frost",name:"🧊 Ледяная рамка",unlock:"Откроется на этапе 2",style:"frost"},
-  {id:"aurora",name:"🎄 Новогодняя рамка",unlock:"Откроется на этапе 3",style:"aurora"},
-  {id:"emperor",name:"👑 Королевская рамка",unlock:"Откроется на этапе 5",style:"emperor"}
+  {id:"snow_basic",name:"❄️ Стартовая рамка",unlock:"Открыта",style:"snow_basic",rarity:"Обычная"},
+  {id:"frost",name:"🧊 Ледяная рамка",unlock:"Откроется на этапе 2",style:"frost",rarity:"Редкая"},
+  {id:"aurora",name:"🌌 Северное сияние",unlock:"Откроется на этапе 3",style:"aurora",rarity:"Эпическая"},
+  {id:"emperor",name:"👑 Королевская рамка",unlock:"Откроется на этапе 5",style:"emperor",rarity:"Императорская"},
+  {id:"snow_forest",name:"🌲 Зимний лес",unlock:"Сезонная коллекция",style:"frost",rarity:"Обычная"},
+  {id:"ice_wolf",name:"🐺 Ледяной волк",unlock:"Шахтёрский кейс",style:"aurora",rarity:"Редкая"},
+  {id:"northern_lights",name:"✨ Полярное сияние",unlock:"Зимний кейс",style:"aurora",rarity:"Эпическая"},
+  {id:"frost_guardian",name:"🛡️ Страж мороза",unlock:"Сезонное достижение",style:"frost",rarity:"Эпическая"},
+  {id:"ice_crown",name:"👑 Ледяная корона",unlock:"Императорский кейс",style:"emperor",rarity:"Императорская"},
+  {id:"snow_emperor",name:"🏔️ Снежный император",unlock:"Особое событие",style:"emperor",rarity:"Императорская"}
 ];
 
 function toast(message) {
@@ -750,6 +765,7 @@ function closeCaseModal() {
   document.getElementById("caseModal").classList.remove("show");
   document.getElementById("caseChest").className = "case-chest";
   document.getElementById("caseReward").classList.remove("show");
+  document.getElementById("caseRoulette")?.classList.remove("show");
   document.getElementById("caseDone").classList.remove("show");
   document.getElementById("caseSkip").style.display = "";
 }
@@ -804,17 +820,22 @@ async function openCaseAnimated(type, info, actionName = "open_case") {
 
     chest.classList.add("shake");
     status.textContent = "Внутри что-то есть...";
-    if (!caseSkipRequested) await waitCase(1100);
-
+    if (!caseSkipRequested) await waitCase(650);
     if (!caseSkipRequested) {
-      status.textContent = "Кейс открывается!";
-      chest.classList.remove("shake");
-      chest.classList.add("open");
-      chest.textContent = "🎁";
-      if (type === "winter") chest.textContent = "❄️✨";
-      await waitCase(850);
+      chest.classList.remove("shake"); chest.classList.add("open"); chest.textContent = "✨";
+      const roulette=document.getElementById("caseRoulette"), track=document.getElementById("caseRouletteTrack");
+      const icons=["🪵","🪨","⛓️","💎","🪙","🗝️","🎁","❄️","👑"], labels=["Дерево","Камень","Железо","Кристалл","Монеты","Ключ","Подарок","Снег","Редкость"];
+      const cards=Array.from({length:27},(_,i)=>({icon:icons[(i*7+3)%icons.length],label:labels[(i*5+2)%labels.length]}));
+      cards[23]={icon:result.reward_icon || (result.frame ? "🖼️" : "🎁"),label:result.reward_name || (result.frame ? frameLabel(result.frame) : "Награда")};
+      track.innerHTML=cards.map(card=>'<div class="roulette-card"><b>'+escapeHtml(card.icon)+'</b><small>'+escapeHtml(card.label)+'</small></div>').join("");
+      roulette.classList.add("show"); track.style.transition="none"; track.style.transform="translateX(0)"; void track.offsetWidth;
+      const offset=23*79-(roulette.clientWidth/2-36);
+      track.style.transition="transform 5.2s cubic-bezier(.08,.72,.08,1)"; track.style.transform="translateX(-"+offset+"px)";
+      status.textContent="Рулетка наград...";
+      if (!caseSkipRequested) await waitCase(5300);
     }
 
+    document.getElementById("caseRoulette")?.classList.remove("show");
     document.getElementById("caseRewardIcon").textContent = result.reward_icon ||
       (rarity === "Императорская" ? "👑" :
       rarity === "Эпическая" ? "💠" :
