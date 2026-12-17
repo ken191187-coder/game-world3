@@ -324,6 +324,15 @@ button:disabled{opacity:.48;cursor:not-allowed}
   .case-shelf-dialog{padding:13px}
 }
 
+
+/* Группировка однотипных действий */
+.case-daily-row{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.case-daily-copy{min-width:0;flex:1}
+.case-daily-title{font-size:13px;font-weight:800}
+.case-daily-button{width:auto;min-width:92px;flex:none}
+.case-shelf-divider{height:1px;background:var(--border);margin:13px 0}
+@media(max-width:360px){.case-daily-row{gap:7px}.case-daily-button{min-width:78px;padding:8px}}
+
 </style>
 </head>
 <body>
@@ -402,6 +411,10 @@ button:disabled{opacity:.48;cursor:not-allowed}
     </div>
   </div>
 
+
+</section>
+
+<section id="community" class="page">
   <div class="panel">
     <div class="panel-title">🏰 Твоя база</div>
     <div class="row">
@@ -414,22 +427,23 @@ button:disabled{opacity:.48;cursor:not-allowed}
     <div id="baseCost" class="muted" style="margin:12px 0">Собирай материалы для развития базы.</div>
     <button class="primary" onclick="upgradeBase()">Улучшить базу</button>
   </div>
-</section>
-
-<section id="community" class="page">
   <div class="panel">
     <div class="panel-title">🏗️ Постройки</div>
     <div id="buildings"></div>
   </div>
   <div class="panel" id="dailyCasePanel">
-    <div class="panel-title">🎁 Ежедневный бесплатный кейс</div>
-    <div id="dailyCaseStatus" class="muted" style="margin:4px 0 12px">Проверяем доступность...</div>
-    <button id="dailyCaseButton" class="primary" type="button" onclick="claimDailyCase()">Открыть бесплатный кейс</button>
-    <div class="muted" style="margin-top:9px">Обновляется каждый день по UTC. Награда: дерево, камень, железо, еда, лёд и монеты.</div>
-  </div>
-  <div class="panel">
+    <div class="panel-title">🎁 Кейсы</div>
+    <div class="case-daily-row">
+      <div class="case-daily-copy">
+        <div class="case-daily-title">Ежедневный бесплатный кейс</div>
+        <div id="dailyCaseStatus" class="muted" style="margin-top:4px">Проверяем доступность...</div>
+      </div>
+      <button id="dailyCaseButton" class="primary case-daily-button" type="button" onclick="claimDailyCase()">Забрать</button>
+    </div>
+    <div class="muted" style="margin-top:8px">Обновляется каждый день по UTC.</div>
+    <div class="case-shelf-divider"></div>
     <button class="case-shelf-trigger" type="button" onclick="openCaseShelf()">
-      <span class="case-shelf-trigger-icon">🎁</span>
+      <span class="case-shelf-trigger-icon">📦</span>
       <span class="case-shelf-trigger-copy">
         <span class="case-shelf-trigger-title">Коллекция кейсов</span>
         <span class="case-shelf-trigger-sub">Обычный · Шахтёрский · Королевский · Имперский · Зимний</span>
