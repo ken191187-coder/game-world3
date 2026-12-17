@@ -361,6 +361,41 @@ button:disabled{opacity:.48;cursor:not-allowed}
 .frame-select{width:auto;min-width:88px;max-width:100px;flex:none;padding:9px 7px}
 @media(max-width:360px){.avatar-frame{width:94px;height:94px}.profile-player-name{font-size:18px}.frame-row{gap:8px}.frame-select{min-width:76px;font-size:10px}}
 
+
+/* Game World — обновлённая зимняя база */
+:root{--bg:#081728;--panel:#10263d;--panel2:#173650;--border:#28516d;--gold:#f2ce78;--text:#f2f8ff;--muted:#a9c1d5}
+body{background:radial-gradient(ellipse at 50% -10%,#21476a 0,#0a1a2c 48%,#071321 100%);background-attachment:fixed}
+header{background:linear-gradient(135deg,#123954,#0b2035 70%);border-bottom:1px solid #34708d;box-shadow:0 8px 30px #0005}
+.panel{background:linear-gradient(145deg,#15334d,#0d2238);border:1px solid #2b5875;box-shadow:0 10px 28px #0003,inset 0 1px #ffffff0a;border-radius:20px}
+.stat,.item{background:linear-gradient(145deg,#1b405d,#122d46);border:1px solid #28516d}
+.base-art{height:205px;border-radius:16px;position:relative;overflow:hidden;display:grid;place-items:center;background:radial-gradient(ellipse at 50% 80%,#78b8d5 0,#326887 30%,#183b5b 65%,#10253d 100%);border:1px solid #4b8aaa;margin-bottom:15px}
+.base-art:before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#c7f1ff22,transparent 55%,#07182799)}
+.base-art-snow{position:absolute;right:17px;top:8px;font-size:26px;color:#d9f6ff;animation:gwFloat 4s ease-in-out infinite}
+.base-art-mountain{position:absolute;top:8px;left:15px;font-size:66px;opacity:.65}
+.base-art-building{font-size:76px;z-index:1;filter:drop-shadow(0 10px 12px #071827aa);transform:translateY(-8px)}
+.base-art-pines{position:absolute;bottom:40px;font-size:25px;letter-spacing:8px;opacity:.9}
+.base-art-caption{position:absolute;bottom:0;left:0;right:0;padding:10px 13px;background:linear-gradient(90deg,#081a2beF,#102e48eF);display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.base-art-caption span{font-size:9px;letter-spacing:1.5px;color:#a8c9dd;width:100%}
+.base-art-caption strong{font-size:17px;color:#fff}
+.base-art-caption small{margin-left:auto;color:#f2d48a}
+.base-player{display:flex;align-items:center;gap:13px;margin:6px 0 12px}
+.base-player .avatar-frame{width:72px;height:72px;padding:4px}
+.base-player-copy{display:flex;flex-direction:column;gap:3px;min-width:0}
+.base-player-copy strong{font-size:18px;overflow-wrap:anywhere}
+.base-player-copy span{font-size:12px;color:#f1d18b}
+.base-player-copy b{font-size:12px;color:#bcecff}
+.base-player-copy small{font-size:11px;color:#aac2d5}
+.base-xp-head{display:flex;justify-content:space-between;gap:8px;font-size:10px;color:#b8d0e3;margin-top:8px}
+.base-progress{margin-top:5px;background:#071827}
+.base-progress>div{background:linear-gradient(90deg,#46c8e8,#a0f1ff)}
+.base-resources-title{font-weight:900;margin:18px 0 10px}
+.base-cost-box{margin:14px 0;padding:10px;background:#0a1d30;border:1px solid #284b65;border-radius:12px}
+.action{background:linear-gradient(145deg,#1b4664,#122b43);border-color:#37617c;border-radius:15px}
+.primary{background:linear-gradient(120deg,#f1c96e,#ffe5a1);box-shadow:0 5px 16px #e4b85a30}
+.tabs{background:#0b1d30ee;border-top:1px solid #315a75;backdrop-filter:blur(16px)}
+.tab.active{color:#7fe4ff;text-shadow:0 0 12px #46cfff80}
+@keyframes gwFloat{50%{transform:translateY(7px) rotate(8deg)}}
+
 </style>
 </head>
 <body>
@@ -403,22 +438,20 @@ button:disabled{opacity:.48;cursor:not-allowed}
 <main class="container">
 
 <section id="home" class="page active">
-  <div class="panel">
-    <div class="player-line">
-      <div>
-        <div class="muted">ТВОЙ ПРОФИЛЬ</div>
-        <div id="playerName" style="font-size:18px;font-weight:900;margin-top:4px">Игрок</div>
-      </div>
-      <div class="level" id="levelLabel">Уровень 1</div>
+  <div class="panel base-command">
+    <div class="base-art">
+      <div class="base-art-snow">❄</div><div class="base-art-mountain">🏔️</div>
+      <div class="base-art-building">🏰</div><div class="base-art-pines">🌲 🌲 🌲</div>
+      <div class="base-art-caption"><span>ТВОЁ ПОСЕЛЕНИЕ</span><strong id="baseName">Снежное поселение</strong><small id="baseLevel">Уровень базы: 1</small></div>
+    </div>
+    <div class="base-player">
+      <div class="avatar-frame snow_basic" id="homeAvatarFrame"><div class="avatar-inner" id="homeAvatarFallback">И</div><img id="homeAvatar" alt="Аватар Telegram" hidden></div>
+      <div class="base-player-copy"><div class="muted">ТВОЙ ПРОФИЛЬ</div><strong id="playerName">Игрок</strong><span id="playerTitle">🌲 Новичок Севера</span><b id="levelLabel">Уровень 1</b><small id="xpLabel">0 / 100 XP</small></div>
     </div>
     <div class="progress"><div id="xpBar"></div></div>
-    <div class="row muted" style="margin-top:7px">
-      <span>Опыт</span><span id="xpLabel">0 / 100 XP</span>
-    </div>
-  </div>
-
-  <div class="panel">
-    <div class="panel-title">🎒 Ресурсы</div>
+    <div class="base-xp-head"><span>⭐ Опыт игрока</span><span id="baseXpLabel">Опыт базы появится по мере развития</span></div>
+    <div class="progress base-progress"><div id="baseXpBar"></div></div>
+    <div class="base-resources-title">🎒 Твои ресурсы</div>
     <div class="stats">
       <div class="stat"><div class="stat-icon">🪵</div><div class="stat-value" id="wood">0</div><div class="stat-name">Дерево</div></div>
       <div class="stat"><div class="stat-icon">🪨</div><div class="stat-value" id="stone">0</div><div class="stat-name">Камень</div></div>
@@ -427,19 +460,21 @@ button:disabled{opacity:.48;cursor:not-allowed}
       <div class="stat"><div class="stat-icon">🪙</div><div class="stat-value" id="coins">0</div><div class="stat-name">Монеты</div></div>
       <div class="stat"><div class="stat-icon">🗝️</div><div class="stat-value" id="keys">0</div><div class="stat-name">Ключи</div></div>
     </div>
+    <div id="baseCost" class="base-cost-box">Материалы для следующего уровня базы</div>
+    <button class="primary" onclick="upgradeBase()">🏰 Улучшить базу</button>
   </div>
-
   <div class="panel">
-    <div class="panel-title">🌲 Сбор ресурсов</div>
+    <div class="panel-title">🏗️ Постройки поселения</div>
+    <div id="buildings"></div>
+  </div>
+  <div class="panel">
+    <div class="panel-title">⛏️ Добыча ресурсов</div>
     <div class="grid">
-      <button class="action" onclick="gather('wood')">🪵<strong>Собирать дерево</strong><small>Получить древесину</small></button>
-      <button class="action" onclick="gather('stone')">🪨<strong>Добывать камень</strong><small>Получить камень</small></button>
-      <button class="action" onclick="gather('iron')">⛓️<strong>Добывать железо</strong><small>Получить железо</small></button>
-      <button class="action" onclick="upgradeBase()">🏰<strong>Улучшить базу</strong><small>Развитие поселения</small></button>
+      <button class="action" onclick="gather('wood')">🪵<strong>Лес</strong><small>Добыть дерево</small></button>
+      <button class="action" onclick="gather('stone')">🪨<strong>Карьер</strong><small>Добыть камень</small></button>
+      <button class="action" onclick="gather('iron')">⛓️<strong>Рудник</strong><small>Добыть железо</small></button>
     </div>
   </div>
-
-
 </section>
 
 <section id="community" class="page">
@@ -834,6 +869,17 @@ function render() {
   document.getElementById("xpBar").style.width=Math.min(100,needed ? xp/needed*100 : 0)+"%";
 
   const name = tg?.initDataUnsafe?.user?.first_name || "Игрок";
+  const photo = tg?.initDataUnsafe?.user?.photo_url || "";
+  const syncAvatar = (imgId, fallbackId, frameId) => {
+    const img=document.getElementById(imgId), fallback=document.getElementById(fallbackId);
+    if(img && fallback){ if(photo){img.src=photo;img.hidden=false;fallback.hidden=true;} else {img.hidden=true;fallback.hidden=false;fallback.textContent=(name.trim()[0]||"И").toUpperCase();} }
+    const frame=document.getElementById(frameId);
+    if(frame) frame.className="avatar-frame "+(player.selected_frame||"snow_basic");
+  };
+  syncAvatar("homeAvatar","homeAvatarFallback","homeAvatarFrame");
+  syncAvatar("profileAvatar","profileAvatarFallback","profileAvatarFrame");
+  const titles=["Новичок Севера","Следопыт","Хранитель поселения","Мастер Севера","Повелитель снегов"];
+  document.getElementById("playerTitle").textContent="❄️ "+titles[Math.min(4,Math.floor((level-1)/10))];
   document.getElementById("playerName").textContent=name;
   document.getElementById("profileName").textContent=name;
   document.getElementById("profileLevel").textContent=level;
@@ -849,6 +895,10 @@ function render() {
   const baseLevel = Number(player.base_upgrades || 0) + 1;
   document.getElementById("baseName").textContent=baseName(baseLevel);
   document.getElementById("baseLevel").textContent="Уровень базы: "+baseLevel;
+  const baseXp=Number(player.base_xp||0), baseXpNeed=Number(player.base_xp_needed||100);
+  const baseXpLabel=document.getElementById("baseXpLabel"), baseXpBar=document.getElementById("baseXpBar");
+  if(baseXpLabel) baseXpLabel.textContent=num(baseXp)+" / "+num(baseXpNeed)+" XP базы";
+  if(baseXpBar) baseXpBar.style.width=Math.min(100,baseXpNeed?baseXp/baseXpNeed*100:0)+"%";
   document.getElementById("profileBase").textContent=baseLevel;
   const nextBaseCost = {
     wood: 50 + baseLevel * 20,
