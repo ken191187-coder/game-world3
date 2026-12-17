@@ -6,7 +6,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
 <meta name="theme-color" content="#101522">
 <title>Game World</title>
-<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<script src="https://telegram.org/js/telegram-web-app.js">setInterval(()=>{if(!document.hidden)refreshOnlineCount();},60000);
+</script>
 <style>
 :root{
   --bg:#101522;
@@ -2222,6 +2223,6 @@ button:disabled{opacity:.45!important}
 svg,svg *{shape-rendering:geometricPrecision!important}
 .pixel-scene,.pixel-resource,.gw-pixel-icon,.gw-nav-icon svg,.case-art svg{image-rendering:auto!important;shape-rendering:geometricPrecision!important;filter:drop-shadow(0 2px 4px #07182b33)}
 </style>
-setInterval(()=>{if(!document.hidden)refreshOnlineCount();},60000);
+
 </body>
 </html>
