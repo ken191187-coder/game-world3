@@ -864,6 +864,8 @@ body{background-image:radial-gradient(#91b9e51a 1px,transparent 1px),linear-grad
 .case-art{border-radius:4px!important;border:2px solid #547da4!important}
 @media(max-width:390px){.gw-base-banner{height:205px!important}.gw-resource-grid .stat{min-height:80px!important}.gw-gather-panel .action{min-height:88px!important}}
 
+
+.gw-pixel-icon{width:36px;height:36px;display:inline-block;vertical-align:middle;image-rendering:pixelated;filter:drop-shadow(0 2px 1px #061426)}.item-heading{display:flex;align-items:center;gap:9px}.item-heading .gw-pixel-icon{width:40px;height:40px;padding:3px;background:#0d2038;border:1px solid #4d7195;border-radius:4px;flex:none}.gw-cost-label{display:flex;align-items:center;gap:6px}.gw-cost-label .gw-pixel-icon{width:20px;height:20px}
 </style>
 </head>
 <body>
@@ -1113,15 +1115,17 @@ let referral = {};
 let referralLink = "";
 let busy = false;
 
+function gwPixelIcon(kind) { const palette={sawmill:["#9b5429","#d9954e"],mine:["#7189a5","#dce8f4"],house:["#b86b36","#d94e3d"],fortress:["#8297b1","#b7c8dc"],quarry:["#7189a5","#c6d4e3"],farm:["#79502e","#a5d77b"],warehouse:["#9b6b43","#d3a36b"],market:["#9a5d38","#e9d8b8"],wood:["#a65c2d","#d9954e"],stone:["#879bb1","#eaf3fb"],iron:["#879db4","#dce8f4"]}; const p=palette[kind]||palette.house; return '<svg class="gw-pixel-icon" viewBox="0 0 32 32" aria-hidden="true" shape-rendering="crispEdges"><rect x="4" y="13" width="24" height="16" fill="'+p[0]+'"/><path d="M2 14 16 3 30 14Z" fill="'+p[1]+'"/><rect x="13" y="20" width="6" height="9" fill="#263c59"/><rect x="7" y="17" width="4" height="4" fill="#f3d28a"/><rect x="21" y="17" width="4" height="4" fill="#f3d28a"/></svg>'; }
+
 const buildingInfo = {
-  sawmill: {name:"🪚 Лесопилка",desc:"Увеличивает добычу дерева."},
-  mine: {name:"⛏️ Шахта",desc:"Увеличивает добычу камня и железа."},
-  house: {name:"🏠 Дом",desc:"Жильё и развитие поселения."},
-  fortress: {name:"🏰 Крепость",desc:"Главное оборонительное сооружение."},
-  quarry: {name:"🪨 Карьер",desc:"Дополнительная добыча камня."},
-  farm: {name:"🌾 Ферма",desc:"Производство продовольствия."},
-  warehouse: {name:"📦 Склад",desc:"Расширение хозяйства и хранения."},
-  market: {name:"🏪 Рынок",desc:"Торговля и развитие экономики."}
+  sawmill: {name:"Лесопилка",icon:"sawmill",desc:"Увеличивает добычу дерева."},
+  mine: {name:"Шахта",icon:"mine",desc:"Увеличивает добычу камня и железа."},
+  house: {name:"Дом",icon:"house",desc:"Жильё и развитие поселения."},
+  fortress: {name:"Крепость",icon:"fortress",desc:"Главное оборонительное сооружение."},
+  quarry: {name:"Карьер",icon:"quarry",desc:"Дополнительная добыча камня."},
+  farm: {name:"Ферма",icon:"farm",desc:"Производство продовольствия."},
+  warehouse: {name:"Склад",icon:"warehouse",desc:"Расширение хозяйства и хранения."},
+  market: {name:"Рынок",icon:"market",desc:"Торговля и развитие экономики."}
 };
 
 const caseInfo = {
@@ -1428,7 +1432,7 @@ function render() {
     const have = Number(r[key] || 0);
     const enough = have >= amount;
     const label = resourceLabels[key];
-    return `<div class="base-cost-row"><span>${label.icon} ${label.name}</span><strong class="${enough ? "cost-enough" : "cost-missing"}">${num(have)} / ${num(amount)}${enough ? " ✓" : " · не хватает " + num(amount-have)}</strong></div>`;
+    return `<div class="base-cost-row"><span class="gw-cost-label">${label.icon} ${label.name}</span><strong class="${enough ? "cost-enough" : "cost-missing"}">${num(have)} / ${num(amount)}${enough ? " ✓" : " · не хватает " + num(amount-have)}</strong></div>`;
   }).join("");
   document.getElementById("baseCost").innerHTML =
     `<div class="base-cost-title">Для улучшения до уровня ${baseLevel + 1} нужно:</div>${costLines}`;
@@ -1468,9 +1472,9 @@ function renderBuildings(buildings) {
     market:{wood:220,stone:180,iron:40}
   };
   const labels={
-    wood:{icon:"🪵",name:"Дерево"},
-    stone:{icon:"🪨",name:"Камень"},
-    iron:{icon:"⛓️",name:"Железо"}
+    wood:{icon:gwPixelIcon("wood"),name:"Дерево"},
+    stone:{icon:gwPixelIcon("stone"),name:"Камень"},
+    iron:{icon:gwPixelIcon("iron"),name:"Железо"}
   };
   box.innerHTML="";
   Object.entries(buildingInfo).forEach(([id,info])=>{
@@ -1486,7 +1490,7 @@ function renderBuildings(buildings) {
     item.className="item";
     item.innerHTML=`
       <div class="row">
-        <div class="item-title">${info.name}</div>
+        <div class="item-heading">${gwPixelIcon(info.icon)}<span class="item-title">${info.name}</span></div>
         <span class="badge">Уровень ${level}</span>
       </div>
       <div class="item-desc">${info.desc}</div>
