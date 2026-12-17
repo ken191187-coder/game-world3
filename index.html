@@ -734,7 +734,7 @@ button:focus-visible{outline:2px solid #ffe45a;outline-offset:2px}
 .gw-header-line{display:flex;justify-content:center;gap:250px;margin-top:7px}
 .gw-header-line i{width:42px;height:1px;background:linear-gradient(90deg,transparent,#d8b64e)}
 .gw-base-banner{height:190px!important;margin:4px 0 16px!important;border:3px solid #ffd21f!important;border-radius:24px!important;overflow:hidden;position:relative;background:linear-gradient(130deg,#142c4c,#315b85)!important}
-.gw-base-banner .pixel-scene{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.94}
+.gw-base-banner .pixel-scene{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:1;image-rendering:pixelated;shape-rendering:crispEdges}
 .gw-banner-shade{position:absolute;inset:0;background:linear-gradient(90deg,#0b1425df 0%,#101a2a9c 42%,#101a2a10 76%),linear-gradient(0deg,#0b1425aa,transparent 55%);pointer-events:none}
 .gw-base-emblem{position:absolute;left:17px;top:17px;width:42px;height:48px;display:grid;place-items:center;background:#ffd21f;color:#172033;clip-path:polygon(10% 0,90% 0,90% 72%,50% 100%,10% 72%);font-size:27px;font-weight:900}
 .gw-base-caption{position:absolute!important;left:17px!important;right:34%!important;bottom:22px!important;padding:0!important;background:none!important;border:0!important;display:flex;align-items:flex-start!important;flex-direction:column;gap:5px!important}
@@ -803,39 +803,54 @@ body{padding-bottom:94px!important}
 
 <section id="home" class="page active">
   <div class="base-art gw-base-banner">
-    <svg class="pixel-scene" viewBox="0 0 640 300" role="img" aria-label="Пиксельное снежное поселение" shape-rendering="crispEdges">
-        <defs>
-          <linearGradient id="pixelSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#293b55"/><stop offset="1" stop-color="#111923"/></linearGradient>
-        </defs>
-        <rect width="640" height="300" fill="url(#pixelSky)"/>
-        <path d="M0 238L90 130 140 178 215 78 310 210 390 120 490 220 550 150 640 238V300H0Z" fill="#334d68"/>
-        <path d="M90 130l24 28 25-8 16 28-35-9-30 20-25-10zM215 78l30 40 25-4 40 96-51-39-29 12-36-39zM390 120l26 28 28-3 46 75-62-35-30 12-35-39z" fill="#d9e8ef"/>
-        <path d="M0 245H640V300H0Z" fill="#c6dce5"/>
-        <path d="M0 263H640V300H0Z" fill="#7898a4"/>
-        <g fill="#173d39"><path d="M50 246l22-48 22 48zM76 250l18-39 18 39zM535 247l24-54 24 54zM570 252l19-43 19 43z"/></g>
-        <g fill="#2c6856"><path d="M62 233h20v7H62zM543 231h25v7h-25z"/></g>
-        <g transform="translate(245 82)">
-          <rect x="38" y="94" width="170" height="112" fill="#b9c3c9"/>
-          <rect x="55" y="70" width="44" height="136" fill="#d6dce0"/>
-          <rect x="147" y="70" width="44" height="136" fill="#d6dce0"/>
-          <rect x="88" y="30" width="72" height="176" fill="#e1e4e5"/>
-          <path d="M78 70L109 20H139L171 70Z" fill="#b94832"/>
-          <path d="M48 98L77 50 106 98Z" fill="#b94832"/>
-          <path d="M139 98L169 50 198 98Z" fill="#b94832"/>
-          <rect x="110" y="103" width="29" height="103" fill="#594b48"/>
-          <path d="M110 139q14-34 29 0v67h-29z" fill="#785e56"/>
-          <rect x="120" y="145" width="8" height="61" fill="#b9a59a"/>
-          <rect x="105" y="88" width="39" height="8" fill="#8d999f"/>
-          <rect x="66" y="116" width="14" height="18" fill="#455360"/>
-          <rect x="164" y="116" width="14" height="18" fill="#455360"/>
-          <rect x="122" y="48" width="15" height="24" fill="#455360"/>
-          <path d="M47 48V12h5v36zM193 48V12h5v36z" fill="#9b4033"/>
-          <path d="M52 13h26l-8 13H52zM198 13h25l-8 13h-17z" fill="#e24f42"/>
-          <rect x="40" y="194" width="166" height="12" fill="#8e9ba1"/>
-        </g>
-        <g fill="#f3fbff"><rect x="30" y="40" width="7" height="22"/><rect x="22" y="48" width="23" height="7"/><rect x="575" y="65" width="7" height="22"/><rect x="567" y="73" width="23" height="7"/><rect x="500" y="35" width="5" height="16"/><rect x="494" y="41" width="17" height="5"/></g>
-        <g fill="#ffffff" opacity=".8"><rect x="120" y="65" width="4" height="4"/><rect x="155" y="48" width="4" height="4"/><rect x="460" y="60" width="4" height="4"/><rect x="530" y="112" width="4" height="4"/></g>
-      </svg>
+    <svg class="pixel-scene" viewBox="0 0 640 300" role="img" aria-label="Пиксельный зимний замок среди заснеженных елей и гор" shape-rendering="crispEdges">
+<rect width="640" height="300" fill="#102b55"/>
+<rect y="0" width="640" height="115" fill="#153d78"/>
+<g fill="#285aa0"><rect x="0" y="24" width="95" height="34"/><rect x="35" y="12" width="55" height="22"/><rect x="430" y="12" width="110" height="30"/><rect x="500" y="36" width="140" height="38"/><rect x="170" y="65" width="120" height="28"/></g>
+<g fill="#80b7ef"><rect x="25" y="34" width="52" height="12"/><rect x="455" y="23" width="68" height="12"/><rect x="520" y="52" width="76" height="10"/><rect x="205" y="75" width="42" height="9"/></g>
+<g fill="#f3f8ff"><rect x="45" y="29" width="8" height="8"/><rect x="92" y="60" width="6" height="6"/><rect x="155" y="23" width="7" height="7"/><rect x="335" y="42" width="8" height="8"/><rect x="390" y="18" width="6" height="6"/><rect x="580" y="88" width="7" height="7"/><rect x="275" y="106" width="6" height="6"/></g>
+<g fill="#244d86"><path d="M0 195V160H38V135H65V110H90V135H112V170H145V210H0Z"/><path d="M105 205V168H135V142H160V120H184V148H207V181H240V220H105Z"/><path d="M330 208V172H356V140H380V116H404V143H430V180H458V220H330Z"/><path d="M480 195V160H510V126H540V102H565V133H590V165H640V220H480Z"/></g>
+<g fill="#d9edff"><path d="M0 160H38V135H65V110H90V135H112V151H85V139H68V159H45V174H0Z"/><path d="M105 168H135V142H160V120H184V148H207V163H180V148H162V167H140V181H105Z"/><path d="M330 172H356V140H380V116H404V143H430V158H404V143H384V164H360V183H330Z"/><path d="M480 160H510V126H540V102H565V133H590V149H565V132H545V153H520V174H480Z"/></g>
+<g fill="#102d3a">
+<path d="M0 238V205H16V183H28V159H40V183H53V205H67V238Z"/><path d="M75 245V215H91V188H105V163H119V188H134V215H150V245Z"/><path d="M510 244V208H526V179H541V151H556V179H571V208H588V244Z"/><path d="M574 246V220H588V194H602V171H616V194H630V220H640V246Z"/>
+</g>
+<g fill="#28604e">
+<path d="M7 231V204H18V185H27V204H39V231Z"/><path d="M82 238V214H94V192H105V214H117V238Z"/><path d="M518 237V210H530V184H541V210H553V237Z"/><path d="M584 240V218H596V197H606V218H619V240Z"/>
+</g>
+<g fill="#f4fbff"><rect x="0" y="205" width="16" height="7"/><rect x="13" y="184" width="15" height="7"/><rect x="26" y="205" width="14" height="7"/><rect x="78" y="215" width="18" height="7"/><rect x="91" y="191" width="15" height="7"/><rect x="104" y="215" width="17" height="7"/><rect x="514" y="210" width="18" height="7"/><rect x="528" y="183" width="16" height="7"/><rect x="541" y="210" width="17" height="7"/><rect x="580" y="218" width="18" height="7"/><rect x="595" y="196" width="15" height="7"/></g>
+<!-- castle silhouette -->
+<g>
+<rect x="365" y="125" width="205" height="118" fill="#6e7c9a"/>
+<rect x="382" y="102" width="55" height="141" fill="#aebbd0"/>
+<rect x="500" y="102" width="55" height="141" fill="#aebbd0"/>
+<rect x="431" y="72" width="75" height="171" fill="#c6d0df"/>
+<rect x="372" y="132" width="190" height="16" fill="#dce5ef"/>
+<rect x="390" y="114" width="39" height="9" fill="#eaf3ff"/><rect x="508" y="114" width="39" height="9" fill="#eaf3ff"/>
+<rect x="445" y="85" width="47" height="10" fill="#f0f5ff"/>
+<!-- battlements -->
+<rect x="382" y="96" width="12" height="12" fill="#d9e3f0"/><rect x="408" y="96" width="12" height="12" fill="#d9e3f0"/><rect x="500" y="96" width="12" height="12" fill="#d9e3f0"/><rect x="526" y="96" width="12" height="12" fill="#d9e3f0"/>
+<rect x="431" y="65" width="14" height="15" fill="#e6edf7"/><rect x="461" y="65" width="14" height="15" fill="#e6edf7"/><rect x="491" y="65" width="14" height="15" fill="#e6edf7"/>
+<!-- roofs -->
+<path d="M375 103H444V91H435V79H425V67H415V55H404V67H394V79H385V91H375Z" fill="#9d332e"/>
+<path d="M493 103H562V91H553V79H543V67H533V55H522V67H512V79H503V91H493Z" fill="#9d332e"/>
+<path d="M426 73H511V60H500V47H489V34H478V21H459V34H448V47H437V60H426Z" fill="#b63b31"/>
+<g fill="#e45b43"><rect x="393" y="78" width="11" height="8"/><rect x="414" y="65" width="11" height="8"/><rect x="512" y="78" width="11" height="8"/><rect x="534" y="65" width="11" height="8"/><rect x="448" y="47" width="13" height="8"/><rect x="470" y="34" width="13" height="8"/></g>
+<!-- windows -->
+<g fill="#ffb52e"><rect x="399" y="147" width="12" height="23"/><rect x="521" y="147" width="12" height="23"/><rect x="457" y="94" width="17" height="29"/><rect x="444" y="159" width="14" height="22"/><rect x="484" y="159" width="14" height="22"/></g>
+<g fill="#fff0a3"><rect x="403" y="151" width="4" height="13"/><rect x="525" y="151" width="4" height="13"/><rect x="462" y="99" width="6" height="18"/><rect x="448" y="163" width="5" height="12"/><rect x="488" y="163" width="5" height="12"/></g>
+<!-- arched gate -->
+<rect x="447" y="171" width="48" height="72" fill="#3c3547"/><rect x="454" y="181" width="34" height="62" fill="#9b4c28"/><rect x="460" y="190" width="22" height="53" fill="#d77a27"/><rect x="470" y="190" width="4" height="53" fill="#ffca55"/><rect x="454" y="178" width="34" height="7" fill="#e7d8cb"/>
+<!-- flags -->
+<rect x="407" y="28" width="4" height="30" fill="#493d48"/><path d="M411 29H447V43H437V52H411Z" fill="#d83c36"/>
+<rect x="475" y="0" width="4" height="24" fill="#493d48"/><path d="M479 2H516V16H506V23H479Z" fill="#df4037"/>
+<rect x="528" y="28" width="4" height="30" fill="#493d48"/><path d="M532 29H565V43H555V51H532Z" fill="#d83c36"/>
+</g>
+<!-- snow-covered foreground -->
+<path d="M0 248H50V239H90V249H145V241H190V252H250V242H300V251H360V240H404V247H450V236H500V247H560V239H605V246H640V300H0Z" fill="#d9ecff"/>
+<path d="M0 267H70V259H130V269H205V261H270V273H350V262H420V273H500V262H570V273H640V300H0Z" fill="#8fb9e8"/>
+<g fill="#f7fbff"><rect x="0" y="248" width="52" height="8"/><rect x="92" y="249" width="52" height="7"/><rect x="190" y="252" width="60" height="7"/><rect x="302" y="251" width="58" height="7"/><rect x="405" y="247" width="43" height="7"/><rect x="501" y="247" width="58" height="7"/><rect x="600" y="246" width="40" height="8"/></g>
+<g fill="#ffffff"><rect x="115" y="37" width="5" height="5"/><rect x="233" y="27" width="5" height="5"/><rect x="308" y="82" width="6" height="6"/><rect x="350" y="24" width="5" height="5"/><rect x="594" y="43" width="6" height="6"/><rect x="286" y="153" width="5" height="5"/><rect x="335" y="189" width="6" height="6"/></g>
+</svg>
     <div class="gw-banner-shade"></div>
     <div class="gw-base-emblem">♜</div>
     <div class="base-art-caption gw-base-caption"><span>ТВОЁ ПОСЕЛЕНИЕ</span><strong id="baseName">Снежное поселение</strong><small id="baseLevel">Уровень базы: 1</small></div>
