@@ -1090,11 +1090,17 @@ button{border-radius:10px!important;box-shadow:none!important}
 .case-shelf-card,.case-dialog,.case-shelf-dialog,.gw-chat-sheet{border-radius:13px!important}
 @media(max-width:390px){.gw-base-banner{height:205px!important}.gw-base-caption{max-width:72%!important;padding:8px 10px!important}.gw-resource-grid .stat{min-height:80px!important}}
 </style>
+<style id="gw-online-style">
+.gw-brand{display:flex;align-items:center;justify-content:center;gap:9px;flex-wrap:wrap}
+.gw-online{display:inline-flex;align-items:center;gap:5px;padding:4px 8px;border:1px solid #477e68;border-radius:20px;background:#0d302b;color:#d8f5e4;font:700 12px Arial,sans-serif;letter-spacing:0;vertical-align:middle}
+.gw-online i{display:block;width:7px;height:7px;border-radius:50%;background:#39df83;box-shadow:0 0 7px #39df83,0 0 13px #39df8380}
+.gw-online b{font-variant-numeric:tabular-nums}
+</style>
 </head>
 <body>
 
 <header class="gw-header">
-  <div class="gw-brand"><span class="gw-snowflake">❄</span><div class="logo"><span class="logo-main">GAME</span> <span class="logo-accent">WORLD</span></div><span class="gw-snowflake">❄</span></div>
+  <div class="gw-brand"><span class="gw-snowflake">❄</span><div class="logo"><span class="logo-main">GAME</span> <span class="logo-accent">WORLD</span></div><span class="gw-online" aria-label="Игроков онлайн"><i></i><b id="gwOnlineCount">0</b></span><span class="gw-snowflake">❄</span></div>
   <div class="season">Сезон — «Зов снежных земель»</div>
   <div class="gw-header-line"><i></i><i></i></div>
 </header>
@@ -1350,7 +1356,6 @@ const caseInfo = {
   miner:{name:"⛏️ Шахтёрский кейс",desc:"Материалы и ресурсы"},
   royal:{name:"👑 Королевский кейс",desc:"Особые награды"},
   imperial:{name:"🏛️ Имперский кейс",desc:"Редкие награды"},
-  winter:{name:"❄️ Зимний кейс",desc:"Сезонные награды"},
   luck:{name:"🍀 Кейс на удачу",desc:"Рискни ставкой: забери крупную добычу или потеряй всё"}
 };
 
@@ -1417,6 +1422,8 @@ function getState(data) {
   return p || {};
 }
 
+function updateOnlineBadge(value){const el=document.getElementById("gwOnlineCount");if(!el)return;const n=Number(value);el.textContent=Number.isFinite(n)?String(Math.max(0,n)):"0";}
+async function refreshOnlineCount(){try{const json=await api("presence");const data=resultOf(json);updateOnlineBadge(data?.online_count);}catch(_){}}
 async function refresh() {
   const json = await api("load");
   const data = resultOf(json);
@@ -1433,6 +1440,7 @@ async function refresh() {
   referral = data?.referral || json?.referral || {};
 
   referralLink = referral.link || "";
+  updateOnlineBadge(data?.online_count);
   render();
 }
 
@@ -2214,5 +2222,6 @@ button:disabled{opacity:.45!important}
 svg,svg *{shape-rendering:geometricPrecision!important}
 .pixel-scene,.pixel-resource,.gw-pixel-icon,.gw-nav-icon svg,.case-art svg{image-rendering:auto!important;shape-rendering:geometricPrecision!important;filter:drop-shadow(0 2px 4px #07182b33)}
 </style>
+setInterval(()=>{if(!document.hidden)refreshOnlineCount();},60000);
 </body>
 </html>
