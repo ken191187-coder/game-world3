@@ -679,6 +679,44 @@ button:focus-visible{outline:2px solid #ffe45a;outline-offset:2px}
 @media(max-width:380px){.panel{padding:12px;border-radius:16px}.container{padding:10px 10px 24px}.stat{padding:9px 4px}.stat-icon{width:34px;height:32px}.stat-value{font-size:16px}.development-title{font-size:20px}.profile-hero .avatar-frame{width:76px;height:76px}}
 @media(prefers-reduced-motion:reduce){.page.active{animation:none}}
 
+
+/* Коллекция рамок — крупные коллекционные карточки */
+.frame-collection-panel{overflow:hidden}
+.frame-collection-intro{margin:-5px 0 15px;color:#aeb6c4;font-size:12px;line-height:1.5}
+.frame-collection-meta{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 0 12px;padding:10px 11px;border:1px solid #3a414e;border-radius:12px;background:linear-gradient(110deg,#252b36,#1a202a)}
+.frame-collection-meta span{font-size:9px;font-weight:900;letter-spacing:1.5px;color:#aab2c0}
+.frame-collection-meta strong{font-size:11px;color:#ffd21f}
+.frame-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.frame-card{min-width:0;display:flex;flex-direction:column;align-items:center;gap:8px;padding:12px 9px 10px;border:1px solid #3b4350;border-radius:16px;background:linear-gradient(155deg,#252c38,#191e27);position:relative;overflow:hidden;transition:border-color .18s,transform .18s,opacity .18s}
+.frame-card.is-selected{border-color:#ffd21f;box-shadow:inset 0 0 0 1px #ffd21f55,0 0 18px #ffd21f18;background:radial-gradient(circle at 50% 0%,#ffd21f18,transparent 58%),linear-gradient(155deg,#2c2d2b,#1a1f27)}
+.frame-card.is-locked{background:linear-gradient(155deg,#20242c,#171b22)}
+.frame-art{--frame-a:#f9df75;--frame-b:#9c741b;--frame-glow:#ffd21f;width:94px;height:94px;flex:none;display:grid;place-items:center;position:relative;border-radius:50%;padding:7px;background:conic-gradient(from 25deg,var(--frame-a),var(--frame-b),var(--frame-a),var(--frame-b),var(--frame-a));box-shadow:0 0 0 2px color-mix(in srgb,var(--frame-glow) 28%,transparent),0 0 22px color-mix(in srgb,var(--frame-glow) 28%,transparent)}
+.frame-art:before{content:"";position:absolute;inset:5px;border:2px solid color-mix(in srgb,var(--frame-a) 75%,white);border-radius:50%;opacity:.9}
+.frame-art:after{content:"";position:absolute;inset:0;border-radius:50%;background:repeating-conic-gradient(from 0deg,transparent 0deg 22deg,#ffffff22 23deg 25deg,transparent 26deg 45deg);mask:radial-gradient(circle,transparent 58%,#000 60%);pointer-events:none}
+.frame-art-portrait{width:100%;height:100%;display:grid;place-items:center;border:3px solid #f4e7b5;border-radius:50%;background:radial-gradient(circle at 35% 25%,#424b5a,#171c25 72%);font-size:34px;position:relative;z-index:1;text-shadow:0 3px 8px #000}
+.frame-snow_basic{--frame-a:#fff4bd;--frame-b:#9e8a52;--frame-glow:#f6df9a}
+.frame-frost{--frame-a:#e5fbff;--frame-b:#55a9d0;--frame-glow:#8be4ff}
+.frame-aurora{--frame-a:#b6ffe9;--frame-b:#7776d9;--frame-glow:#7debdc}
+.frame-emperor{--frame-a:#fff0a5;--frame-b:#a86a16;--frame-glow:#ffd36b}
+.frame-snow_forest{--frame-a:#b7e5c4;--frame-b:#386d4e;--frame-glow:#83d6a0}
+.frame-ice_wolf{--frame-a:#d9f3ff;--frame-b:#557d9e;--frame-glow:#8fcfff}
+.frame-northern_lights{--frame-a:#8af5d5;--frame-b:#5d5ac0;--frame-glow:#72e8d2}
+.frame-frost_guardian{--frame-a:#e2f8ff;--frame-b:#4c819e;--frame-glow:#a5eaff}
+.frame-ice_crown{--frame-a:#fff2c6;--frame-b:#8c9fc8;--frame-glow:#c9dcff}
+.frame-snow_emperor{--frame-a:#fff2b0;--frame-b:#bd8530;--frame-glow:#ffdc76}
+.frame-card-details{width:100%;min-width:0;text-align:center}
+.frame-card-name{min-height:32px;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:900;line-height:1.3;color:#f5f6fa}
+.frame-rarity{margin-top:3px;font-size:9px;font-weight:900;letter-spacing:.7px;text-transform:uppercase;color:var(--gold)}
+.frame-status{min-height:29px;margin-top:6px;color:#aeb7c5;font-size:10px;line-height:1.4;overflow-wrap:anywhere}
+.frame-card.is-selected .frame-status{color:#ffe27b}
+.frame-card.is-locked .frame-art{filter:grayscale(.8);opacity:.52}
+.frame-card.is-locked .frame-art-portrait{filter:grayscale(1)}
+.frame-card-button{width:100%;min-height:34px;padding:8px 5px;border:1px solid #66551d;border-radius:10px;background:linear-gradient(120deg,#3b3219,#29271e);color:#ffe27b;font-size:10px;font-weight:900}
+.frame-card-button:disabled{opacity:.5;cursor:default}
+.frame-card-button.selected{border-color:#ffd21f;background:#ffd21f;color:#171717;box-shadow:0 0 13px #ffd21f30}
+@media(max-width:350px){.frame-grid{gap:7px}.frame-card{padding:10px 7px}.frame-art{width:78px;height:78px}.frame-card-name{font-size:11px}}
+@media(prefers-reduced-motion:reduce){.frame-card{transition:none}}
+
 </style>
 </head>
 <body>
@@ -855,9 +893,11 @@ button:focus-visible{outline:2px solid #ffe45a;outline-offset:2px}
     <div class="profile-base-line">🏰 Уровень базы: <strong id="profileBase">1</strong></div>
   </div>
 
-  <div class="panel">
+  <div class="panel frame-collection-panel">
     <div class="panel-title">🖼️ Коллекция рамок</div>
-    <div id="frames"></div>
+    <div class="frame-collection-intro">Собирай сезонные украшения профиля. Выбранная рамка отображается рядом с твоим именем.</div>
+    <div class="frame-collection-meta"><span>ТВОЯ КОЛЛЕКЦИЯ</span><strong id="frameCount">1 / 10 открыто</strong></div>
+    <div id="frames" class="frame-grid"></div>
   </div>
 
   <div class="panel">
@@ -1399,34 +1439,50 @@ function renderFrames() {
   box.innerHTML="";
   const owned=Array.isArray(player.frames) ? player.frames : ["snow_basic"];
   const selected=player.selected_frame || "snow_basic";
-  const avatarFrame=document.getElementById("profileAvatarFrame");
-  if (avatarFrame) {
-    avatarFrame.className="avatar-frame "+(frameInfo.find(x=>x.id===selected)?.style || "snow_basic");
-  }
+  const selectedInfo=frameInfo.find(x=>x.id===selected) || frameInfo[0];
+  const selectedStyle=selectedInfo.style || "snow_basic";
+
+  ["profileAvatarFrame","homeAvatarFrame"].forEach(id=>{
+    const avatarFrame=document.getElementById(id);
+    if (avatarFrame) avatarFrame.className="avatar-frame "+selectedStyle;
+  });
+
+  const count=document.getElementById("frameCount");
+  if (count) count.textContent=owned.filter(id=>frameInfo.some(frame=>frame.id===id)).length+" / "+frameInfo.length+" открыто";
 
   frameInfo.forEach(frame=>{
     const isOwned=owned.includes(frame.id);
     const isSelected=selected===frame.id;
-    const item=document.createElement("div");
-    item.className="frame-row";
+    const item=document.createElement("article");
+    item.className="frame-card"+(isSelected ? " is-selected" : "")+(!isOwned ? " is-locked" : "");
     const preview=document.createElement("div");
-    preview.className="frame-mini "+frame.style+(isOwned ? "" : " locked");
-    preview.textContent=frame.id==="snow_basic" ? "✦" : frame.id==="frost" ? "❄" : frame.id==="aurora" ? "✧" : "♛";
-    const copy=document.createElement("div");
-    copy.className="frame-copy";
+    preview.className="frame-art frame-"+frame.id;
+    preview.setAttribute("aria-label",frame.name);
+    const portrait=document.createElement("span");
+    portrait.className="frame-art-portrait";
+    portrait.textContent=frame.id==="snow_basic" ? "✦" : frame.id==="frost" ? "❄" : frame.id==="aurora" ? "✧" : frame.id==="emperor" ? "♛" : frame.id==="snow_forest" ? "🌲" : frame.id==="ice_wolf" ? "🐺" : frame.id==="northern_lights" ? "✧" : frame.id==="frost_guardian" ? "🛡" : frame.id==="ice_crown" ? "♛" : "❄";
+    preview.appendChild(portrait);
+
+    const details=document.createElement("div");
+    details.className="frame-card-details";
     const name=document.createElement("div");
-    name.className="frame-name";
+    name.className="frame-card-name";
     name.textContent=frame.name;
-    const note=document.createElement("div");
-    note.className="frame-unlock";
-    note.textContent=frame.rarity+" · "+(isOwned ? (isSelected ? "Используется" : "Открыта") : frame.unlock);
+    const rarity=document.createElement("div");
+    rarity.className="frame-rarity";
+    rarity.textContent=frame.rarity;
+    const status=document.createElement("div");
+    status.className="frame-status";
+    status.textContent=isSelected ? "✓ Сейчас используется" : isOwned ? "Открыта · можно выбрать" : frame.unlock;
+    details.append(name,rarity,status);
+
     const button=document.createElement("button");
-    button.className="secondary frame-select";
-    button.textContent=isSelected ? "Выбрана" : isOwned ? "Выбрать" : "Закрыта";
+    button.className=isSelected ? "frame-card-button selected" : "frame-card-button";
+    button.textContent=isSelected ? "Используется" : isOwned ? "Надеть рамку" : "Пока закрыта";
     button.disabled=!isOwned || isSelected;
     button.addEventListener("click",()=>{ if(isOwned) act("select_frame",{frame:frame.id}); });
-    copy.append(name,note);
-    item.append(preview,copy,button);
+
+    item.append(preview,details,button);
     box.appendChild(item);
   });
 }
