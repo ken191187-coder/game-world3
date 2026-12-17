@@ -1343,7 +1343,7 @@ const caseInfo = {
   royal:{name:"👑 Королевский кейс",desc:"Особые награды"},
   imperial:{name:"🏛️ Имперский кейс",desc:"Редкие награды"},
   winter:{name:"❄️ Зимний кейс",desc:"Сезонные награды"},
-  luck:{name:"🍀 Кейс удачи",desc:"Особый набор ресурсов и ценных наград"}
+  luck:{name:"🍀 Кейс на удачу",desc:"Рискни ставкой: забери крупную добычу или потеряй всё"}
 };
 
 const frameInfo = [
@@ -1551,7 +1551,7 @@ async function openCaseAnimated(type, info, actionName = "open_case", multiplier
       rarity === "Редкая" ? "✨" : "🎁");
     document.getElementById("caseRewardName").textContent = result.reward_name || itemName;
     document.getElementById("caseRewardRarity").textContent = result.reward
-      ? Object.entries(result.reward).map(([key,value]) => key + ": +" + value).join(" · ") + (result.risk_result ? " · " + (result.risk_result==="high"?"Крупная награда!":"Риск: небольшая награда") : "")
+      ? Object.entries(result.reward).map(([key,value]) => key + ": +" + value).join(" · ") + (result.risk_result ? " · " + (result.risk_result==="high"?"ПОБЕДА! Ставка окупилась":"ПРОИГРЫШ! Ставка потеряна полностью") : "")
       : "Редкость: " + rarity;
     status.textContent = "Награда получена!";
     reward.classList.add("show");
@@ -1779,8 +1779,8 @@ function renderCases(cases) {
   markup+='<div class="case-key-cost">🔑 Для открытия: '+keyCost+' ключей</div>';
   if(id==="luck"){
    markup+='<div class="luck-bet-title">🎲 Выбери множитель и ставку</div><div class="luck-bet-options">';
-   [2,4,6].forEach(value=>{const odds={2:"70% шанс крупной награды",4:"52% шанс крупной награды",6:"36% шанс крупной награды"};markup+='<button type="button" data-multiplier="'+value+'" class="luck-bet-option '+(selectedLuckMultiplier===value?'selected':'')+'"><b>×'+value+'</b><small>'+luckStakeText[value]+'</small><em>'+odds[value]+'</em></button>';});
-   markup+='</div><div class="luck-bet-risk">Высокий множитель даёт шанс на большую добычу, но при неудаче награда будет меньше. Ставка списывается при открытии.</div>';
+   [2,4,6].forEach(value=>{const odds={2:"70% шанс выигрыша",4:"52% шанс выигрыша",6:"36% шанс выигрыша"};markup+='<button type="button" data-multiplier="'+value+'" class="luck-bet-option '+(selectedLuckMultiplier===value?'selected':'')+'"><b>×'+value+'</b><small>'+luckStakeText[value]+'</small><em>'+odds[value]+'</em></button>';});
+   markup+='</div><div class="luck-bet-risk">При выигрыше получаешь увеличенную добычу. При проигрыше теряешь ВСЮ ставку — ключи и ресурсы. Чем выше множитель, тем ниже шанс выигрыша.</div>';
   }
   markup+='<button class="secondary luck-open-button" '+(count<=0?'disabled':'')+'>'+(id==="luck"?'Открыть с выбранной ставкой':'Открыть')+'</button>'; item.innerHTML=markup;
   item.querySelectorAll('[data-multiplier]').forEach(button=>button.addEventListener('click',()=>chooseLuckMultiplier(Number(button.dataset.multiplier))));
