@@ -694,6 +694,13 @@ button:focus-visible{outline:2px solid #ffe45a;outline-offset:2px}
 .frame-art:before{content:"";position:absolute;inset:5px;border:2px solid color-mix(in srgb,var(--frame-a) 75%,white);border-radius:50%;opacity:.9}
 .frame-art:after{content:"";position:absolute;inset:0;border-radius:50%;background:repeating-conic-gradient(from 0deg,transparent 0deg 22deg,#ffffff22 23deg 25deg,transparent 26deg 45deg);mask:radial-gradient(circle,transparent 58%,#000 60%);pointer-events:none}
 .frame-art-portrait{width:100%;height:100%;display:grid;place-items:center;border:3px solid #f4e7b5;border-radius:50%;background:radial-gradient(circle at 35% 25%,#424b5a,#171c25 72%);font-size:34px;position:relative;z-index:1;text-shadow:0 3px 8px #000}
+.frame-ornament{position:absolute;z-index:3;display:grid;place-items:center;width:20px;height:20px;font-size:15px;line-height:1;color:#fff;text-shadow:0 2px 5px #000,0 0 8px var(--frame-glow);filter:drop-shadow(0 0 4px var(--frame-glow));pointer-events:none}
+.frame-ornament-1{top:-1px;left:calc(50% - 10px)}
+.frame-ornament-2{right:-2px;top:calc(50% - 10px)}
+.frame-ornament-3{bottom:-1px;left:calc(50% - 10px)}
+.frame-ornament-4{left:-2px;top:calc(50% - 10px)}
+.frame-card.is-locked .frame-ornament{filter:grayscale(1);opacity:.55}
+
 .frame-snow_basic{--frame-a:#fff4bd;--frame-b:#9e8a52;--frame-glow:#f6df9a}
 .frame-frost{--frame-a:#e5fbff;--frame-b:#55a9d0;--frame-glow:#8be4ff}
 .frame-aurora{--frame-a:#b6ffe9;--frame-b:#7776d9;--frame-glow:#7debdc}
@@ -990,16 +997,16 @@ const caseInfo = {
 };
 
 const frameInfo = [
-  {id:"snow_basic",name:"❄️ Стартовая рамка",unlock:"Открыта",style:"snow_basic",rarity:"Обычная"},
-  {id:"frost",name:"🧊 Ледяная рамка",unlock:"Откроется на этапе 2",style:"frost",rarity:"Редкая"},
-  {id:"aurora",name:"🌌 Северное сияние",unlock:"Откроется на этапе 3",style:"aurora",rarity:"Эпическая"},
-  {id:"emperor",name:"👑 Королевская рамка",unlock:"Откроется на этапе 5",style:"emperor",rarity:"Императорская"},
-  {id:"snow_forest",name:"🌲 Зимний лес",unlock:"Сезонная коллекция",style:"frost",rarity:"Обычная"},
-  {id:"ice_wolf",name:"🐺 Ледяной волк",unlock:"Шахтёрский кейс",style:"aurora",rarity:"Редкая"},
-  {id:"northern_lights",name:"✨ Полярное сияние",unlock:"Зимний кейс",style:"aurora",rarity:"Эпическая"},
-  {id:"frost_guardian",name:"🛡️ Страж мороза",unlock:"Сезонное достижение",style:"frost",rarity:"Эпическая"},
-  {id:"ice_crown",name:"👑 Ледяная корона",unlock:"Императорский кейс",style:"emperor",rarity:"Императорская"},
-  {id:"snow_emperor",name:"🏔️ Снежный император",unlock:"Особое событие",style:"emperor",rarity:"Императорская"}
+  {id:"snow_basic",name:"❄️ Стартовая рамка",unlock:"Открыта",style:"snow_basic",rarity:"Обычная",ornaments:["❄️","✦","❄️","✧"]},
+  {id:"frost",name:"🧊 Ледяная рамка",unlock:"Откроется на этапе 2",style:"frost",rarity:"Редкая",ornaments:["🧊","❄️","💎","❄️"]},
+  {id:"aurora",name:"🌌 Северное сияние",unlock:"Откроется на этапе 3",style:"aurora",rarity:"Эпическая",ornaments:["🌟","✧","🌙","✧"]},
+  {id:"emperor",name:"👑 Королевская рамка",unlock:"Откроется на этапе 5",style:"emperor",rarity:"Императорская",ornaments:["👑","💠","⚜️","💠"]},
+  {id:"snow_forest",name:"🌲 Зимний лес",unlock:"Сезонная коллекция",style:"frost",rarity:"Обычная",ornaments:["🌲","❄️","🌲","🪵"]},
+  {id:"ice_wolf",name:"🐺 Ледяной волк",unlock:"Шахтёрский кейс",style:"aurora",rarity:"Редкая",ornaments:["🐾","❄️","🐺","🐾"]},
+  {id:"northern_lights",name:"✨ Полярное сияние",unlock:"Зимний кейс",style:"aurora",rarity:"Эпическая",ornaments:["🌠","✦","🌌","✧"]},
+  {id:"frost_guardian",name:"🛡️ Страж мороза",unlock:"Сезонное достижение",style:"frost",rarity:"Эпическая",ornaments:["🛡️","❄️","⚔️","❄️"]},
+  {id:"ice_crown",name:"👑 Ледяная корона",unlock:"Императорский кейс",style:"emperor",rarity:"Императорская",ornaments:["♛","💎","❄️","💎"]},
+  {id:"snow_emperor",name:"🏔️ Снежный император",unlock:"Особое событие",style:"emperor",rarity:"Императорская",ornaments:["🏔️","👑","❄️","👑"]}
 ];
 
 function toast(message) {
@@ -1462,6 +1469,13 @@ function renderFrames() {
     portrait.className="frame-art-portrait";
     portrait.textContent=frame.id==="snow_basic" ? "✦" : frame.id==="frost" ? "❄" : frame.id==="aurora" ? "✧" : frame.id==="emperor" ? "♛" : frame.id==="snow_forest" ? "🌲" : frame.id==="ice_wolf" ? "🐺" : frame.id==="northern_lights" ? "✧" : frame.id==="frost_guardian" ? "🛡" : frame.id==="ice_crown" ? "♛" : "❄";
     preview.appendChild(portrait);
+    (frame.ornaments || []).forEach((symbol,index)=>{
+      const ornament=document.createElement("span");
+      ornament.className="frame-ornament frame-ornament-"+(index+1);
+      ornament.textContent=symbol;
+      ornament.setAttribute("aria-hidden","true");
+      preview.appendChild(ornament);
+    });
 
     const details=document.createElement("div");
     details.className="frame-card-details";
