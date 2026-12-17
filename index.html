@@ -1262,6 +1262,7 @@ button{border-radius:10px!important;box-shadow:none!important}
 <div id="toast" class="toast"></div>
 <button id="gwChatFab" type="button" aria-label="Общий чат" onclick="openGameChat()">💬</button>
 <div id="gwChatModal" role="dialog" aria-modal="true" aria-label="Общий чат Game World" onclick="if(event.target===this)closeGameChat()"><section class="gw-chat-sheet"><div class="gw-chat-head"><div><strong>❄️ Общий чат Game World</strong><small>Общайся со всеми игроками</small></div><button class="gw-chat-close" onclick="closeGameChat()" aria-label="Закрыть">×</button></div><div id="gwChatMessages"><div class="empty">Загружаем сообщения...</div></div><form class="gw-chat-compose" onsubmit="sendGameChat(event)"><input id="gwChatInput" maxlength="300" autocomplete="off" placeholder="Написать сообщение..." aria-label="Сообщение"><button id="gwChatSend" type="submit">➤</button></form></section></div>
+<div id="gwPlayerProfileModal" class="gw-player-profile-modal" role="dialog" aria-modal="true" aria-label="Профиль игрока" onclick="if(event.target===this)closePlayerProfile()"><section class="gw-player-profile-sheet"><div class="gw-player-profile-head"><strong>❄️ Профиль путешественника</strong><button type="button" class="gw-chat-close" onclick="closePlayerProfile()" aria-label="Закрыть">×</button></div><div id="gwPlayerProfileContent"></div></section></div>
 
 <div id="caseShelfModal" class="case-shelf-modal" role="dialog" aria-modal="true" aria-labelledby="caseShelfTitle">
   <div class="case-shelf-dialog">
@@ -1935,7 +1936,50 @@ function escapeHtml(value) {
 let gwChatPoll=null, gwChatBusy=false;
 function openGameChat(){document.getElementById("gwChatModal").classList.add("open");loadGameChat();if(gwChatPoll)clearInterval(gwChatPoll);gwChatPoll=setInterval(()=>{if(document.getElementById("gwChatModal").classList.contains("open"))loadGameChat(true)},7000);setTimeout(()=>document.getElementById("gwChatInput")?.focus(),150);}
 function closeGameChat(){document.getElementById("gwChatModal").classList.remove("open");if(gwChatPoll)clearInterval(gwChatPoll);gwChatPoll=null;}
-function renderGameChat(messages){const box=document.getElementById("gwChatMessages");if(!box)return;const near=box.scrollHeight-box.scrollTop-box.clientHeight<90;box.innerHTML="";if(!messages.length){box.innerHTML='<div class="empty">Пока тихо. Стань первым, кто напишет! ❄️</div>';return;}messages.forEach(m=>{const row=document.createElement("article");row.className="gw-chat-msg"+(Number(m.telegram_id)===Number(tg?.initDataUnsafe?.user?.id)?" mine":"");const name=document.createElement("div");name.className="gw-chat-name";name.textContent=m.display_name||"Игрок";const body=document.createElement("div");body.textContent=m.message||"";const time=document.createElement("div");time.className="gw-chat-time";time.textContent=new Date(m.created_at).toLocaleTimeString("ru-RU",{hour:"2-digit",minute:"2-digit"});row.append(name,body,time);box.appendChild(row);});if(near)box.scrollTop=box.scrollHeight;}
+function renderGameChat(messages){
+ const box=document.getElementById("gwChatMessages");if(!box)return;
+ const near=box.scrollHeight-box.scrollTop-box.clientHeight<90;box.innerHTML="";
+ if(!messages.length){box.innerHTML='<div class="empty">Пока тихо. Стань первым, кто напишет! ❄️</div>';return;}
+ messages.forEach(m=>{
+  const row=document.createElement("article");
+  row.className="gw-chat-msg"+(Number(m.telegram_id)===Number(tg?.initDataUnsafe?.user?.id)?" mine":"");
+  const profile=m.profile||{};
+  const name=document.createElement("button");name.type="button";name.className="gw-chat-name gw-chat-profile-link";
+  name.textContent=(m.display_name||"Игрок")+(profile.level?" · Ур. "+profile.level:"");
+  name.addEventListener("click",()=>openPlayerProfile(Number(m.telegram_id)));
+  const body=document.createElement("div");body.className="gw-chat-message-text";body.textContent=m.message||"";
+  const time=document.createElement("div");time.className="gw-chat-time";time.textContent=new Date(m.created_at).toLocaleTimeString("ru-RU",{hour:"2-digit",minute:"2-digit"});
+  row.append(name,body,time);box.appendChild(row);
+ });
+ if(near)box.scrollTop=box.scrollHeight;
+}
+async function openPlayerProfile(id){
+ const modal=document.getElementById("gwPlayerProfileModal"),content=document.getElementById("gwPlayerProfileContent");
+ if(!modal||!content)return;
+ modal.classList.add("open");content.innerHTML='<div class="empty">Открываем профиль снежного путешественника… ❄️</div>';
+ try{const d=resultOf(await api("profile_view",{telegram_id:id}));renderPlayerProfile(d.profile||d);}
+ catch(e){content.textContent=e.message||"Не удалось открыть профиль";}
+}
+function closePlayerProfile(){document.getElementById("gwPlayerProfileModal")?.classList.remove("open");}
+function renderPlayerProfile(p){
+ const box=document.getElementById("gwPlayerProfileContent");if(!box)return;
+ const frame=(Array.isArray(frameInfo)?frameInfo:[]).find(f=>f.id===p.selected_frame);
+ const frameClass=frame?("avatar-frame "+frame.style+" frame-"+frame.id):"avatar-frame no-frame";
+ const avatar=document.createElement("div");avatar.className=frameClass+" gw-public-avatar";
+ if(p.avatar_url&&p.avatar_url.startsWith("https://")){const img=document.createElement("img");img.src=p.avatar_url;img.alt="Аватар игрока";avatar.appendChild(img);}
+ else{const fallback=document.createElement("span");fallback.className="avatar-inner";fallback.textContent=(p.first_name||"❄").trim().charAt(0).toUpperCase()||"❄";avatar.appendChild(fallback);}
+ box.innerHTML="";
+ const hero=document.createElement("div");hero.className="gw-public-profile-hero";hero.appendChild(avatar);
+ const identity=document.createElement("div");identity.className="gw-public-identity";
+ const name=document.createElement("div");name.className="gw-public-name";name.textContent=p.first_name||"Игрок";identity.appendChild(name);
+ if(p.username){const nick=document.createElement("div");nick.className="gw-public-username";nick.textContent="@"+p.username;identity.appendChild(nick);}
+ const frameName=document.createElement("div");frameName.className="gw-public-frame-name";frameName.textContent=frame?"✧ "+frame.name:"❄️ Без выбранной рамки";identity.appendChild(frameName);hero.appendChild(identity);box.appendChild(hero);
+ const stats=document.createElement("div");stats.className="gw-public-stats";
+ const items=[["⭐","Уровень игрока",p.level],["🏰","Ступень базы",p.base_level],["❄️","Ранг поселения",p.base_name],["📅","В игре",p.days_in_bot+" дн."]];
+ items.forEach(([icon,label,value])=>{const card=document.createElement("div");card.className="gw-public-stat";const l=document.createElement("small");l.textContent=icon+" "+label;const v=document.createElement("strong");v.textContent=String(value);card.append(l,v);stats.appendChild(card);});
+ box.appendChild(stats);
+ const footer=document.createElement("div");footer.className="gw-public-profile-footer";footer.textContent="✨ Путешественник снежных земель · Game World";box.appendChild(footer);
+}
 async function loadGameChat(silent=false){if(gwChatBusy)return;gwChatBusy=true;try{const d=resultOf(await api("chat_list"));renderGameChat(Array.isArray(d.messages)?d.messages:[]);}catch(e){if(!silent)toast(e.message||"Чат пока недоступен");}finally{gwChatBusy=false;}}
 async function sendGameChat(event){event.preventDefault();const input=document.getElementById("gwChatInput"),button=document.getElementById("gwChatSend"),message=input.value.trim();if(!message)return;button.disabled=true;try{await api("chat_send",{message});input.value="";await loadGameChat(true);}catch(e){toast(e.message||"Не удалось отправить сообщение");}finally{button.disabled=false;input.focus();}}
 
@@ -2066,6 +2110,23 @@ button:disabled{opacity:.45!important}
 .avatar-frame.ice_crown:before{content:"";position:absolute;inset:-8px -5px 53%;z-index:3;pointer-events:none;background:linear-gradient(145deg,#fff8d8,#d8b15c 60%,#98652f);clip-path:polygon(0 80%,13% 58%,20% 0,36% 48%,50% 0,64% 48%,80% 0,87% 58%,100% 80%,92% 100%,8% 100%)}
 .avatar-frame.ice_crown:after{content:"✦ ❄ ✦";position:absolute;inset:auto -5px -7px;text-align:center;z-index:4;color:#fff2bd;text-shadow:0 0 7px #fff,0 0 13px #8deaff;font-size:12px}
 .avatar-frame.ice_crown img,.avatar-frame.ice_crown .avatar-inner{position:relative;z-index:2;border:3px double #fff1bf!important;border-radius:50%!important}
+</style>
+<style id="gw-public-player-profiles">
+.gw-chat-profile-link{display:block;width:max-content;max-width:100%;padding:0;border:0;background:transparent;text-align:left;cursor:pointer;color:#ffe2a0;text-decoration:underline;text-decoration-color:#ffe2a055;text-underline-offset:3px}
+.gw-chat-profile-link:active{opacity:.7}
+.gw-chat-message-text{white-space:pre-wrap;line-height:1.4}
+.gw-player-profile-modal{position:fixed;inset:0;z-index:10070;display:none;align-items:center;justify-content:center;padding:18px;background:#020b18d9;backdrop-filter:blur(9px)}
+.gw-player-profile-modal.open{display:flex}
+.gw-player-profile-sheet{width:min(100%,390px);max-height:84vh;overflow:auto;padding:17px;border:1px solid #d7bd75;border-radius:24px;background:radial-gradient(ellipse at top,#24546a,#0b263a 58%,#14243b);box-shadow:0 20px 65px #000b,0 0 28px #e9c96a33}
+.gw-player-profile-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:17px;color:#ffe5a1;font-weight:900}
+.gw-public-profile-hero{display:flex;align-items:center;gap:16px;padding:12px;border:1px solid #d7bd7566;border-radius:18px;background:linear-gradient(135deg,#173d50,#26334b)}
+.gw-public-avatar{width:94px;height:94px;flex:none;position:relative;overflow:visible}
+.gw-public-avatar img,.gw-public-avatar .avatar-inner{width:100%;height:100%;border-radius:50%;object-fit:cover;display:grid;place-items:center;background:#173b50;color:#fff;font-size:34px;border:3px solid #e9d38c}
+.gw-public-identity{min-width:0}.gw-public-name{font-size:20px;font-weight:900;color:#fff;overflow-wrap:anywhere}.gw-public-username{font-size:12px;color:#a9d6e3;margin-top:4px}.gw-public-frame-name{font-size:11px;color:#ffe2a0;margin-top:8px;overflow-wrap:anywhere}
+.gw-public-stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin-top:13px}
+.gw-public-stat{padding:12px;border:1px solid #6a929866;border-radius:14px;background:linear-gradient(145deg,#173f50,#182c43)}
+.gw-public-stat small{display:block;color:#b7d6df;font-size:11px;line-height:1.3}.gw-public-stat strong{display:block;margin-top:6px;color:#ffdf8d;font-size:16px;overflow-wrap:anywhere}
+.gw-public-profile-footer{text-align:center;color:#a9c8d2;font-size:11px;margin-top:14px}
 </style>
 </html>
 
