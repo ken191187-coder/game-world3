@@ -632,10 +632,14 @@ let referralLink = "";
 let busy = false;
 
 const buildingInfo = {
-  sawmill: {name:"🪚 Лесопилка",desc:"Постройка для развития поселения."},
-  mine: {name:"⛏️ Шахта",desc:"Постройка для добычи материалов."},
-  house: {name:"🏠 Дом",desc:"Расширяет поселение."},
-  fortress: {name:"🏰 Крепость",desc:"Укрепляет твою базу."}
+  sawmill: {name:"🪚 Лесопилка",desc:"Увеличивает добычу дерева."},
+  mine: {name:"⛏️ Шахта",desc:"Увеличивает добычу камня и железа."},
+  house: {name:"🏠 Дом",desc:"Жильё и развитие поселения."},
+  fortress: {name:"🏰 Крепость",desc:"Главное оборонительное сооружение."},
+  quarry: {name:"🪨 Карьер",desc:"Дополнительная добыча камня."},
+  farm: {name:"🌾 Ферма",desc:"Производство продовольствия."},
+  warehouse: {name:"📦 Склад",desc:"Расширение хозяйства и хранения."},
+  market: {name:"🏪 Рынок",desc:"Торговля и развитие экономики."}
 };
 
 const caseInfo = {
@@ -863,6 +867,7 @@ function showPage(id,button) {
   document.getElementById(id)?.classList.add("active");
   button?.classList.add("active");
   if (id==="leaderboardPage") loadTop("base");
+  if (id==="profilePage") renderFrames();
 }
 
 function num(value) {
@@ -906,20 +911,13 @@ function render() {
   document.getElementById("profileName").textContent=name;
   document.getElementById("profileLevel").textContent=level;
   document.getElementById("profileXp").textContent=num(xp);
-  const avatar=document.getElementById("profileAvatar");
-  const fallback=document.getElementById("profileAvatarFallback");
-  const photo=tg?.initDataUnsafe?.user?.photo_url || "";
-  if (avatar && fallback) {
-    if (photo) { avatar.src=photo; avatar.hidden=false; fallback.hidden=true; }
-    else { avatar.hidden=true; fallback.hidden=false; fallback.textContent=(name.trim()[0] || "И").toUpperCase(); }
-  }
-
   const baseLevel = Number(player.base_upgrades || 0) + 1;
   document.getElementById("baseName").textContent=baseName(baseLevel);
   document.getElementById("baseLevel").textContent="Уровень базы: "+baseLevel;
-  const baseXp=Number(player.base_xp||0), baseXpNeed=Number(player.base_xp_needed||100);
+  const baseXp=Number(player.base_xp||0), baseXpNeed=Number(player.base_xp_needed||135);
+  const baseXpLevel=Number(player.base_xp_level||1);
   const baseXpLabel=document.getElementById("baseXpLabel"), baseXpBar=document.getElementById("baseXpBar");
-  if(baseXpLabel) baseXpLabel.textContent=num(baseXp)+" / "+num(baseXpNeed)+" XP базы";
+  if(baseXpLabel) baseXpLabel.textContent="Уровень развития "+baseXpLevel+" · "+num(baseXp)+" / "+num(baseXpNeed)+" XP";
   if(baseXpBar) baseXpBar.style.width=Math.min(100,baseXpNeed?baseXp/baseXpNeed*100:0)+"%";
   document.getElementById("profileBase").textContent=baseLevel;
   const nextBaseCost = {
@@ -971,7 +969,11 @@ function renderBuildings(buildings) {
     sawmill:{wood:100,stone:30},
     mine:{wood:80,stone:100},
     house:{wood:150,stone:100},
-    fortress:{wood:250,stone:250,iron:100}
+    fortress:{wood:250,stone:250,iron:100},
+    quarry:{wood:120,stone:80},
+    farm:{wood:100,stone:60},
+    warehouse:{wood:180,stone:120,iron:20},
+    market:{wood:220,stone:180,iron:40}
   };
   const labels={
     wood:{icon:"🪵",name:"Дерево"},
@@ -1108,7 +1110,7 @@ function renderFrames() {
     name.textContent=frame.name;
     const note=document.createElement("div");
     note.className="frame-unlock";
-    note.textContent=isOwned ? (isSelected ? "Используется" : "Открыта") : frame.unlock;
+    note.textContent=frame.rarity+" · "+(isOwned ? (isSelected ? "Используется" : "Открыта") : frame.unlock);
     const button=document.createElement("button");
     button.className="secondary frame-select";
     button.textContent=isSelected ? "Выбрана" : isOwned ? "Выбрать" : "Закрыта";
