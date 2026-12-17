@@ -1035,9 +1035,17 @@ button{border-radius:12px!important}.primary{background:linear-gradient(180deg,#
 
 /* Final polish: smooth resource illustrations and smaller settlement title */
 .gw-resource-grid .pixel-resource{width:50px!important;height:50px!important;image-rendering:auto!important;shape-rendering:geometricPrecision!important;overflow:visible!important;filter:drop-shadow(0 3px 4px #06142655)!important}
-.gw-base-caption{right:36%!important;gap:4px!important}
-.gw-base-caption strong{font-size:clamp(17px,4.4vw,23px)!important;line-height:1.12!important;letter-spacing:.2px!important;max-width:100%!important}
-@media(max-width:390px){.gw-base-caption{right:35%!important}.gw-base-caption strong{font-size:clamp(16px,4.2vw,20px)!important}}
+/* Compact the whole settlement info card, not only its title */
+.gw-base-caption{
+  left:16px!important;right:auto!important;bottom:14px!important;
+  width:52%!important;max-width:310px!important;box-sizing:border-box!important;
+  padding:12px 14px!important;gap:4px!important;
+  border-radius:15px!important
+}
+.gw-base-caption span{font-size:8px!important;letter-spacing:1.35px!important}
+.gw-base-caption strong{font-size:clamp(16px,4vw,21px)!important;line-height:1.08!important;letter-spacing:0!important;max-width:100%!important}
+.gw-base-caption small{margin-top:3px!important;padding:5px 8px!important;font-size:11px!important}
+@media(max-width:390px){.gw-base-caption{left:12px!important;bottom:12px!important;width:54%!important;padding:10px 12px!important}.gw-base-caption strong{font-size:clamp(15px,3.9vw,19px)!important}}
 </style>
 </head>
 <body>
