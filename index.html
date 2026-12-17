@@ -281,6 +281,12 @@ a{color:var(--gold)}
     <div class="panel-title">🏗️ Постройки</div>
     <div id="buildings"></div>
   </div>
+  <div class="panel" id="dailyCasePanel">
+    <div class="panel-title">🎁 Ежедневный бесплатный кейс</div>
+    <div id="dailyCaseStatus" class="muted" style="margin:4px 0 12px">Проверяем доступность...</div>
+    <button id="dailyCaseButton" class="primary" type="button" onclick="claimDailyCase()">Открыть бесплатный кейс</button>
+    <div class="muted" style="margin-top:9px">Обновляется каждый день по UTC. Награда: дерево, камень, железо, еда, лёд и монеты.</div>
+  </div>
   <div class="panel">
     <div class="panel-title">📦 Кейсы</div>
     <div id="cases"></div>
@@ -519,7 +525,7 @@ function frameLabel(id) {
   return names[id] || "Особая рамка";
 }
 
-async function openCaseAnimated(type, info) {
+async function openCaseAnimated(type, info, actionName = "open_case") {
   if (busy) return;
   busy = true;
   caseSkipRequested = false;
@@ -549,7 +555,7 @@ async function openCaseAnimated(type, info) {
   try {
     // The server decides and saves the real reward before the animation starts.
     status.textContent = "Проверяем содержимое...";
-    const json = await api("open_case",{type});
+    const json = await api(actionName, actionName === "daily_case" ? {} : {type});
     const result = resultOf(json);
     const rarity = String(result.rarity || "Обычная");
     const itemName = result.frame ? frameLabel(result.frame) : "Награда из кейса";
@@ -567,12 +573,14 @@ async function openCaseAnimated(type, info) {
       await waitCase(850);
     }
 
-    document.getElementById("caseRewardIcon").textContent =
-      rarity === "Императорская" ? "👑" :
+    document.getElementById("caseRewardIcon").textContent = result.reward_icon ||
+      (rarity === "Императорская" ? "👑" :
       rarity === "Эпическая" ? "💠" :
-      rarity === "Редкая" ? "✨" : "🎁";
-    document.getElementById("caseRewardName").textContent = itemName;
-    document.getElementById("caseRewardRarity").textContent = "Редкость: " + rarity;
+      rarity === "Редкая" ? "✨" : "🎁");
+    document.getElementById("caseRewardName").textContent = result.reward_name || itemName;
+    document.getElementById("caseRewardRarity").textContent = result.reward
+      ? Object.entries(result.reward).map(([key,value]) => key + ": +" + value).join(" · ")
+      : "Редкость: " + rarity;
     status.textContent = "Награда получена!";
     reward.classList.add("show");
     skip.style.display = "none";
@@ -632,6 +640,7 @@ function render() {
 
   renderBuildings(b);
   renderCases(c);
+  renderDailyCase();
   renderFrames();
   renderReferrals();
 }
@@ -670,6 +679,29 @@ function renderBuildings(buildings) {
     item.querySelector("button").addEventListener("click",()=>act("build",{building:id}));
     box.appendChild(item);
   });
+}
+
+function renderDailyCase() {
+  const available = player.daily_case_available !== false;
+  const status = document.getElementById("dailyCaseStatus");
+  const button = document.getElementById("dailyCaseButton");
+  if (!status || !button) return;
+  status.textContent = available
+    ? "🎉 Бесплатный кейс уже ждёт тебя!"
+    : "✅ Сегодняшний кейс уже открыт. Новый появится завтра.";
+  button.disabled = !available || busy;
+  button.textContent = available ? "Открыть бесплатный кейс" : "Уже получен сегодня";
+}
+
+function claimDailyCase() {
+  if (player.daily_case_available === false) {
+    toast("Бесплатный кейс уже получен сегодня.");
+    return;
+  }
+  openCaseAnimated("daily", {
+    name: "🎁 Ежедневный бесплатный кейс",
+    desc: "Ежедневная награда Game World"
+  }, "daily_case");
 }
 
 function renderCases(cases) {
