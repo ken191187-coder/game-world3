@@ -180,6 +180,32 @@ header{
   font-size:13px;
 }
 .empty{color:var(--muted);text-align:center;padding:18px;font-size:13px}
+.case-modal{position:fixed;inset:0;z-index:50;display:none;align-items:center;justify-content:center;padding:22px;background:rgba(5,10,19,.88);backdrop-filter:blur(8px)}
+.case-modal.show{display:flex;animation:caseFade .25s ease both}
+.case-dialog{position:relative;width:min(100%,390px);padding:26px 20px 20px;text-align:center;border:1px solid #78613a;border-radius:24px;background:radial-gradient(circle at 50% 0%,#35445e 0,#1b263a 48%,#121b2b 100%);box-shadow:0 20px 70px #0009;overflow:hidden}
+.case-dialog:before{content:"";position:absolute;inset:-40%;pointer-events:none;background:conic-gradient(from 0deg,transparent,#e8bd6240,transparent 35%);animation:caseSpin 8s linear infinite}
+.case-dialog>*{position:relative}
+.case-eyebrow{font-size:11px;letter-spacing:2px;color:var(--gold);font-weight:900}
+.case-chest{font-size:100px;line-height:1.3;margin:20px auto 12px;filter:drop-shadow(0 10px 20px #0008);transform-origin:50% 80%}
+.case-chest.shake{animation:caseShake .65s ease-in-out infinite}
+.case-chest.open{animation:casePop .65s ease both}
+.case-status{min-height:44px;color:#dce5f4;font-weight:700;font-size:15px}
+.case-reward{display:none;margin:14px 0 18px;padding:17px 12px;border:1px solid #8e7446;border-radius:16px;background:#111b2bcc}
+.case-reward.show{display:block;animation:rewardReveal .65s cubic-bezier(.2,.8,.2,1) both}
+.case-reward-icon{font-size:42px;margin-bottom:8px}
+.case-reward-name{font-weight:900;font-size:19px;color:#ffe1a0}
+.case-reward-rarity{margin-top:7px;color:var(--gold);font-size:12px;letter-spacing:1px;text-transform:uppercase}
+.case-actions{display:flex;gap:9px;margin-top:12px}
+.case-actions button{flex:1}
+.case-skip{background:#26354d;color:#e8edf6;border:1px solid #455875;border-radius:11px;padding:12px;font-weight:700}
+.case-done{display:none}
+.case-done.show{display:block}
+@keyframes caseFade{from{opacity:0}to{opacity:1}}
+@keyframes caseSpin{to{transform:rotate(360deg)}}
+@keyframes caseShake{0%,100%{transform:rotate(0) translateY(0)}20%{transform:rotate(-5deg) translateY(-4px)}40%{transform:rotate(5deg) translateY(1px)}60%{transform:rotate(-4deg) translateY(-3px)}80%{transform:rotate(4deg) translateY(0)}}
+@keyframes casePop{0%{transform:scale(.8) rotate(-8deg)}55%{transform:scale(1.16) rotate(5deg)}100%{transform:scale(1) rotate(0)}}
+@keyframes rewardReveal{0%{opacity:0;transform:translateY(22px) scale(.8)}70%{opacity:1;transform:translateY(-4px) scale(1.04)}100%{opacity:1;transform:translateY(0) scale(1)}}
+@media(prefers-reduced-motion:reduce){.case-modal.show,.case-chest.shake,.case-chest.open,.case-dialog:before,.case-reward.show{animation:none}}
 input{
   width:100%;padding:12px;border-radius:10px;
   border:1px solid var(--border);background:#101827;color:white;
@@ -312,6 +338,23 @@ a{color:var(--gold)}
 
 <div id="toast" class="toast"></div>
 
+<div id="caseModal" class="case-modal" role="dialog" aria-modal="true" aria-labelledby="caseModalTitle">
+  <div class="case-dialog">
+    <div class="case-eyebrow" id="caseModalTitle">GAME WORLD · ОТКРЫТИЕ КЕЙСА</div>
+    <div id="caseChest" class="case-chest">🎁</div>
+    <div id="caseStatus" class="case-status">Готовим награду...</div>
+    <div id="caseReward" class="case-reward">
+      <div id="caseRewardIcon" class="case-reward-icon">✨</div>
+      <div id="caseRewardName" class="case-reward-name">Награда</div>
+      <div id="caseRewardRarity" class="case-reward-rarity">Обычная</div>
+    </div>
+    <div class="case-actions">
+      <button id="caseSkip" class="case-skip" type="button">Пропустить</button>
+      <button id="caseDone" class="primary case-done" type="button">Забрать</button>
+    </div>
+  </div>
+</div>
+
 <script>
 "use strict";
 
@@ -437,6 +480,100 @@ async function act(action,data={}) {
   }
 }
 
+let caseSkipRequested = false;
+let caseAnimationTimer = null;
+
+function waitCase(ms) {
+  return new Promise(resolve => {
+    caseAnimationTimer = setTimeout(resolve, ms);
+  });
+}
+
+function closeCaseModal() {
+  document.getElementById("caseModal").classList.remove("show");
+  document.getElementById("caseChest").className = "case-chest";
+  document.getElementById("caseReward").classList.remove("show");
+  document.getElementById("caseDone").classList.remove("show");
+  document.getElementById("caseSkip").style.display = "";
+}
+
+function frameLabel(id) {
+  const names = {
+    snow_basic:"Снежная рамка",
+    snow_forest:"Лесная рамка",
+    ice_wolf:"Ледяной волк",
+    northern_lights:"Северное сияние",
+    frost_guardian:"Страж мороза",
+    ice_crown:"Ледяная корона",
+    snow_emperor:"Снежный император"
+  };
+  return names[id] || "Особая рамка";
+}
+
+async function openCaseAnimated(type, info) {
+  if (busy) return;
+  busy = true;
+  caseSkipRequested = false;
+
+  const modal = document.getElementById("caseModal");
+  const chest = document.getElementById("caseChest");
+  const status = document.getElementById("caseStatus");
+  const reward = document.getElementById("caseReward");
+  const skip = document.getElementById("caseSkip");
+  const done = document.getElementById("caseDone");
+
+  document.getElementById("caseModalTitle").textContent = info.name.toUpperCase();
+  chest.textContent = type === "winter" ? "❄️🎁" : type === "miner" ? "⛏️📦" : type === "royal" ? "👑🎁" : type === "imperial" ? "🏛️🎁" : "📦";
+  status.textContent = "Кейс готовится к открытию...";
+  reward.classList.remove("show");
+  done.classList.remove("show");
+  skip.style.display = "";
+  modal.classList.add("show");
+
+  const finishAnimation = () => { caseSkipRequested = true; };
+  skip.onclick = finishAnimation;
+  done.onclick = () => { closeCaseModal(); };
+
+  try {
+    // The server decides and saves the real reward before the animation starts.
+    status.textContent = "Проверяем содержимое...";
+    const json = await api("open_case",{type});
+    const result = resultOf(json);
+    const rarity = String(result.rarity || "Обычная");
+    const itemName = result.frame ? frameLabel(result.frame) : "Награда из кейса";
+
+    chest.classList.add("shake");
+    status.textContent = "Внутри что-то есть...";
+    if (!caseSkipRequested) await waitCase(1100);
+
+    if (!caseSkipRequested) {
+      status.textContent = "Кейс открывается!";
+      chest.classList.remove("shake");
+      chest.classList.add("open");
+      chest.textContent = "🎁";
+      if (type === "winter") chest.textContent = "❄️✨";
+      await waitCase(850);
+    }
+
+    document.getElementById("caseRewardIcon").textContent =
+      rarity === "Императорская" ? "👑" :
+      rarity === "Эпическая" ? "💠" :
+      rarity === "Редкая" ? "✨" : "🎁";
+    document.getElementById("caseRewardName").textContent = itemName;
+    document.getElementById("caseRewardRarity").textContent = "Редкость: " + rarity;
+    status.textContent = "Награда получена!";
+    reward.classList.add("show");
+    skip.style.display = "none";
+    done.classList.add("show");
+    await refresh();
+  } catch(error) {
+    closeCaseModal();
+    toast(error.message || "Не удалось открыть кейс");
+  } finally {
+    busy = false;
+  }
+}
+
 function showPage(id,button) {
   document.querySelectorAll(".page").forEach(el=>el.classList.remove("active"));
   document.querySelectorAll(".tab").forEach(el=>el.classList.remove("active"));
@@ -539,9 +676,7 @@ function renderCases(cases) {
       <button class="secondary" ${count<=0?"disabled":""}>Открыть кейс</button>
     `;
     item.querySelector("button").addEventListener("click",()=>{
-      if(count>0 && confirm("Открыть "+info.name+"?")) {
-        act("open_case",{type:id});
-      }
+      if(count>0) openCaseAnimated(id,info);
     });
     box.appendChild(item);
   });
