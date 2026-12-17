@@ -180,6 +180,29 @@ header{
   font-size:13px;
 }
 .empty{color:var(--muted);text-align:center;padding:18px;font-size:13px}
+
+.case-shelf-modal{display:none;position:fixed;inset:0;z-index:110;background:#080e18eF;align-items:center;justify-content:center;padding:16px}
+.case-shelf-modal.show{display:flex;animation:caseFade .2s ease both}
+.case-shelf-dialog{width:min(100%,460px);max-height:88vh;overflow:auto;background:linear-gradient(155deg,#243651,#111b2b 75%);border:1px solid #49617e;border-radius:22px;padding:17px;box-shadow:0 20px 70px #000b}
+.case-shelf-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
+.case-shelf-title{font-size:18px;font-weight:900}
+.case-shelf-close{width:34px;height:34px;border-radius:50%;border:1px solid #526783;background:#263750;color:#fff;font-size:19px}
+.case-shelf-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.case-shelf-card{min-width:0;background:linear-gradient(160deg,#263953,#182438);border:1px solid #3b506c;border-radius:16px;padding:11px;text-align:center}
+.case-art{height:92px;border-radius:12px;display:flex;align-items:center;justify-content:center;margin-bottom:9px;overflow:hidden;background:radial-gradient(circle at 50% 25%,var(--case-glow),#142034 72%)}
+.case-art svg{width:112px;height:88px;filter:drop-shadow(0 8px 8px #0008)}
+.case-shelf-name{font-weight:900;font-size:13px;min-height:32px}
+.case-shelf-desc{font-size:11px;color:var(--muted);min-height:29px;margin:4px 0 8px}
+.case-shelf-count{font-size:11px;color:#f1d18d;margin-bottom:8px;font-weight:800}
+.case-shelf-card button{width:100%;padding:10px 6px;font-size:12px}
+.case-shelf-trigger{width:100%;display:flex;align-items:center;gap:12px;text-align:left;padding:12px 14px;border:1px solid #52708f;border-radius:15px;background:linear-gradient(110deg,#243b59,#17263b);color:#fff;box-shadow:inset 0 1px #ffffff12}
+.case-shelf-trigger-icon{width:44px;height:44px;display:grid;place-items:center;border-radius:13px;background:linear-gradient(145deg,#42658a,#243852);font-size:25px;flex:none}
+.case-shelf-trigger-copy{flex:1}
+.case-shelf-trigger-title{font-size:14px;font-weight:900}
+.case-shelf-trigger-sub{font-size:11px;color:#aebdd1;margin-top:3px}
+.case-shelf-trigger-arrow{font-size:20px;color:#e8bd62}
+@media(max-width:360px){.case-shelf-grid{gap:7px}.case-shelf-card{padding:8px}.case-art{height:78px}}
+
 .case-modal{position:fixed;inset:0;z-index:50;display:none;align-items:center;justify-content:center;padding:22px;background:rgba(5,10,19,.88);backdrop-filter:blur(8px)}
 .case-modal.show{display:flex;animation:caseFade .25s ease both}
 .case-dialog{position:relative;width:min(100%,390px);padding:26px 20px 20px;text-align:center;border:1px solid #78613a;border-radius:24px;background:radial-gradient(circle at 50% 0%,#35445e 0,#1b263a 48%,#121b2b 100%);box-shadow:0 20px 70px #0009;overflow:hidden}
@@ -350,8 +373,14 @@ a{color:var(--gold)}
     <div class="muted" style="margin-top:9px">Обновляется каждый день по UTC. Награда: дерево, камень, железо, еда, лёд и монеты.</div>
   </div>
   <div class="panel">
-    <div class="panel-title">📦 Кейсы</div>
-    <div id="cases"></div>
+    <button class="case-shelf-trigger" type="button" onclick="openCaseShelf()">
+      <span class="case-shelf-trigger-icon">🎁</span>
+      <span class="case-shelf-trigger-copy">
+        <span class="case-shelf-trigger-title">Коллекция кейсов</span>
+        <span class="case-shelf-trigger-sub">Обычный · Шахтёрский · Королевский · Имперский · Зимний</span>
+      </span>
+      <span class="case-shelf-trigger-arrow">›</span>
+    </button>
   </div>
 </section>
 
@@ -405,6 +434,16 @@ a{color:var(--gold)}
 </nav>
 
 <div id="toast" class="toast"></div>
+
+<div id="caseShelfModal" class="case-shelf-modal" role="dialog" aria-modal="true" aria-labelledby="caseShelfTitle">
+  <div class="case-shelf-dialog">
+    <div class="case-shelf-head">
+      <div class="case-shelf-title" id="caseShelfTitle">🎁 Кейсы Game World</div>
+      <button class="case-shelf-close" type="button" onclick="closeCaseShelf()" aria-label="Закрыть">×</button>
+    </div>
+    <div id="caseShelfGrid" class="case-shelf-grid"></div>
+  </div>
+</div>
 
 <div id="caseModal" class="case-modal" role="dialog" aria-modal="true" aria-labelledby="caseModalTitle">
   <div class="case-dialog">
@@ -766,23 +805,55 @@ function claimDailyCase() {
   }, "daily_case");
 }
 
+
+function caseArtwork(id) {
+  const art = {
+    normal:  {base:"#a9783e",lid:"#d9ad68",trim:"#f4d18a",mark:"✦",glow:"#8a633c"},
+    miner:   {base:"#596879",lid:"#9aabb9",trim:"#dce7ed",mark:"⛏",glow:"#536e87"},
+    royal:   {base:"#6b3b9c",lid:"#a66bd0",trim:"#f0d17b",mark:"♛",glow:"#70459b"},
+    imperial:{base:"#9b762c",lid:"#e1bc55",trim:"#fff0ae",mark:"♜",glow:"#96732e"},
+    winter:  {base:"#367d9e",lid:"#8bd4ed",trim:"#e2f8ff",mark:"❄",glow:"#397fba"}
+  }[id] || {base:"#80623e",lid:"#c69a5a",trim:"#f4d18a",mark:"✦",glow:"#80623e"};
+  return `<svg viewBox="0 0 140 100" role="img" aria-label="Иллюстрация кейса">
+    <ellipse cx="70" cy="87" rx="43" ry="7" fill="#07101c" opacity=".55"/>
+    <path d="M29 40 Q29 34 37 34 H103 Q111 34 111 40 V75 Q111 81 104 81 H36 Q29 81 29 75Z" fill="${art.base}" stroke="${art.trim}" stroke-width="3"/>
+    <path d="M24 35 Q24 19 39 19 H101 Q116 19 116 35 V43 H24Z" fill="${art.lid}" stroke="${art.trim}" stroke-width="3"/>
+    <path d="M61 20 H79 V81 H61Z" fill="${art.trim}" opacity=".95"/>
+    <path d="M26 42 H114" stroke="#fff" stroke-opacity=".35" stroke-width="2"/>
+    <rect x="57" y="46" width="26" height="19" rx="5" fill="#172337" stroke="${art.trim}" stroke-width="2"/>
+    <text x="70" y="60" text-anchor="middle" font-size="13" font-weight="bold" fill="${art.trim}">${art.mark}</text>
+    <path d="M36 20 Q70 4 104 20" fill="none" stroke="#fff" stroke-opacity=".25" stroke-width="3"/>
+  </svg>`;
+}
+
+function openCaseShelf() {
+  renderCases(player.cases || {});
+  document.getElementById("caseShelfModal").classList.add("show");
+}
+function closeCaseShelf() {
+  document.getElementById("caseShelfModal").classList.remove("show");
+}
+
 function renderCases(cases) {
-  const box=document.getElementById("cases");
+  const box=document.getElementById("caseShelfGrid");
+  if (!box) return;
   box.innerHTML="";
   Object.entries(caseInfo).forEach(([id,info])=>{
     const count=Number(cases[id]||0);
     const item=document.createElement("div");
-    item.className="item";
+    item.className="case-shelf-card";
     item.innerHTML=`
-      <div class="row">
-        <div class="item-title">${info.name}</div>
-        <span class="badge">×${count}</span>
-      </div>
-      <div class="item-desc">${info.desc}</div>
-      <button class="secondary" ${count<=0?"disabled":""}>Открыть кейс</button>
+      <div class="case-art" style="--case-glow:${id==="normal"?"#8a633c":id==="miner"?"#536e87":id==="royal"?"#70459b":id==="imperial"?"#96732e":"#397fba"}">${caseArtwork(id)}</div>
+      <div class="case-shelf-name">${info.name}</div>
+      <div class="case-shelf-desc">${info.desc}</div>
+      <div class="case-shelf-count">В наличии: ×${count}</div>
+      <button class="secondary" ${count<=0?"disabled":""}>Открыть</button>
     `;
     item.querySelector("button").addEventListener("click",()=>{
-      if(count>0) openCaseAnimated(id,info);
+      if(count>0) {
+        closeCaseShelf();
+        openCaseAnimated(id,info);
+      }
     });
     box.appendChild(item);
   });
