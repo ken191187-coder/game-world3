@@ -482,10 +482,19 @@ async function act(action,data={}) {
 
 let caseSkipRequested = false;
 let caseAnimationTimer = null;
+let caseWaitResolver = null;
 
 function waitCase(ms) {
   return new Promise(resolve => {
-    caseAnimationTimer = setTimeout(resolve, ms);
+    caseWaitResolver = () => {
+      clearTimeout(caseAnimationTimer);
+      caseWaitResolver = null;
+      resolve();
+    };
+    caseAnimationTimer = setTimeout(() => {
+      caseWaitResolver = null;
+      resolve();
+    }, ms);
   });
 }
 
@@ -530,7 +539,10 @@ async function openCaseAnimated(type, info) {
   skip.style.display = "";
   modal.classList.add("show");
 
-  const finishAnimation = () => { caseSkipRequested = true; };
+  const finishAnimation = () => {
+    caseSkipRequested = true;
+    if (caseWaitResolver) caseWaitResolver();
+  };
   skip.onclick = finishAnimation;
   done.onclick = () => { closeCaseModal(); };
 
