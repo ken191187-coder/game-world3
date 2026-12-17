@@ -425,12 +425,181 @@ header{background:linear-gradient(135deg,#123954,#0b2035 70%);border-bottom:1px 
 .tab.active{color:#7fe4ff;text-shadow:0 0 12px #46cfff80}
 @keyframes gwFloat{50%{transform:translateY(7px) rotate(8deg)}}
 
+
+/* PIXEL SURVIVAL UPDATE — графитово-золотая тема Game World */
+:root{
+  --bg:#0b0d12;
+  --panel:#151820;
+  --panel2:#1d222d;
+  --gold:#ffd21f;
+  --text:#f6f7fb;
+  --muted:#a9afbd;
+  --green:#75d7a2;
+  --red:#f07878;
+  --border:#343946;
+}
+html{background:#0b0d12}
+body{
+  background:
+    radial-gradient(ellipse at 50% -15%,#27354b 0,transparent 46%),
+    linear-gradient(180deg,#10141d 0%,#090b10 100%);
+  color:var(--text);
+}
+header{
+  background:linear-gradient(180deg,#171b25,#10131b);
+  border-bottom:1px solid #343946;
+  box-shadow:0 10px 28px #0008;
+  padding-top:20px;
+}
+.logo{font-size:clamp(25px,6vw,34px);font-weight:1000;letter-spacing:1.2px;font-style:italic}
+.logo-main{color:#f7f8fb}
+.logo-accent{color:#ffd21f;text-shadow:0 0 18px #ffd21f33}
+.season{color:#b8bfcc;font-size:11px;letter-spacing:1.3px}
+.garland{opacity:.55;filter:saturate(.55)}
+.garland-bulb circle{fill:#ffd21f}
+.garland-wire{stroke:#6b6031}
+.container{max-width:680px;padding:14px 14px 22px}
+.panel{
+  background:linear-gradient(145deg,#1b202b,#12151d 78%);
+  border:1px solid #373d49;
+  border-radius:21px;
+  box-shadow:0 12px 30px #0005,inset 0 1px #ffffff0a;
+  padding:15px;
+}
+.panel-title{font-size:17px;font-weight:900;letter-spacing:.1px;color:#f5f6fa}
+.base-art{
+  height:218px;
+  border:2px solid #e8bd18;
+  border-radius:22px;
+  background:
+    radial-gradient(ellipse at 70% 65%,#375c83 0,#203d60 35%,transparent 66%),
+    linear-gradient(145deg,#1b2b45,#101827 72%);
+  box-shadow:0 0 0 1px #ffd21f33,0 8px 26px #0007;
+}
+.base-art:before{
+  background:
+    linear-gradient(180deg,#d9efff08 0%,transparent 46%,#090e18bb 100%),
+    repeating-linear-gradient(90deg,transparent 0 23px,#ffffff03 24px 25px);
+}
+.base-art-snow{color:#d9efff;text-shadow:0 0 12px #9edfff66}
+.base-art-mountain{opacity:.75;filter:drop-shadow(0 5px 8px #0007)}
+.base-art-building{font-size:82px;filter:drop-shadow(0 10px 10px #000b)}
+.base-art-pines{opacity:.9;filter:drop-shadow(0 3px 4px #0008)}
+.base-art-caption{
+  background:linear-gradient(90deg,#0b101bdc,#111a2beF);
+  border-top:1px solid #ffffff20;
+  padding:12px 15px;
+}
+.base-art-caption span{color:#aeb8c9;font-weight:800;letter-spacing:2px}
+.base-art-caption strong{font-size:20px;font-weight:900}
+.base-art-caption small{color:#ffd21f;font-size:13px;font-weight:800}
+.base-player{gap:15px;margin:17px 0 13px}
+.base-player .avatar-frame{width:82px;height:82px;padding:5px}
+.avatar-frame{
+  background:linear-gradient(145deg,#fff07a,#ffd21f 48%,#b77b00);
+  box-shadow:0 0 0 3px #ffd21f22,0 0 22px #ffd21f38;
+}
+.avatar-frame .avatar-inner{background:#202531;border-color:#fff1a6;color:#fff}
+.base-player-copy .muted{color:#aab1bf;font-size:11px;letter-spacing:1.5px}
+.base-player-copy strong{font-size:21px}
+.base-player-copy span{color:#e4c54b;font-size:13px}
+.base-player-copy b{color:#f2f4f8;font-size:13px}
+.base-player-copy small{color:#aeb7c6;font-size:12px}
+.progress{height:10px;border-radius:20px;background:#080a0f;border:1px solid #303644;overflow:hidden}
+.progress>div{border-radius:20px;background:linear-gradient(90deg,#dba900,#ffe34e);box-shadow:0 0 12px #ffd21f55}
+.base-progress>div{background:linear-gradient(90deg,#dba900,#ffe34e)}
+.base-xp-head{color:#b5bdcb;font-size:11px}
+.base-resources-title{font-size:18px;font-weight:900;color:#f6f7fb;margin:22px 0 12px}
+.stats{gap:10px}
+.stat{
+  background:linear-gradient(145deg,#202632,#151922);
+  border:1px solid #3a414f;
+  border-radius:19px;
+  box-shadow:inset 0 1px #ffffff0a,0 5px 14px #0003;
+  padding:15px 8px;
+  transition:transform .15s ease,border-color .15s ease;
+}
+.stat:active{transform:scale(.98);border-color:#ffd21f}
+.stat-icon{font-size:29px}
+.stat-value{font-size:22px;font-weight:900;color:#fff}
+.stat-name{font-size:12px;color:#b9c0cc}
+.base-cost-box{
+  background:#11151e;
+  border:1px solid #3a414f;
+  border-radius:15px;
+  color:#e7eaf0;
+}
+.base-cost-title{color:#ffd21f}
+.cost-enough{color:#79dba5}
+.cost-missing{color:#ff8585}
+button{
+  border-radius:13px;
+  transition:filter .15s ease,transform .15s ease;
+}
+button:active{transform:scale(.98)}
+.primary{
+  color:#17140a;
+  font-weight:900;
+  background:linear-gradient(135deg,#ffe45a,#f3bd00);
+  border:1px solid #ffe77a;
+  box-shadow:0 5px 18px #ffd21f24;
+}
+.secondary{
+  color:#f2f4f8;
+  background:linear-gradient(145deg,#2a303d,#1b202a);
+  border:1px solid #454d5c;
+}
+.action{
+  background:linear-gradient(145deg,#222936,#171c26);
+  border:1px solid #3b4352;
+  border-radius:16px;
+  color:#f5f6fa;
+}
+.action strong{color:#ffd21f}
+.item,.stat{
+  background:linear-gradient(145deg,#202632,#151922);
+  border-color:#3a414f;
+}
+.list-row{border-color:#353b48;color:#e8eaf0}
+.badge{color:#ffd21f;border-color:#806b20;background:#ffd21f12}
+.profile-showcase{background:linear-gradient(145deg,#1c2330,#131720);border-color:#45404a}
+.profile-hint{background:#20232b;border-left-color:#ffd21f;color:#d4d7df}
+.profile-base-line{color:#b5bdcb}
+.frame-row{border-color:#343b48}
+.frame-mini{border-color:#ffd21f;box-shadow:0 0 12px #ffd21f44}
+.frame-mini.frost{border-color:#a9dfff;box-shadow:0 0 10px #a9dfff44}
+.frame-mini.aurora{border-color:#a4a8ff;box-shadow:0 0 10px #a4a8ff44}
+.frame-mini.emperor{border-color:#ffd21f;box-shadow:0 0 12px #ffd21f55}
+.tabs{
+  background:#10141dee;
+  border-top:1px solid #363d4a;
+  box-shadow:0 -8px 28px #0007;
+  backdrop-filter:blur(18px);
+}
+.tab{color:#aeb4c0;font-weight:700}
+.tab.active{color:#ffd21f;text-shadow:0 0 13px #ffd21f55}
+.tab span{filter:grayscale(.45)}
+.tab.active span{filter:none}
+.toast{background:#222936;border-color:#ffd21f55}
+.case-shelf-dialog,.case-dialog{
+  background:linear-gradient(145deg,#202632,#11151d);
+  border:1px solid #444b59;
+}
+.case-shelf-title,.case-eyebrow{color:#ffd21f}
+.case-shelf-trigger{background:#1b202b;border-color:#414958}
+.case-daily-row{background:#1b202b}
+@media(max-width:390px){
+  .container{padding:10px 10px 18px}
+  .base-art{height:200px}
+  .stat{padding:12px 6px}
+}
+
 </style>
 </head>
 <body>
 
 <header>
-  <div class="logo">❄️ GAME WORLD ❄️</div>
+  <div class="logo"><span class="logo-main">GAME</span> <span class="logo-accent">WORLD</span></div>
   <div class="season">СЕЗОН I · ЗОВ СНЕЖНЫХ ЗЕМЕЛЬ</div>
   <svg class="garland" viewBox="0 0 360 76" role="img" aria-label="Новогодняя гирлянда с разноцветными огоньками">
     <path class="garland-wire" d="M5 10 C48 18 48 52 92 48 S143 13 181 22 S232 62 270 49 S319 17 355 24"/>
