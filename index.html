@@ -785,9 +785,28 @@ function upgradeBase() {
 
 function renderBuildings(buildings) {
   const box=document.getElementById("buildings");
+  const resources=player.resources||{};
+  const costs={
+    sawmill:{wood:100,stone:30},
+    mine:{wood:80,stone:100},
+    house:{wood:150,stone:100},
+    fortress:{wood:250,stone:250,iron:100}
+  };
+  const labels={
+    wood:{icon:"🪵",name:"Дерево"},
+    stone:{icon:"🪨",name:"Камень"},
+    iron:{icon:"⛓️",name:"Железо"}
+  };
   box.innerHTML="";
   Object.entries(buildingInfo).forEach(([id,info])=>{
     const level=Number(buildings[id]||0);
+    const cost=costs[id]||{};
+    const costLines=Object.entries(cost).map(([key,amount])=>{
+      const have=Number(resources[key]||0);
+      const enough=have>=amount;
+      const label=labels[key];
+      return `<div class="base-cost-row"><span>${label.icon} ${label.name}</span><strong class="${enough?"cost-enough":"cost-missing"}">${num(have)} / ${num(amount)}${enough?" ✓":" · не хватает "+num(amount-have)}</strong></div>`;
+    }).join("");
     const item=document.createElement("div");
     item.className="item";
     item.innerHTML=`
@@ -796,6 +815,8 @@ function renderBuildings(buildings) {
         <span class="badge">Уровень ${level}</span>
       </div>
       <div class="item-desc">${info.desc}</div>
+      <div class="base-cost-title">Материалы для постройки / улучшения:</div>
+      ${costLines}
       <button class="secondary" data-building="${id}">Построить / улучшить</button>
     `;
     item.querySelector("button").addEventListener("click",()=>act("build",{building:id}));
