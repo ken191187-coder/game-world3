@@ -792,78 +792,87 @@ body{padding-bottom:94px!important}
 
 .gw-resource-grid .pixel-resource{width:42px;height:42px;display:block;margin:0 auto;image-rendering:pixelated;shape-rendering:crispEdges;filter:drop-shadow(0 3px 2px #0005)}
 
-/* GAME WORLD — unified high-detail pixel-art skin */
-:root{--bg:#091321;--panel:#14243a;--panel2:#1a3049;--border:#54718c;--gold:#f4cf67;--text:#f4f3df;--muted:#a9bfd0;--green:#8bcf9b;--red:#e78b83}
-html,body{background:#091321!important;color:var(--text)!important;font-family:"Courier New",monospace!important;image-rendering:pixelated}
-body{background-color:#091321!important;background-image:radial-gradient(#29425b 1px,transparent 1px)!important;background-size:8px 8px!important}
-header,.gw-header{background:#10243a!important;border:0!important;border-bottom:4px solid #e6bd56!important;box-shadow:0 4px 0 #07101b!important}
-.logo,.gw-brand .logo{font-family:"Courier New",monospace!important;font-weight:1000!important;letter-spacing:2px!important;text-shadow:3px 3px 0 #07101b!important}
-.season,.gw-header .season{font-family:"Courier New",monospace!important;letter-spacing:1px!important;color:#f4cf67!important}
+/* GAME WORLD — polished winter pixel-art interface */
+:root{
+ --bg:#0b1524;--panel:#15263b;--panel2:#1b3048;--border:#344d68;
+ --gold:#e8bd62;--text:#f3f5f7;--muted:#a6b5c8;--green:#78d39a;--red:#ef8580;
+}
+html,body{background:var(--bg)!important;color:var(--text)!important;font-family:Arial,sans-serif!important}
+body{
+ background-image:radial-gradient(circle,#21364b 1px,transparent 1.2px)!important;
+ background-size:18px 18px!important;
+}
+header,.gw-header{
+ background:linear-gradient(135deg,#1b3049,#101d30)!important;
+ border:0!important;border-bottom:2px solid #536b83!important;
+ box-shadow:0 5px 18px #02091470!important;
+}
+.logo,.gw-brand .logo{font-family:Arial,sans-serif!important;font-weight:900!important;letter-spacing:1.5px!important;text-shadow:0 2px 0 #07101b!important}
+.season,.gw-header .season{color:var(--gold)!important;letter-spacing:1px!important}
 .container{max-width:680px!important}
 .panel,.item,.stat,.case-shelf-dialog,.case-shelf-card,.case-dialog,.case-reward,.roulette-card,.case-roulette,.profile-hint,.base-cost-box,.base-cost-row,.development-hero,.frame-card,.frame-art,.case-shelf-trigger,.gw-player-card,.gw-base-banner,.gw-resource-grid .stat,.gw-base-upgrade{
- border-radius:0!important;background:#142941!important;border:2px solid #58738b!important;box-shadow:4px 4px 0 #050d16!important
+ border-radius:14px!important;background:linear-gradient(155deg,#1b3048,#14243a)!important;
+ border:1px solid #3b536d!important;box-shadow:0 5px 14px #02091455!important
 }
-.panel{padding:13px!important;margin-bottom:14px!important}
-.item,.stat,.case-shelf-card,.frame-card{background:#1b344e!important}
-.panel-title,.item-title,.case-shelf-title,.case-shelf-name,.frame-card-name,.development-title,.gw-resources-heading strong{font-family:"Courier New",monospace!important;font-weight:900!important;letter-spacing:.3px!important;text-shadow:2px 2px 0 #07111c}
-.panel-title:after{content:"";display:block;width:48px;height:3px;background:#e6bd56;margin-top:7px;box-shadow:2px 2px 0 #07101b}
+.panel{padding:14px!important;margin-bottom:12px!important}
+.item,.stat,.case-shelf-card,.frame-card{background:linear-gradient(155deg,#203750,#172a40)!important}
+.panel-title,.item-title,.case-shelf-title,.case-shelf-name,.frame-card-name,.development-title,.gw-resources-heading strong{
+ font-family:Arial,sans-serif!important;font-weight:800!important;letter-spacing:.1px!important;text-shadow:none!important
+}
+.panel-title:after{content:"";display:block;width:42px;height:2px;background:var(--gold);margin-top:8px;border-radius:2px}
 button,.primary,.secondary,.action,.tab,.case-shelf-close,.case-skip,.gw-profile-arrow{
- border-radius:0!important;font-family:"Courier New",monospace!important;font-weight:900!important;box-shadow:3px 3px 0 #050d16!important;transition:transform .08s steps(2),filter .08s steps(2)!important
+ border-radius:11px!important;font-family:Arial,sans-serif!important;font-weight:800!important;
+ box-shadow:0 3px 0 #07101b80!important;transition:transform .12s ease,filter .12s ease!important
 }
-button:active:not(:disabled){transform:translate(2px,2px)!important;box-shadow:1px 1px 0 #050d16!important}
-.primary{background:#e8bd54!important;color:#182538!important;border:2px solid #fff0a0!important}
-.secondary,.action,.case-skip{background:#203d59!important;color:#f3f4e8!important;border:2px solid #66849c!important}
-.action{min-height:76px!important;padding:9px 6px!important}
+button:active:not(:disabled){transform:translateY(1px)!important;filter:brightness(1.08)}
+.primary{background:linear-gradient(135deg,#d9aa50,#f1d184)!important;color:#182538!important;border:1px solid #ffe3a1!important}
+.secondary,.action,.case-skip{background:linear-gradient(145deg,#29445f,#1c344d)!important;color:#f3f5f7!important;border:1px solid #526b84!important}
+.action{min-height:72px!important;padding:9px 7px!important}
 .action strong{font-size:12px!important}
-.action small{font-size:10px!important;color:#b9cad5!important}
-.badge{border-radius:0!important;background:#293f56!important;border:2px solid #e4bd5b!important;color:#ffe08a!important;font-family:"Courier New",monospace!important}
-.progress,.progress>div,.gw-player-progress{border-radius:0!important}
-.progress{height:10px!important;background:#071522!important;border:2px solid #58718a!important}
-.progress>div{background:repeating-linear-gradient(90deg,#f3cf65 0 8px,#d8a83d 8px 10px)!important}
-.tabs{background:#0d2034!important;border-top:3px solid #e6bd56!important;backdrop-filter:none!important;box-shadow:0 -4px 0 #050d16!important}
-.tab{border-right:1px solid #3b5870!important;color:#9eb4c5!important;font-size:10px!important;letter-spacing:.2px}
-.tab span{height:32px!important;display:grid!important;place-items:center!important}
-.tab.active{color:#ffe18a!important;background:#1a344d!important;text-shadow:2px 2px 0 #07101b!important}
-.toast{border-radius:0!important;background:#203d59!important;border:2px solid #e6bd56!important;box-shadow:4px 4px 0 #050d16!important;font-family:"Courier New",monospace!important}
-input,textarea,select{border-radius:0!important;background:#0b1c2d!important;border:2px solid #58738b!important;color:#f4f3df!important;font-family:"Courier New",monospace!important}
-.gw-base-banner{height:210px!important;border:4px solid #e6bd56!important;background:#183754!important;box-shadow:5px 5px 0 #050d16!important}
-.pixel-scene{image-rendering:pixelated!important;shape-rendering:crispEdges!important;filter:none!important}
-.gw-banner-shade{background:linear-gradient(90deg,#091827d9 0%,#09182777 44%,transparent 80%),linear-gradient(0deg,#09182799,transparent 60%)!important}
-.gw-base-caption{background:#0d2034e8!important;border-top:3px solid #e6bd56!important;padding:9px!important}
-.gw-player-card{background:#142941!important;border:3px solid #e6bd56!important;box-shadow:4px 4px 0 #050d16!important}
-.gw-player-card .avatar-frame{border-radius:0!important;box-shadow:3px 3px 0 #050d16!important}
-.gw-player-card .avatar-frame img,.gw-player-card .avatar-frame .avatar-inner{border-radius:0!important}
-.gw-resource-grid .stat{min-height:105px!important;border:2px solid #58738b!important;background:#1a3049!important}
-.gw-resource-grid .stat-name{font-family:"Courier New",monospace!important;color:#b9cad5!important}
-.gw-resource-grid .stat-value{font-family:"Courier New",monospace!important;color:#ffe18a!important}
-.gw-resources-heading i{height:3px!important;background:#e6bd56!important}
-.gw-base-upgrade{background:#142941!important}
-.case-shelf-modal,.case-modal{backdrop-filter:none!important}
-.case-shelf-dialog,.case-dialog{background:#10243a!important;border:3px solid #e6bd56!important;box-shadow:6px 6px 0 #050d16!important}
-.case-art{border-radius:0!important;background:#1b344e!important;border:2px solid #58738b!important}
-.case-art svg{filter:none!important;image-rendering:pixelated!important}
-.case-dialog:before{display:none!important}
-.case-chest{filter:none!important}
-.case-roulette{background:#091a2b!important;border:2px solid #e6bd56!important}
-.case-reward{background:#142941!important;border:2px solid #e6bd56!important}
+.action small{font-size:10px!important;color:#b8c6d5!important}
+.badge{border-radius:20px!important;background:#2b4056!important;border:1px solid #987a45!important;color:#f6d88e!important;font-family:Arial,sans-serif!important}
+.progress,.progress>div,.gw-player-progress{border-radius:20px!important}
+.progress{height:9px!important;background:#0a1727!important;border:1px solid #3b536d!important}
+.progress>div{background:linear-gradient(90deg,#c9943c,#f4d58c)!important}
+.tabs{background:#101e30!important;border-top:1px solid #526b84!important;backdrop-filter:blur(12px)!important;box-shadow:0 -5px 18px #02091480!important}
+.tab{border-right:1px solid #293e54!important;color:#a6b5c8!important;font-size:10px!important;letter-spacing:0!important}
+.tab span{height:30px!important;display:grid!important;place-items:center!important}
+.tab.active{color:#ffe18a!important;background:#1a3048!important;text-shadow:none!important}
+.toast{border-radius:12px!important;background:#203750!important;border:1px solid #6b8198!important;box-shadow:0 6px 20px #0008!important;font-family:Arial,sans-serif!important}
+input,textarea,select{border-radius:10px!important;background:#0e1b2c!important;border:1px solid #526b84!important;color:#f3f5f7!important;font-family:Arial,sans-serif!important}
+.gw-base-banner{height:210px!important;border:2px solid #d5ad5d!important;background:#183754!important;box-shadow:0 7px 18px #02091490!important}
+.pixel-scene,.gw-resource-grid .pixel-resource{image-rendering:pixelated!important;shape-rendering:crispEdges!important;filter:none!important}
+.gw-banner-shade{background:linear-gradient(90deg,#091827c9 0%,#09182766 44%,transparent 80%),linear-gradient(0deg,#09182788,transparent 60%)!important}
+.gw-base-caption{background:#0d2034e8!important;border-top:1px solid #d5ad5d!important;padding:9px!important}
+.gw-player-card{background:linear-gradient(145deg,#1b3048,#14243a)!important;border:1px solid #d5ad5d!important;box-shadow:0 5px 16px #02091480!important}
+.gw-player-card .avatar-frame{border-radius:12px!important;box-shadow:0 3px 9px #02091480!important}
+.gw-player-card .avatar-frame img,.gw-player-card .avatar-frame .avatar-inner{border-radius:9px!important}
+.gw-resource-grid .stat{min-height:100px!important;border:1px solid #3b536d!important;background:linear-gradient(155deg,#203750,#172a40)!important}
+.gw-resource-grid .stat-name{font-family:Arial,sans-serif!important;color:#b8c6d5!important}
+.gw-resource-grid .stat-value{font-family:Arial,sans-serif!important;color:#ffe18a!important}
+.gw-resources-heading i{height:2px!important;background:#d5ad5d!important}
+.gw-base-upgrade{background:linear-gradient(155deg,#1b3048,#14243a)!important}
+.case-shelf-modal,.case-modal{backdrop-filter:blur(8px)!important}
+.case-shelf-dialog,.case-dialog{background:linear-gradient(155deg,#203750,#101e30)!important;border:1px solid #d5ad5d!important;box-shadow:0 16px 48px #000a!important}
+.case-art{border-radius:12px!important;background:radial-gradient(circle at 50% 25%,var(--case-glow),#142034 72%)!important;border:1px solid #526b84!important}
+.case-art svg{filter:drop-shadow(0 5px 5px #0008)!important;image-rendering:pixelated!important}
+.case-dialog:before{display:block!important}
+.case-chest{filter:drop-shadow(0 8px 12px #0008)!important}
+.case-roulette{background:#091a2b!important;border:1px solid #d5ad5d!important}
+.case-reward{background:#142941!important;border:1px solid #d5ad5d!important}
 .profile-showcase,.frame-collection-panel{background:#142941!important}
-.profile-hint{border-left:4px solid #e6bd56!important;padding:10px!important}
-.avatar-frame,.frame-mini{border-radius:0!important;box-shadow:3px 3px 0 #050d16!important}
-.avatar-frame img,.avatar-frame .avatar-inner{border-radius:0!important}
-.frame-art{border-radius:0!important;background:#1b344e!important;border:3px solid #e6bd56!important;box-shadow:3px 3px 0 #050d16!important}
-.frame-ornament{filter:none!important;text-shadow:2px 2px 0 #07101b!important}
-.frame-card-button{border-radius:0!important}
-.gw-pixel-icon{width:42px;height:42px;display:inline-block;vertical-align:middle;image-rendering:pixelated;shape-rendering:crispEdges;flex:none}
-.stat-icon .gw-pixel-icon{width:40px;height:40px}
-.tab .gw-pixel-icon{width:29px;height:29px}
-.action .gw-pixel-icon{width:30px;height:30px;margin:0 auto 3px;display:block}
-.case-shelf-trigger-icon .gw-pixel-icon{width:36px;height:36px}
-.case-chest .gw-pixel-icon{width:104px;height:104px}
-.case-art .gw-pixel-icon{width:94px;height:80px}
-.case-reward-icon .gw-pixel-icon{width:52px;height:52px}
-.frame-art-portrait .gw-pixel-icon{width:48px;height:48px}
-@media(max-width:390px){.gw-base-banner{height:185px!important}.gw-resource-grid .stat{min-height:98px!important}.gw-pixel-icon{width:36px;height:36px}.stat-icon .gw-pixel-icon{width:34px;height:34px}}
-
+.profile-hint{border-left:3px solid #e6bd56!important;padding:10px!important}
+.avatar-frame,.frame-mini{border-radius:12px!important;box-shadow:0 3px 9px #050d1680!important}
+.avatar-frame img,.avatar-frame .avatar-inner{border-radius:9px!important}
+.frame-art{border-radius:13px!important;background:linear-gradient(145deg,#203750,#172a40)!important;border:1px solid #d5ad5d!important;box-shadow:0 4px 12px #050d1670!important}
+.frame-ornament{filter:drop-shadow(0 2px 2px #07101b)!important;text-shadow:none!important}
+.frame-card-button{border-radius:10px!important}
+@media(max-width:390px){
+ .gw-base-banner{height:185px!important}
+ .gw-resource-grid .stat{min-height:96px!important}
+ .panel{padding:12px!important}
+ .gw-player-card{gap:10px;padding:11px!important}
+}
 </style>
 </head>
 <body>
@@ -1720,70 +1729,4 @@ async function startGame() {
  const P={
   wood:["2,3,12,3,0","3,6,10,3,1","2,9,12,3,0","4,12,8,2,1","6,1,4,2,2"],
   stone:["4,2,8,3,0","2,5,12,5,1","3,10,10,3,0","5,13,6,1,2"],
-  iron:["6,1,4,2,2","4,3,8,2,0","3,5,10,7,1","5,12,6,2,2"],
-  gem:["7,1,5,2,0","4,3,9,2,1","2,5,12,5,0","4,10,8,3,2","6,13,4,2,1"],
-  coin:["4,1,8,2,0","2,3,12,9,1","4,12,8,2,2","6,5,4,5,0"],
-  key:["6,1,5,5,0","7,2,2,3,2","7,7,3,2,1","9,8,2,5,0","11,11,3,2,2"],
-  home:["5,1,6,2,0","3,3,10,2,2","2,5,12,8,0","5,8,3,5,1","9,8,3,3,1"],
-  tools:["2,2,3,3,2","5,4,3,3,0","8,7,3,3,1","11,10,3,4,2"],
-  trophy:["3,2,10,2,0","2,4,3,4,1","11,4,3,4,1","4,4,8,5,0","6,9,4,3,2","4,12,8,2,1"],
-  user:["5,1,6,5,0","3,7,10,2,2","2,9,12,5,0","4,14,8,1,1"],
-  snow:["7,1,2,14,0","1,7,14,2,0","3,3,2,2,1","11,3,2,2,1","3,11,2,2,1","11,11,2,2,1"],
-  chest:["3,5,10,2,2","2,7,12,7,0","3,14,10,1,1","6,8,4,4,2","7,1,2,4,1"],
-  star:["7,1,2,4,0","5,5,6,2,0","2,7,12,2,1","4,9,8,2,0","6,11,4,3,1"],
-  castle:["2,5,3,9,0","6,2,4,12,1","11,5,3,9,0","1,4,5,2,2","6,1,4,2,2","10,4,5,2,2"],
-  forest:["6,1,4,3,0","4,4,8,3,1","2,7,12,3,0","6,10,4,4,1","7,14,2,2,2"],
-  shield:["4,1,8,2,2","2,3,12,7,0","4,10,8,3,1","7,13,2,2,2"],
-  wolf:["4,3,8,7,0","2,5,3,5,0","11,5,3,5,0","5,10,2,2,2","9,10,2,2,2"],
-  crown:["2,5,12,2,2","3,3,2,2,0","7,1,2,4,0","11,3,2,2,0","4,7,8,4,1"],
-  default:["4,2,8,12,0","2,5,12,6,1","5,8,6,4,2"]
- };
- const colors=["#f2d36d","#9fc8dd","#ffffff","#6c91aa"];
- const svg=(key)=>'<svg class="gw-pixel-icon" viewBox="0 0 16 16" aria-hidden="true" shape-rendering="crispEdges"><rect width="16" height="16" fill="none"/>'+((P[key]||P.default).map(v=>{const a=v.split(",");return '<rect x="'+a[0]+'" y="'+a[1]+'" width="'+a[2]+'" height="'+a[3]+'" fill="'+colors[Number(a[4])]+'"/>'})).join("")+'</svg>';
- const keyFor=(s)=>{
-  s=String(s||"");
-  if(/🪵|wood|лес/i.test(s))return "wood";
-  if(/🪨|stone|камень|карьер/i.test(s))return "stone";
-  if(/⛓|iron|желез|рудник/i.test(s))return "iron";
-  if(/💎|кристалл|gem/i.test(s))return "gem";
-  if(/🪙|монет|coin/i.test(s))return "coin";
-  if(/🗝|ключ/i.test(s))return "key";
-  if(/🏠|база/i.test(s))return "home";
-  if(/⚒|⛏|инструмент|добыч/i.test(s))return "tools";
-  if(/🏆|рейтинг/i.test(s))return "trophy";
-  if(/👤|профил|игрок/i.test(s))return "user";
-  if(/❄|снег|зим/i.test(s))return "snow";
-  if(/📦|🎁|кейс/i.test(s))return "chest";
-  if(/⭐|✦|звезд|опыт/i.test(s))return "star";
-  if(/🏰|замок|крепост/i.test(s))return "castle";
-  if(/🌲|лес|ёл/i.test(s))return "forest";
-  if(/🛡|щит/i.test(s))return "shield";
-  if(/🐺|волк/i.test(s))return "wolf";
-  if(/👑|корон/i.test(s))return "crown";
-  return "default";
- };
- const replace=(el,key)=>{if(!el||el.dataset.pixelized==="1")return;el.innerHTML=svg(key);el.dataset.pixelized="1"};
- function apply(){
-  document.querySelectorAll(".stat-icon").forEach(el=>replace(el,keyFor(el.textContent)));
-  document.querySelectorAll(".tabs .tab span").forEach(el=>replace(el,keyFor(el.textContent)));
-  document.querySelectorAll(".case-shelf-trigger-icon").forEach(el=>replace(el,"chest"));
-  document.querySelectorAll("#caseChest").forEach(el=>replace(el,keyFor(el.textContent)));
-  document.querySelectorAll("#caseRewardIcon").forEach(el=>replace(el,keyFor(el.textContent)));
-  document.querySelectorAll(".case-art").forEach(el=>{if(el.dataset.pixelized==="1")return;const svgEl=el.querySelector("svg");if(svgEl){const holder=document.createElement("span");holder.innerHTML=svg("chest");svgEl.replaceWith(holder.firstElementChild);}el.dataset.pixelized="1";});
-  document.querySelectorAll(".action").forEach(el=>{
-   if(el.dataset.pixelized==="1")return;
-   const first=Array.from(el.childNodes).find(n=>n.nodeType===3&&n.textContent.trim());
-   if(first){const wrap=document.createElement("span");wrap.innerHTML=svg(keyFor(first.textContent));el.insertBefore(wrap,el.firstChild);first.textContent="";}
-   el.dataset.pixelized="1";
-  });
-  document.querySelectorAll(".frame-art-portrait").forEach(el=>replace(el,keyFor(el.textContent)));
-  document.querySelectorAll(".roulette-card b").forEach(el=>replace(el,keyFor(el.textContent)));
- }
- apply();
-  /* MutationObserver disabled to prevent Telegram WebView startup freezes. */
-})();
-
-startGame();
-</script>
-</body>
-</html>
+  iron:["6,1,4,2,2","4,3,8,2,
