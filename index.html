@@ -1434,12 +1434,10 @@ async function act(action,data={}) {
   if (busy) return;
   busy = true;
   try {
-    toast("Выполняется...");
     const json = await api(action,data);
     const result = resultOf(json);
     if (result?.message) toast(result.message);
     await refresh();
-    if (!result?.message) toast("Готово!");
   } catch(error) {
     toast(error.message || "Не удалось выполнить действие");
   } finally {
