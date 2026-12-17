@@ -609,6 +609,76 @@ button:active{transform:scale(.98)}
 .secondary{box-shadow:inset 0 -2px 0 #0b0d12}
 .tab.active{border-top:2px solid #ffd21f}
 
+
+
+/* RUBUP-INSPIRED COMPLETE INTERFACE PASS — единая система для всех экранов */
+:root{
+  --bg:#0d1017;--panel:#191e28;--panel2:#222936;--gold:#ffd12a;
+  --text:#f6f7fa;--muted:#a6afbd;--border:#343c4b;
+  --surface-hi:#2b3341;--accent-soft:#ffd12a18;
+}
+html,body{min-height:100%;background:#0d1017}
+body{background:radial-gradient(ellipse at 50% -12%,#293447 0,transparent 48%),linear-gradient(180deg,#11151e 0%,#0b0e14 72%);font-family:Inter,system-ui,-apple-system,"Segoe UI",Arial,sans-serif;letter-spacing:.05px}
+header{padding:20px 16px 13px;background:linear-gradient(180deg,#1b202b 0%,#131720 100%);border-bottom:1px solid #3a414e;box-shadow:0 10px 28px #0007}
+.logo{font-size:clamp(26px,7vw,34px);font-weight:950;letter-spacing:1.4px;font-style:normal}
+.logo-main{color:#f7f8fb}.logo-accent{color:var(--gold);text-shadow:0 0 18px #ffd12a35}
+.season{color:#c1c7d1;font-size:10px;font-weight:800;letter-spacing:1.5px}
+.garland{width:min(100%,390px);height:52px;margin:9px auto 0;opacity:.72;filter:saturate(.75)}
+.container{max-width:720px;padding:14px 13px 28px}
+.page{display:none}.page.active{display:block;animation:gwPageIn .22s ease both}
+@keyframes gwPageIn{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
+.panel{padding:16px;margin-bottom:12px;border:1px solid #363e4c;border-radius:19px;background:linear-gradient(150deg,#202632 0%,#171c25 75%);box-shadow:0 9px 24px #0004,inset 0 1px #ffffff0a}
+.panel-title{display:flex;align-items:center;gap:8px;margin-bottom:12px;font-size:16px;font-weight:900;letter-spacing:.1px}
+.panel-subtitle{margin:-5px 0 13px;color:var(--muted);font-size:11px;line-height:1.45}
+.base-art{height:clamp(180px,54vw,235px);margin:-1px -1px 14px;border:1px solid #b99322;border-radius:16px;background:#172235;box-shadow:0 0 0 1px #ffd12a22,0 8px 20px #0006}
+.base-art-caption{padding:10px 13px;background:linear-gradient(90deg,#0d111beF,#171d2aeF)}
+.base-art-caption span{font-size:9px;letter-spacing:1.6px}.base-art-caption strong{font-size:17px}.base-art-caption small{font-size:11px}
+.base-player{gap:12px;margin:12px 0}.base-player .avatar-frame{width:66px;height:66px;padding:4px}
+.avatar-frame{background:linear-gradient(145deg,#fff07a,#ffd12a 48%,#a97900);box-shadow:0 0 0 2px #ffd12a22,0 0 18px #ffd12a30}
+.avatar-frame .avatar-inner{background:#242b37;border-color:#fff1a6;color:#fff}
+.base-player-copy{gap:2px}.base-player-copy strong{font-size:18px}.base-player-copy span{font-size:12px}.base-player-copy b{font-size:12px}.base-player-copy small{font-size:10px}
+.progress{height:8px;margin-top:8px;border:1px solid #333b49;background:#0d1118}.progress>div{background:linear-gradient(90deg,#d9a900,#ffe45c);box-shadow:0 0 10px #ffd12a44}
+.base-xp-head{display:flex;gap:8px;justify-content:space-between;margin-top:9px;font-size:10px;color:#b9c1ce}.base-xp-head span:last-child{text-align:right}
+.base-resources-title{margin:18px 0 10px;font-size:15px;font-weight:900}
+.stats{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.stat{padding:11px 6px;border:1px solid #3b4350;border-radius:14px;background:linear-gradient(145deg,#252c38,#1a1f29);box-shadow:inset 0 1px #ffffff08}
+.stat-icon{width:38px;height:36px;margin:0 auto 5px;border:1px solid #625321;border-radius:10px;background:#29291f;font-size:21px}
+.stat-value{margin-top:2px;font-family:ui-monospace,monospace;font-size:18px;font-weight:900}.stat-name{font-size:10px}
+.base-cost-box{margin:12px 0;padding:10px;border:1px solid #3c4350;border-radius:13px;background:#121720}
+.base-cost-title{margin-bottom:7px;color:var(--gold);font-size:11px;font-weight:900}.base-cost-row{padding:7px 8px;border:1px solid #303846;background:#1a202b;border-radius:9px;font-size:11px}
+.grid{gap:8px}.action{min-height:78px;padding:10px 7px;border:1px solid #3b4351;border-radius:14px;background:linear-gradient(145deg,#272f3c,#1b212c);box-shadow:inset 0 1px #ffffff08,0 3px 0 #0b0e14}
+.action strong{font-size:12px}.action small{font-size:10px}.action:active{transform:translateY(1px) scale(.99)}
+.primary,.secondary{width:100%;min-height:39px;padding:10px 12px;border-radius:11px;font-size:12px;font-weight:850}
+.primary{color:#1b180c;border:1px solid #ffe46d;background:linear-gradient(135deg,#ffe45a,#efbd08);box-shadow:inset 0 -2px #a87d00,0 4px 12px #0003}
+.secondary{color:#f2f4f8;border:1px solid #48515f;background:linear-gradient(145deg,#303846,#222936);box-shadow:inset 0 -2px #121720}
+button:focus-visible{outline:2px solid #ffe45a;outline-offset:2px}
+.item{margin:9px 0;padding:12px;border:1px solid #3a4351;border-radius:14px;background:linear-gradient(145deg,#252d39,#1a202a)}
+.item-title{font-size:13px;font-weight:900}.item-desc{font-size:11px;line-height:1.45}.item .secondary{margin-top:9px}
+.badge{padding:4px 8px;border:1px solid #806b20;border-radius:20px;background:#ffd12a12;color:#ffd12a;font-size:9px;font-weight:900;letter-spacing:.4px}
+.list-row{padding:11px 2px;border-color:#343c49;font-size:12px}
+.development-hero{position:relative;overflow:hidden;background:radial-gradient(circle at 95% 0%,#ffd12a1c,transparent 38%),linear-gradient(145deg,#252c38,#171c25)}
+.development-kicker{color:#d7b43f;font-size:9px;font-weight:900;letter-spacing:1.8px}
+.development-title{margin-top:7px;font-size:23px;font-weight:950;letter-spacing:-.4px}
+.development-copy{max-width:470px;margin-top:6px;color:#b7c0ce;font-size:11px;line-height:1.5}
+.development-level{display:flex;align-items:end;justify-content:space-between;gap:10px;margin-top:17px;padding-top:12px;border-top:1px solid #ffffff16}
+.development-level>div{display:grid;gap:4px}.development-level strong{font-size:14px}
+.case-daily-row{padding:11px;border:1px solid #3b4351;border-radius:13px;background:#1c222d}
+.case-daily-title{font-size:12px;font-weight:900}.case-daily-button{width:auto;min-width:100px}
+.case-shelf-trigger{border:1px solid #4a5361;border-radius:13px;background:linear-gradient(110deg,#2b3340,#1b222d)}
+.case-shelf-trigger-icon{border:1px solid #5b5436;background:linear-gradient(145deg,#3b3a2c,#242a32)}
+.case-shelf-trigger-title{font-size:12px}.case-shelf-trigger-sub{font-size:10px}
+.profile-showcase{background:radial-gradient(circle at 100% 0%,#ffd12a16,transparent 42%),linear-gradient(145deg,#222936,#171c25);border-color:#4a4b46}
+.profile-hero{gap:13px;padding:7px 0 13px}.profile-hero .avatar-frame{width:86px;height:86px;padding:5px}
+.profile-player-name{font-size:19px}.profile-level-line{font-size:12px}.profile-hint{margin:2px 0 12px;padding:10px 12px;border-left:3px solid var(--gold);border-radius:8px;background:#252a32;color:#d4d8df;font-size:11px}
+.profile-base-line{font-size:11px;color:#bdc4cf}
+.frame-row{gap:9px;padding:10px 0}.frame-mini{width:40px;height:40px;font-size:19px}.frame-name{font-size:12px}.frame-unlock{font-size:10px}.frame-select{min-width:78px;max-width:88px;padding:8px 6px;font-size:10px}
+.tabs{grid-template-columns:repeat(4,minmax(0,1fr));padding:6px 6px calc(7px + env(safe-area-inset-bottom));background:#11151eee;border-top:1px solid #3b4350;box-shadow:0 -8px 24px #0008;backdrop-filter:blur(18px)}
+.tab{min-height:48px;padding:5px 2px;color:#aab2bf;font-size:10px;font-weight:800}.tab span{font-size:19px;margin-bottom:3px}.tab.active{border-top:2px solid var(--gold);color:var(--gold);text-shadow:0 0 12px #ffd12a35}.tab.active span{filter:none}
+.toast{bottom:calc(76px + env(safe-area-inset-bottom));border:1px solid #5a5234;background:#242b36;box-shadow:0 8px 24px #0008}
+.empty{font-size:12px;line-height:1.5}
+@media(max-width:380px){.panel{padding:12px;border-radius:16px}.container{padding:10px 10px 24px}.stat{padding:9px 4px}.stat-icon{width:34px;height:32px}.stat-value{font-size:16px}.development-title{font-size:20px}.profile-hero .avatar-frame{width:76px;height:76px}}
+@media(prefers-reduced-motion:reduce){.page.active{animation:none}}
+
 </style>
 </head>
 <body>
@@ -708,10 +778,6 @@ button:active{transform:scale(.98)}
     <button class="primary" onclick="upgradeBase()">🏰 Улучшить базу</button>
   </div>
   <div class="panel">
-    <div class="panel-title">🏗️ Постройки поселения</div>
-    <div id="buildings"></div>
-  </div>
-  <div class="panel">
     <div class="panel-title">⛏️ Добыча ресурсов</div>
     <div class="grid">
       <button class="action" onclick="gather('wood')">🪵<strong>Лес</strong><small>Добыть дерево</small></button>
@@ -722,21 +788,19 @@ button:active{transform:scale(.98)}
 </section>
 
 <section id="community" class="page">
-  <div class="panel">
-    <div class="panel-title">🏰 Твоя база</div>
-    <div class="row">
-      <div>
-        <div id="baseName" style="font-weight:900">Лагерь</div>
-        <div class="muted" id="baseLevel">Уровень базы: 1</div>
-      </div>
-      <span class="badge">РАЗВИТИЕ</span>
+  <div class="panel development-hero">
+    <div class="development-kicker">GAME WORLD · ПОСЕЛЕНИЕ</div>
+    <div class="development-title">Развитие поселения</div>
+    <div class="development-copy">Строй новые здания, усиливай производство и открывай возможности для своего поселения.</div>
+    <div class="development-level">
+      <div><span class="muted">Текущий этап</span><strong id="devBaseName">Снежное поселение</strong></div>
+      <span class="badge" id="devBaseLevel">База · уровень 1</span>
     </div>
-    <div id="baseCost" class="muted" style="margin:12px 0">Собирай материалы для развития базы.</div>
-    <button class="primary" onclick="upgradeBase()">Улучшить базу</button>
   </div>
   <div class="panel">
-    <div class="panel-title">🏗️ Постройки</div>
-    <div id="buildings"></div>
+    <div class="panel-title">🏗️ Здания и производство</div>
+    <div class="panel-subtitle">Стоимость каждого улучшения указана в материалах.</div>
+    <div id="devBuildings"></div>
   </div>
   <div class="panel" id="dailyCasePanel">
     <div class="panel-title">🎁 Кейсы</div>
@@ -957,7 +1021,10 @@ async function refresh() {
   // Prefer game state so resources/buildings are not replaced by the identity object.
   player = {
     ...(data?.game && typeof data.game === "object" ? data.game : getState(data)),
-    xp_needed: Number(data?.xp_needed || 100)
+    xp_needed: Number(data?.xp_needed || 100),
+    base_xp_needed: Number(data?.base_xp_needed || 135),
+    base_xp_level: Number(data?.base_xp_level || data?.game?.base_xp_level || 1),
+    daily_case_available: data?.daily_case_available !== false
   };
   referral = data?.referral || json?.referral || {};
 
@@ -979,6 +1046,7 @@ async function act(action,data={}) {
     toast(error.message || "Не удалось выполнить действие");
   } finally {
     busy = false;
+    renderDailyCase();
   }
 }
 
@@ -1093,6 +1161,7 @@ async function openCaseAnimated(type, info, actionName = "open_case") {
     toast(error.message || "Не удалось открыть кейс");
   } finally {
     busy = false;
+    renderDailyCase();
   }
 }
 
@@ -1102,7 +1171,7 @@ function showPage(id,button) {
   document.getElementById(id)?.classList.add("active");
   button?.classList.add("active");
   if (id==="leaderboardPage") loadTop("base");
-  if (id==="profilePage") renderFrames();
+  if (id==="profile") renderFrames();
 }
 
 function num(value) {
@@ -1135,7 +1204,8 @@ function render() {
     const img=document.getElementById(imgId), fallback=document.getElementById(fallbackId);
     if(img && fallback){ if(photo){img.src=photo;img.hidden=false;fallback.hidden=true;} else {img.hidden=true;fallback.hidden=false;fallback.textContent=(name.trim()[0]||"И").toUpperCase();} }
     const frame=document.getElementById(frameId);
-    if(frame) frame.className="avatar-frame "+(player.selected_frame||"snow_basic");
+    const selectedFrame=frameInfo.find(item=>item.id===(player.selected_frame||"snow_basic"));
+    if(frame) frame.className="avatar-frame "+(selectedFrame?.style || "snow_basic");
   };
   syncAvatar("homeAvatar","homeAvatarFallback","homeAvatarFrame");
   syncAvatar("profileAvatar","profileAvatarFallback","profileAvatarFrame");
@@ -1149,6 +1219,10 @@ function render() {
   const baseLevel = Number(player.base_upgrades || 0) + 1;
   document.getElementById("baseName").textContent=baseName(baseLevel);
   document.getElementById("baseLevel").textContent="Уровень базы: "+baseLevel;
+  const devBaseName=document.getElementById("devBaseName");
+  const devBaseLevel=document.getElementById("devBaseLevel");
+  if(devBaseName) devBaseName.textContent=baseName(baseLevel);
+  if(devBaseLevel) devBaseLevel.textContent="База · уровень "+baseLevel;
   const baseXp=Number(player.base_xp||0), baseXpNeed=Number(player.base_xp_needed||135);
   const baseXpLevel=Number(player.base_xp_level||1);
   const baseXpLabel=document.getElementById("baseXpLabel"), baseXpBar=document.getElementById("baseXpBar");
@@ -1195,7 +1269,8 @@ function upgradeBase() {
 }
 
 function renderBuildings(buildings) {
-  const box=document.getElementById("buildings");
+  const box=document.getElementById("devBuildings");
+  if (!box) return;
   const resources=player.resources||{};
   const costs={
     sawmill:{wood:100,stone:30},
