@@ -1777,11 +1777,11 @@ function renderCases(cases) {
   let markup='<div class="case-art" style="--case-glow:'+artColor+'">'+caseArtwork(id)+'</div><div class="case-shelf-name">'+escapeHtml(info.name)+'</div><div class="case-shelf-desc">'+escapeHtml(info.desc)+'</div><div class="case-shelf-count">В наличии: ×'+count+'</div>';
   const keyCost={normal:1,miner:2,royal:4,imperial:6,winter:3,luck:3}[id]||1;
   markup+='<div class="case-key-cost">🔑 Для открытия: '+keyCost+' ключей</div>';
-  markup+='<button class="secondary luck-open-button" '+(count<=0?'disabled':'')+'>'+(id==="luck"?"Настроить ставку и открыть":"Открыть")+'</button>';
+  markup+='<button class="secondary luck-open-button" '+(id!=="luck"&&count<=0?'disabled':'')+'>'+(id==="luck"?"Посмотреть кейс":"Открыть")+'</button>';
   item.innerHTML=markup;
   item.querySelector(".luck-open-button").addEventListener("click",()=>{
-   if(count<=0)return;
    if(id==="luck"){openLuckBetModal();return;}
+   if(count<=0)return;
    closeCaseShelf();openCaseAnimated(id,info,"open_case");
   });
   box.appendChild(item);
@@ -1799,12 +1799,12 @@ function renderLuckBetModal(){
  markup+='</div><div class="luck-stake-title">Укажи размер ставки</div>';
  const resources=[["wood","🪵","Дерево"],["stone","🪨","Камень"],["iron","⛓️","Железо"],["gems","💎","Самоцветы"],["coins","🪙","Монеты"]];
  resources.forEach(([key,icon,label])=>{const have=Number(player.resources?.[key]||0),val=Number(luckStakeInputs[key]||0);markup+='<label class="luck-stake-row"><span>'+icon+' '+label+' <small>доступно '+num(have)+'</small></span><input type="number" min="0" max="'+have+'" step="1" inputmode="numeric" data-stake-resource="'+key+'" value="'+val+'" placeholder="0"></label>';});
- markup+='<div class="luck-payout-preview"><b>При выигрыше получишь:</b><div class="luck-payout-values" id="luckPayoutValues"></div><small>Указанная ставка умножается на выбранный множитель. При проигрыше теряешь всю ставку.</small></div><div class="case-key-cost">🔑 Стоимость открытия всегда: 3 ключа</div><div class="luck-bet-risk">Шанс выигрыша: '+({2:70,4:52,6:36}[selectedLuckMultiplier])+'%. Чем выше множитель, тем ниже шанс.</div><button type="button" class="primary luck-confirm-button">Открыть кейс на удачу</button>';
+ const keyCount=Number(player.resources?.keys||0);\n markup+='<div class="luck-payout-preview"><b>При выигрыше получишь:</b><div class="luck-payout-values" id="luckPayoutValues"></div><small>Указанная ставка умножается на выбранный множитель. При проигрыше теряешь всю ставку.</small></div><div class="case-key-cost">🔑 Стоимость открытия всегда: 3 ключа</div><div class="luck-bet-risk">Шанс выигрыша: '+({2:70,4:52,6:36}[selectedLuckMultiplier])+'%. Чем выше множитель, тем ниже шанс.</div><button type="button" class="primary luck-confirm-button">Открыть кейс на удачу</button>';
  box.innerHTML=markup;
  const update=()=>{const target=box.querySelector("#luckPayoutValues");if(!target)return;const rows=Object.entries(luckStakeInputs).filter(([,v])=>Number(v)>0);target.innerHTML=rows.length?rows.map(([key,v])=>'<span>'+({wood:"🪵 Дерево",stone:"🪨 Камень",iron:"⛓️ Железо",gems:"💎 Самоцветы",coins:"🪙 Монеты"}[key])+': <b>'+num(Number(v)*selectedLuckMultiplier)+'</b></span>').join(""):'<span>Добавь ресурсы в ставку</span>';};
  box.querySelectorAll("[data-multiplier]").forEach(button=>button.addEventListener("click",()=>{selectedLuckMultiplier=Number(button.dataset.multiplier);renderLuckBetModal();}));
  box.querySelectorAll("[data-stake-resource]").forEach(input=>input.addEventListener("input",()=>{const key=input.dataset.stakeResource,have=Number(player.resources?.[key]||0);luckStakeInputs[key]=Math.max(0,Math.min(have,Math.floor(Number(input.value)||0)));if(Number(input.value)!==luckStakeInputs[key])input.value=String(luckStakeInputs[key]);update();}));
- box.querySelector(".luck-confirm-button").addEventListener("click",()=>{if(!Object.values(luckStakeInputs).some(v=>Number(v)>0)){showToast("Укажи хотя бы один ресурс для ставки");return;}const stake={...luckStakeInputs};closeLuckBetModal();closeCaseShelf();openCaseAnimated("luck",caseInfo.luck,"open_case",selectedLuckMultiplier,stake);});
+ box.querySelector(".luck-confirm-button").addEventListener("click",()=>{if(Number(player.resources?.keys||0)<3){showToast("Для открытия нужно 3 ключа");return;}if(!Object.values(luckStakeInputs).some(v=>Number(v)>0)){showToast("Укажи хотя бы один ресурс для ставки");return;}const stake={...luckStakeInputs};closeLuckBetModal();closeCaseShelf();openCaseAnimated("luck",caseInfo.luck,"open_case",selectedLuckMultiplier,stake);});
  update();
 }
 function renderFrames() {
@@ -2127,6 +2127,33 @@ button:disabled{opacity:.45!important}
 .gw-public-stat{padding:12px;border:1px solid #6a929866;border-radius:14px;background:linear-gradient(145deg,#173f50,#182c43)}
 .gw-public-stat small{display:block;color:#b7d6df;font-size:11px;line-height:1.3}.gw-public-stat strong{display:block;margin-top:6px;color:#ffdf8d;font-size:16px;overflow-wrap:anywhere}
 .gw-public-profile-footer{text-align:center;color:#a9c8d2;font-size:11px;margin-top:14px}
+</style>
+<style id="gw-imperial-ice-crown-v2">
+.gw-public-avatar.avatar-frame.ice_crown,.avatar-frame.ice_crown{
+ position:relative!important;isolation:isolate!important;overflow:visible!important;
+ border-radius:50%!important;padding:8px!important;
+ background:conic-gradient(from 18deg,#fff8d8 0deg,#b8f5ff 48deg,#789bd8 95deg,#f8e7b1 145deg,#8a67bb 205deg,#d9faff 265deg,#c59a45 320deg,#fff8d8 360deg)!important;
+ box-shadow:0 0 0 2px #fff2c5,0 0 0 5px #c49a4e,0 0 22px #b9f2ff,0 0 38px #e6c56a88!important;
+}
+.gw-public-avatar.avatar-frame.ice_crown:before,.avatar-frame.ice_crown:before{
+ content:"";position:absolute;z-index:5;pointer-events:none;
+ left:4%;right:4%;top:-20%;height:43%;
+ background:linear-gradient(150deg,#fffde8 0%,#b9f6ff 18%,#fff0b3 38%,#c58b3f 56%,#fff5c9 74%,#6e9fc0 100%);
+ clip-path:polygon(0 100%,4% 48%,17% 62%,24% 0,39% 55%,50% 8%,62% 55%,77% 0,84% 62%,96% 48%,100% 100%);
+ filter:drop-shadow(0 0 4px #fff3bd) drop-shadow(0 0 9px #8ceaff);
+}
+.gw-public-avatar.avatar-frame.ice_crown:after,.avatar-frame.ice_crown:after{
+ content:"✦";position:absolute;z-index:6;pointer-events:none;top:-22%;left:43%;font-size:17px;line-height:1;color:#fff8c9;
+ text-shadow:0 0 4px #fff,0 0 10px #8deaff,0 0 16px #e9c56d;
+}
+.gw-public-avatar.avatar-frame.ice_crown img,.gw-public-avatar.avatar-frame.ice_crown .avatar-inner,
+.avatar-frame.ice_crown img,.avatar-frame.ice_crown .avatar-inner{
+ position:relative;z-index:2;border:3px double #fff2c2!important;border-radius:50%!important;
+ box-shadow:inset 0 0 12px #d7f8ff,0 0 10px #fff1bf;
+}
+.luck-case-card .luck-open-button{opacity:1!important;filter:none!important}
+.luck-bet-dialog .luck-confirm-button:disabled{opacity:.42;filter:grayscale(.5);cursor:not-allowed}
+.luck-bet-dialog .case-key-cost{margin-top:12px;padding:10px;border:1px solid #d8bd7066;border-radius:12px;text-align:center;color:#ffe6a3;background:#132d40}
 </style>
 </html>
 
