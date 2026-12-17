@@ -1936,7 +1936,9 @@ function renderGameChat(messages){
   name.addEventListener("click",()=>openPlayerProfile(Number(m.telegram_id)));
   const body=document.createElement("div");body.className="gw-chat-message-text";body.textContent=m.message||"";
   const time=document.createElement("div");time.className="gw-chat-time";time.textContent=new Date(m.created_at).toLocaleTimeString("ru-RU",{hour:"2-digit",minute:"2-digit"});
-  row.append(name,body,time);box.appendChild(row);
+  row.append(name,body,time);
+  if(gwIsAdmin){const del=document.createElement("button");del.type="button";del.className="gw-chat-delete";del.textContent="Удалить";del.setAttribute("aria-label","Удалить сообщение");del.addEventListener("click",()=>deleteGameChatMessage(Number(m.id)));row.appendChild(del);}
+  box.appendChild(row);
  });
  if(near)box.scrollTop=box.scrollHeight;
 }
@@ -1967,6 +1969,7 @@ function renderPlayerProfile(p){
  box.appendChild(stats);
  const footer=document.createElement("div");footer.className="gw-public-profile-footer";footer.textContent="✨ Путешественник снежных земель · Game World";box.appendChild(footer);
 }
+async function deleteGameChatMessage(id){if(!Number.isSafeInteger(id)||id<=0)return;if(!confirm("Удалить это сообщение из общего чата?"))return;try{resultOf(await api("admin_chat_delete",{message_id:id}));toast("Сообщение удалено");await loadGameChat(true);}catch(e){toast(e.message||"Не удалось удалить сообщение");}}
 async function loadGameChat(silent=false){if(gwChatBusy)return;gwChatBusy=true;try{const d=resultOf(await api("chat_list"));gwIsAdmin=!!d.is_admin;const adminButton=document.getElementById("gwAdminOpen");if(adminButton)adminButton.hidden=!gwIsAdmin;renderGameChat(Array.isArray(d.messages)?d.messages:[]);}catch(e){if(!silent)toast(e.message||"Чат пока недоступен");}finally{gwChatBusy=false;}}
 async function sendGameChat(event){event.preventDefault();const input=document.getElementById("gwChatInput"),button=document.getElementById("gwChatSend"),message=input.value.trim();if(!message)return;button.disabled=true;try{await api("chat_send",{message});input.value="";await loadGameChat(true);}catch(e){toast(e.message||"Не удалось отправить сообщение");}finally{button.disabled=false;input.focus();}}
 
@@ -2202,7 +2205,7 @@ button:disabled{opacity:.45!important}
 .gw-key-shop-link{display:flex;align-items:center;gap:12px;margin-top:12px;padding:13px 14px;border-radius:17px;text-decoration:none;color:#f7f5e9;background:linear-gradient(110deg,#173e50,#17534d 58%,#71522c);border:1px solid #e2c477;box-shadow:0 7px 18px #020d1c66,inset 0 1px #ffffff24}
 .gw-key-shop-icon{width:42px;height:42px;flex:none;display:grid;place-items:center;border-radius:13px;background:linear-gradient(145deg,#ffe6a1,#c99a42);font-size:23px}
 .gw-key-shop-copy{display:grid;gap:3px;min-width:0}.gw-key-shop-copy strong{font-size:14px;color:#ffe5a1}.gw-key-shop-copy small{font-size:11px;line-height:1.35;color:#d1e5e8}.gw-key-shop-arrow{margin-left:auto;font-size:22px;color:#ffe5a1}
-</style></html>
+</style><style id="gw-chat-delete-style">.gw-chat-delete{display:block;margin:5px 0 0 auto;padding:5px 10px;border:1px solid #b96b75;border-radius:9px;background:#532c39;color:#ffe5e7;font-size:11px;font-weight:700}.gw-chat-msg{position:relative}</style></html>
 
 <style id="gw-no-pixel-rendering">
 /* Enforce smooth vector rendering across every game asset */
