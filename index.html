@@ -1187,11 +1187,7 @@ button{border-radius:10px!important;box-shadow:none!important}
       <button id="dailyCaseButton" class="primary case-daily-button" type="button" onclick="claimDailyCase()">Забрать</button>
     </div>
     <div class="muted" style="margin-top:8px">Обновляется каждый день по UTC.</div>
-    <div class="gw-luck-panel"><div class="gw-luck-heading">🍀 Кейс удачи</div><div class="gw-luck-copy">Поставь ключи и ресурсы, чтобы увеличить награды из кейсов на 10 минут.</div><div class="gw-luck-options">
-    <button class="gw-luck-option" onclick="activateLuck(2)"><b>×2</b><span>4 ключа</span><small>20 дерева · 10 камня</small></button>
-    <button class="gw-luck-option" onclick="activateLuck(4)"><b>×4</b><span>8 ключей</span><small>40 дерева · 20 камня · 5 железа</small></button>
-    <button class="gw-luck-option" onclick="activateLuck(6)"><b>×6</b><span>12 ключей</span><small>60 дерева · 30 камня · 10 железа</small></button></div><div id="gwLuckStatus" class="gw-luck-status">Сейчас удача ×1</div></div>
-    <div class="case-shelf-divider"></div>
+
     <button class="case-shelf-trigger" type="button" onclick="openCaseShelf()">
       <span class="case-shelf-trigger-icon">📦</span>
       <span class="case-shelf-trigger-copy">
@@ -1346,7 +1342,8 @@ const caseInfo = {
   miner:{name:"⛏️ Шахтёрский кейс",desc:"Материалы и ресурсы"},
   royal:{name:"👑 Королевский кейс",desc:"Особые награды"},
   imperial:{name:"🏛️ Имперский кейс",desc:"Редкие награды"},
-  winter:{name:"❄️ Зимний кейс",desc:"Сезонные награды"}
+  winter:{name:"❄️ Зимний кейс",desc:"Сезонные награды"},
+  luck:{name:"🍀 Кейс удачи",desc:"Особый набор ресурсов и ценных наград"}
 };
 
 const frameInfo = [
@@ -1430,7 +1427,6 @@ async function refresh() {
 
   referralLink = referral.link || "";
   render();
-  renderLuckStatus();
 }
 
 async function act(action,data={}) {
@@ -1761,16 +1757,6 @@ function caseArtwork(id) {
   </svg>`;
 }
 
-async function activateLuck(multiplier){
- const costs={2:"4 ключа · 20 дерева · 10 камня",4:"8 ключей · 40 дерева · 20 камня · 5 железа",6:"12 ключей · 60 дерева · 30 камня · 10 железа"};
- if(!confirm("Активировать удачу ×"+multiplier+" на 10 минут? Списать: "+costs[multiplier]))return;
- await act("luck",{multiplier});
-}
-function renderLuckStatus(){
- const el=document.getElementById("gwLuckStatus");if(!el)return;
- const left=Math.max(0,Number(player.luck_until||0)-Date.now());
- el.textContent=left>0?"✨ Активна удача ×"+(player.luck||1)+" · ещё "+Math.ceil(left/60000)+" мин.":"Сейчас удача ×1";
-}
 function openCaseShelf() {
   renderCases(player.cases || {});
   document.getElementById("caseShelfModal").classList.add("show");
@@ -1792,7 +1778,7 @@ function renderCases(cases) {
       <div class="case-shelf-name">${info.name}</div>
       <div class="case-shelf-desc">${info.desc}</div>
       <div class="case-shelf-count">В наличии: ×${count}</div>
-      <div class="case-key-cost">🔑 Для открытия: ${({normal:1,miner:2,royal:4,imperial:6,winter:3})[id] || 1} ключа</div>
+      <div class="case-key-cost">🔑 Для открытия: ${({normal:1,miner:2,royal:4,imperial:6,winter:3,luck:3})[id] || 1} ключа</div>
       <button class="secondary" ${count<=0?"disabled":""}>Открыть</button>
     `;
     item.querySelector("button").addEventListener("click",()=>{
