@@ -833,7 +833,7 @@ async function openCaseAnimated(type, info, actionName = "open_case") {
       cards[23]={icon:result.reward_icon || (result.frame ? "🖼️" : "🎁"),label:result.reward_name || (result.frame ? frameLabel(result.frame) : "Награда")};
       track.innerHTML=cards.map(card=>'<div class="roulette-card"><b>'+escapeHtml(card.icon)+'</b><small>'+escapeHtml(card.label)+'</small></div>').join("");
       roulette.classList.add("show"); track.style.transition="none"; track.style.transform="translateX(0)"; void track.offsetWidth;
-      const offset=23*79-(roulette.clientWidth/2-36);
+      const offset=12+23*79+36-roulette.clientWidth/2;
       track.style.transition="transform 5.2s cubic-bezier(.08,.72,.08,1)"; track.style.transform="translateX(-"+offset+"px)";
       status.textContent="Рулетка наград...";
       if (!caseSkipRequested) await waitCase(5300);
@@ -947,11 +947,8 @@ function render() {
 }
 
 function baseName(level) {
-  if(level>=30)return "🏯 Цитадель";
-  if(level>=20)return "🏰 Замок";
-  if(level>=10)return "🛡️ Крепость";
-  if(level>=5)return "🏘️ Поселение";
-  return "⛺ Лагерь";
+  const stages=["Снежное поселение","Зимняя деревня","Зимний городок","Зимний город","Зимняя провинция","Зимняя губерния","Северное княжество","Зимнее королевство","Северное царство","Зимняя империя"];
+  return stages[Math.min(9,Math.max(0,Math.floor((Number(level||1)-1)/5)))];
 }
 
 function gather(resource) {
