@@ -1780,8 +1780,7 @@ async function startGame() {
   document.querySelectorAll(".roulette-card b").forEach(el=>replace(el,keyFor(el.textContent)));
  }
  apply();
- const observer=new MutationObserver(()=>apply());
- observer.observe(document.body,{childList:true,subtree:true,characterData:true});
+  /* MutationObserver disabled to prevent Telegram WebView startup freezes. */
 })();
 
 startGame();
