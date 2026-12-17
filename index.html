@@ -388,7 +388,7 @@ async function api(action,data={}) {
   }
 
   if (!response.ok || json.ok === false || json.error) {
-    throw new Error(json.error || "Ошибка сервера: "+response.status);
+    throw new Error((json.error || "Ошибка сервера: "+response.status) + (json.diagnostic ? " ["+json.diagnostic+"]" : ""));
   }
 
   return json;
