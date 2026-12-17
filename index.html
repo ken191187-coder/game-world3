@@ -900,7 +900,8 @@ function render() {
   syncAvatar("homeAvatar","homeAvatarFallback","homeAvatarFrame");
   syncAvatar("profileAvatar","profileAvatarFallback","profileAvatarFrame");
   const titles=["Новичок Севера","Следопыт","Хранитель поселения","Мастер Севера","Повелитель снегов"];
-  document.getElementById("playerTitle").textContent="❄️ "+titles[Math.min(4,Math.floor((level-1)/10))];
+  const titleEl=document.getElementById("playerTitle");
+  if(titleEl) titleEl.textContent="❄️ "+titles[Math.min(4,Math.floor((level-1)/10))];
   document.getElementById("playerName").textContent=name;
   document.getElementById("profileName").textContent=name;
   document.getElementById("profileLevel").textContent=level;
