@@ -180,6 +180,10 @@ header{
   font-size:13px;
 }
 .empty{color:var(--muted);text-align:center;padding:18px;font-size:13px}
+.base-cost-title{font-size:12px;color:#dce5f4;font-weight:800;margin-bottom:8px}
+.base-cost-row{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:7px 9px;margin:5px 0;border-radius:9px;background:#111b2b;font-size:12px}
+.cost-enough{color:#79dba0}
+.cost-missing{color:#ff9b91}
 
 .case-shelf-modal{display:none;position:fixed;inset:0;z-index:110;background:#080e18eF;align-items:center;justify-content:center;padding:16px}
 .case-shelf-modal.show{display:flex;animation:caseFade .2s ease both}
@@ -737,7 +741,24 @@ function render() {
   document.getElementById("baseName").textContent=baseName(baseLevel);
   document.getElementById("baseLevel").textContent="Уровень базы: "+baseLevel;
   document.getElementById("profileBase").textContent=baseLevel;
-  document.getElementById("baseCost").textContent="Собирай дерево, камень и железо, чтобы улучшать базу.";
+  const nextBaseCost = {
+    wood: 50 + baseLevel * 20,
+    stone: 40 + baseLevel * 18,
+    iron: 15 + baseLevel * 8
+  };
+  const resourceLabels = {
+    wood: {icon:"🪵",name:"Дерево"},
+    stone: {icon:"🪨",name:"Камень"},
+    iron: {icon:"⛓️",name:"Железо"}
+  };
+  const costLines = Object.entries(nextBaseCost).map(([key,amount]) => {
+    const have = Number(r[key] || 0);
+    const enough = have >= amount;
+    const label = resourceLabels[key];
+    return `<div class="base-cost-row"><span>${label.icon} ${label.name}</span><strong class="${enough ? "cost-enough" : "cost-missing"}">${num(have)} / ${num(amount)}${enough ? " ✓" : " · не хватает " + num(amount-have)}</strong></div>`;
+  }).join("");
+  document.getElementById("baseCost").innerHTML =
+    `<div class="base-cost-title">Для улучшения до уровня ${baseLevel + 1} нужно:</div>${costLines}`;
 
   renderBuildings(b);
   renderCases(c);
