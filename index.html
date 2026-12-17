@@ -1347,7 +1347,6 @@ const caseInfo = {
 };
 
 const frameInfo = [
-  {id:"snow_basic",name:"❄️ Стартовая рамка",unlock:"Открыта",style:"snow_basic",rarity:"Обычная",ornaments:["❄️","✦","❄️","✧"]},
   {id:"frost",name:"🧊 Ледяная рамка",unlock:"Уровень игрока 30",style:"frost",rarity:"Редкая",ornaments:["🧊","❄️","💎","❄️"]},
   {id:"aurora",name:"🌌 Северное сияние",unlock:"Откроется на этапе 3",style:"aurora",rarity:"Эпическая",ornaments:["🌟","✧","🌙","✧"]},
   {id:"emperor",name:"👑 Королевская рамка",unlock:"Откроется на этапе 5",style:"emperor",rarity:"Императорская",ornaments:["👑","💠","⚜️","💠"]},
@@ -1792,10 +1791,10 @@ function renderFrames() {
   const box=document.getElementById("frames");
   if (!box) return;
   box.innerHTML="";
-  const owned=Array.isArray(player.frames) ? player.frames : ["snow_basic"];
-  const selected=player.selected_frame || "snow_basic";
-  const selectedInfo=frameInfo.find(x=>x.id===selected) || frameInfo[0];
-  const selectedStyle=selectedInfo.style || "snow_basic";
+  const owned=Array.isArray(player.frames) ? player.frames.filter(id=>frameInfo.some(frame=>frame.id===id)) : [];
+  const selected=owned.includes(player.selected_frame) ? player.selected_frame : "";
+  const selectedInfo=frameInfo.find(x=>x.id===selected);
+  const selectedStyle=selectedInfo?.style || "no-frame";
 
   ["profileAvatarFrame","homeAvatarFrame"].forEach(id=>{
     const avatarFrame=document.getElementById(id);
@@ -1815,7 +1814,7 @@ function renderFrames() {
     preview.setAttribute("aria-label",frame.name);
     const portrait=document.createElement("span");
     portrait.className="frame-art-portrait";
-    portrait.textContent=frame.id==="snow_basic" ? "✦" : frame.id==="frost" ? "❄" : frame.id==="aurora" ? "✧" : frame.id==="emperor" ? "♛" : frame.id==="snow_forest" ? "🌲" : frame.id==="ice_wolf" ? "🐺" : frame.id==="northern_lights" ? "✧" : frame.id==="frost_guardian" ? "🛡" : frame.id==="ice_crown" ? "♛" : "❄";
+    portrait.textContent=frame.id==="frost" ? "❄" : frame.id==="aurora" ? "✧" : frame.id==="emperor" ? "♛" : frame.id==="snow_forest" ? "🌲" : frame.id==="ice_wolf" ? "🐺" : frame.id==="northern_lights" ? "✧" : frame.id==="frost_guardian" ? "🛡" : frame.id==="ice_crown" ? "♛" : "❄";
     preview.appendChild(portrait);
     (frame.ornaments || []).forEach((symbol,index)=>{
       const ornament=document.createElement("span");
@@ -1961,6 +1960,52 @@ button:disabled{opacity:.45!important}
 .luck-bet-risk{font-size:11px;line-height:1.4;color:#f0d8b1;background:#081e30aa;border:1px solid #8b7956;border-radius:11px;padding:9px;margin-bottom:10px}
 .luck-case-card{border-color:#c59b55!important;background:linear-gradient(145deg,#315d51,#15374a 55%,#5b3d47)!important}
 @media(max-width:380px){.luck-bet-option{padding:7px 3px}.luck-bet-option small,.luck-bet-option em{font-size:8px}}
+</style>
+<style id="gw-frame-rarity-overhaul">
+/* Distinct ornamental frames: rarity is expressed through silhouette, layers and animation */
+.avatar-frame.no-frame{padding:0!important;background:transparent!important;border:0!important;box-shadow:none!important}
+.avatar-frame.no-frame:before,.avatar-frame.no-frame:after{display:none!important}
+.avatar-frame.no-frame img,.avatar-frame.no-frame .avatar-inner{border:2px solid #8da7b7!important;border-radius:50%!important}
+.avatar-frame.snow_forest,.frame-snow_forest{--frame-a:#d9f5df;--frame-b:#397b56;--frame-glow:#79d69c}
+.avatar-frame.frost,.frame-frost{--frame-a:#effcff;--frame-b:#48a5d6;--frame-glow:#80e1ff}
+.avatar-frame.aurora,.frame-aurora,.frame-northern_lights{--frame-a:#8bffe2;--frame-b:#6655c9;--frame-glow:#65f1d8}
+.avatar-frame.ice_wolf,.frame-ice_wolf{--frame-a:#e9f8ff;--frame-b:#587da8;--frame-glow:#9edcff}
+.avatar-frame.frost_guardian,.frame-frost_guardian{--frame-a:#f5ffff;--frame-b:#527e9c;--frame-glow:#b4edff}
+.avatar-frame.emperor,.frame-emperor,.frame-ice_crown{--frame-a:#fff2bd;--frame-b:#a36b20;--frame-glow:#ffd76b}
+.avatar-frame.snow_emperor,.frame-snow_emperor{--frame-a:#fff3c4;--frame-b:#8c5b21;--frame-glow:#ffe49a}
+.avatar-frame.snow_forest,.avatar-frame.frost,.avatar-frame.aurora,.avatar-frame.ice_wolf,.avatar-frame.frost_guardian,.avatar-frame.emperor,.avatar-frame.ice_crown,.avatar-frame.snow_emperor{
+ position:relative!important;isolation:isolate!important;overflow:visible!important;border-radius:50%!important;
+ padding:7px!important;
+ background:conic-gradient(from 0deg,var(--frame-a),var(--frame-b),var(--frame-a),var(--frame-b),var(--frame-a))!important;
+ box-shadow:0 0 0 2px color-mix(in srgb,var(--frame-glow) 45%,transparent),0 0 18px var(--frame-glow)!important;
+}
+.avatar-frame.snow_forest:before,.avatar-frame.frost:before,.avatar-frame.aurora:before,.avatar-frame.ice_wolf:before,.avatar-frame.frost_guardian:before,.avatar-frame.emperor:before,.avatar-frame.ice_crown:before,.avatar-frame.snow_emperor:before{
+ content:"";position:absolute;inset:2px;border:2px solid color-mix(in srgb,var(--frame-a) 80%,white);border-radius:50%;pointer-events:none;z-index:2
+}
+.avatar-frame.snow_forest:after,.avatar-frame.frost:after,.avatar-frame.aurora:after,.avatar-frame.ice_wolf:after,.avatar-frame.frost_guardian:after,.avatar-frame.emperor:after,.avatar-frame.ice_crown:after,.avatar-frame.snow_emperor:after{
+ content:"";position:absolute;inset:-5px;border-radius:50%;pointer-events:none;z-index:3
+}
+.avatar-frame.snow_forest:after{background:radial-gradient(circle at 50% -2%,#effff4 0 4px,transparent 5px),radial-gradient(circle at 100% 50%,#effff4 0 3px,transparent 4px),radial-gradient(circle at 50% 102%,#effff4 0 4px,transparent 5px),radial-gradient(circle at 0 50%,#effff4 0 3px,transparent 4px)}
+.avatar-frame.frost:after{inset:-3px;border:2px dashed #d9f7ff;box-shadow:0 0 10px #9ceaff}
+.avatar-frame.aurora:after{inset:-5px;border:2px dotted #a5ffe9;box-shadow:0 0 14px #65f1d8;animation:frameAurora 5s linear infinite}
+.avatar-frame.ice_wolf:after{inset:-5px;border:3px double #bde8ff;clip-path:polygon(50% 0,62% 9%,78% 3%,84% 20%,100% 29%,91% 50%,100% 71%,82% 81%,78% 98%,58% 91%,43% 100%,30% 86%,10% 88%,13% 66%,0 50%,13% 33%,8% 13%,31% 17%)}
+.avatar-frame.frost_guardian:after{inset:-6px;border:3px solid #c9f5ff;clip-path:polygon(50% 0,65% 12%,88% 8%,91% 32%,100% 50%,91% 68%,88% 92%,65% 88%,50% 100%,35% 88%,12% 92%,9% 68%,0 50%,9% 32%,12% 8%,35% 12%);filter:drop-shadow(0 0 5px #9deaff)}
+.avatar-frame.emperor:after,.avatar-frame.ice_crown:after{inset:-8px;border:3px solid #ffe6a0;clip-path:polygon(0 25%,18% 30%,24% 5%,39% 24%,50% 0,61% 24%,76% 5%,82% 30%,100% 25%,94% 75%,6% 75%);filter:drop-shadow(0 0 6px #f5c55d)}
+.avatar-frame.snow_emperor:after{inset:-9px;border:4px double #ffe8a4;clip-path:polygon(50% 0,60% 14%,76% 3%,80% 22%,99% 25%,88% 43%,100% 58%,81% 68%,83% 91%,61% 84%,50% 100%,39% 84%,17% 91%,19% 68%,0 58%,12% 43%,1% 25%,20% 22%,24% 3%,40% 14%);filter:drop-shadow(0 0 8px #ffd76b)}
+.avatar-frame.snow_forest img,.avatar-frame.snow_forest .avatar-inner,.avatar-frame.frost img,.avatar-frame.frost .avatar-inner,.avatar-frame.aurora img,.avatar-frame.aurora .avatar-inner,.avatar-frame.ice_wolf img,.avatar-frame.ice_wolf .avatar-inner,.avatar-frame.frost_guardian img,.avatar-frame.frost_guardian .avatar-inner,.avatar-frame.emperor img,.avatar-frame.emperor .avatar-inner,.avatar-frame.ice_crown img,.avatar-frame.ice_crown .avatar-inner,.avatar-frame.snow_emperor img,.avatar-frame.snow_emperor .avatar-inner{position:relative;z-index:1;border-radius:50%!important;border:3px solid #f7fbff!important}
+.frame-art.frame-snow_forest{border-radius:50%;background:linear-gradient(145deg,#d9f5df,#397b56);box-shadow:0 0 0 3px #79d69c55,0 0 18px #79d69c66}
+.frame-art.frame-frost{border-radius:50%;background:repeating-conic-gradient(#effcff 0 10deg,#48a5d6 10deg 20deg);box-shadow:0 0 0 3px #80e1ff66,0 0 20px #80e1ff88}
+.frame-art.frame-aurora,.frame-art.frame-northern_lights{border-radius:50%;background:conic-gradient(#65f1d8,#6655c9,#d38cff,#65f1d8);box-shadow:0 0 0 4px #65f1d866,0 0 24px #65f1d8aa;animation:frameAurora 7s linear infinite}
+.frame-art.frame-ice_wolf{border-radius:36% 64% 42% 58%;background:linear-gradient(145deg,#e9f8ff,#587da8);box-shadow:0 0 0 4px #9edcff77,0 0 20px #9edcff99}
+.frame-art.frame-frost_guardian{border-radius:28%;background:linear-gradient(145deg,#f5ffff,#527e9c);box-shadow:0 0 0 4px #b4edff77,0 0 20px #b4edff99}
+.frame-art.frame-ice_crown,.frame-art.frame-emperor{border-radius:24% 24% 48% 48%;background:linear-gradient(145deg,#fff2bd,#a36b20);box-shadow:0 0 0 4px #ffd76b88,0 0 22px #ffd76baa}
+.frame-art.frame-snow_emperor{border-radius:22%;background:linear-gradient(145deg,#fff3c4,#8c5b21);box-shadow:0 0 0 5px #ffe49a99,0 0 28px #ffe49acc}
+.frame-art.frame-ice_wolf:before,.frame-art.frame-frost_guardian:before,.frame-art.frame-ice_crown:before,.frame-art.frame-snow_emperor:before{content:"";position:absolute;inset:-5px;border:3px double var(--frame-a,#fff);border-radius:inherit;pointer-events:none}
+.frame-art.frame-emperor .frame-art-portrait,.frame-art.frame-ice_crown .frame-art-portrait,.frame-art.frame-snow_emperor .frame-art-portrait{border:4px double #ffe9a5}
+.frame-card.is-locked .frame-art{filter:grayscale(.6) brightness(.7);opacity:.7}
+@keyframes frameAurora{to{filter:hue-rotate(360deg)}}
+.gw-player-card .avatar-frame,.profile-hero .avatar-frame,.base-player .avatar-frame{border-radius:50%!important}
+.gw-player-card .avatar-frame img,.gw-player-card .avatar-frame .avatar-inner,.profile-hero .avatar-frame img,.profile-hero .avatar-frame .avatar-inner,.base-player .avatar-frame img,.base-player .avatar-frame .avatar-inner{border-radius:50%!important}
 </style>
 </body>
 </html>
