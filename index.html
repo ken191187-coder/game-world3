@@ -594,6 +594,21 @@ button:active{transform:scale(.98)}
   .stat{padding:12px 6px}
 }
 
+
+/* Pixel-art assets: меняем сами игровые элементы, а не только палитру */
+.base-art{position:relative;overflow:hidden;background:#18263a}
+.base-art .pixel-scene{position:absolute;inset:0;width:100%;height:100%;display:block;image-rendering:pixelated}
+.base-art-caption{position:absolute;z-index:2;left:0;right:0;bottom:0}
+.stat{position:relative;overflow:hidden}
+.stat-icon{width:48px;height:43px;margin:0 auto 7px;display:grid;place-items:center;border:1px solid #625321;background:linear-gradient(145deg,#28291f,#171a1e);border-radius:11px;filter:none}
+.stat-icon{font-family:monospace;text-shadow:2px 2px 0 #0008}
+.stat-value{font-family:ui-monospace,monospace;letter-spacing:-.7px}
+.panel-title{display:flex;align-items:center;gap:8px}
+.action{min-height:94px;box-shadow:inset 0 0 0 1px #ffffff08,0 5px 0 #090b10}
+.primary{box-shadow:inset 0 -3px 0 #9c7600,0 5px 0 #080a0e}
+.secondary{box-shadow:inset 0 -2px 0 #0b0d12}
+.tab.active{border-top:2px solid #ffd21f}
+
 </style>
 </head>
 <body>
@@ -638,8 +653,39 @@ button:active{transform:scale(.98)}
 <section id="home" class="page active">
   <div class="panel base-command">
     <div class="base-art">
-      <div class="base-art-snow">❄</div><div class="base-art-mountain">🏔️</div>
-      <div class="base-art-building">🏰</div><div class="base-art-pines">🌲 🌲 🌲</div>
+      <svg class="pixel-scene" viewBox="0 0 640 300" role="img" aria-label="Пиксельное снежное поселение" shape-rendering="crispEdges">
+        <defs>
+          <linearGradient id="pixelSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#293b55"/><stop offset="1" stop-color="#111923"/></linearGradient>
+        </defs>
+        <rect width="640" height="300" fill="url(#pixelSky)"/>
+        <path d="M0 238L90 130 140 178 215 78 310 210 390 120 490 220 550 150 640 238V300H0Z" fill="#334d68"/>
+        <path d="M90 130l24 28 25-8 16 28-35-9-30 20-25-10zM215 78l30 40 25-4 40 96-51-39-29 12-36-39zM390 120l26 28 28-3 46 75-62-35-30 12-35-39z" fill="#d9e8ef"/>
+        <path d="M0 245H640V300H0Z" fill="#c6dce5"/>
+        <path d="M0 263H640V300H0Z" fill="#7898a4"/>
+        <g fill="#173d39"><path d="M50 246l22-48 22 48zM76 250l18-39 18 39zM535 247l24-54 24 54zM570 252l19-43 19 43z"/></g>
+        <g fill="#2c6856"><path d="M62 233h20v7H62zM543 231h25v7h-25z"/></g>
+        <g transform="translate(245 82)">
+          <rect x="38" y="94" width="170" height="112" fill="#b9c3c9"/>
+          <rect x="55" y="70" width="44" height="136" fill="#d6dce0"/>
+          <rect x="147" y="70" width="44" height="136" fill="#d6dce0"/>
+          <rect x="88" y="30" width="72" height="176" fill="#e1e4e5"/>
+          <path d="M78 70L109 20H139L171 70Z" fill="#b94832"/>
+          <path d="M48 98L77 50 106 98Z" fill="#b94832"/>
+          <path d="M139 98L169 50 198 98Z" fill="#b94832"/>
+          <rect x="110" y="103" width="29" height="103" fill="#594b48"/>
+          <path d="M110 139q14-34 29 0v67h-29z" fill="#785e56"/>
+          <rect x="120" y="145" width="8" height="61" fill="#b9a59a"/>
+          <rect x="105" y="88" width="39" height="8" fill="#8d999f"/>
+          <rect x="66" y="116" width="14" height="18" fill="#455360"/>
+          <rect x="164" y="116" width="14" height="18" fill="#455360"/>
+          <rect x="122" y="48" width="15" height="24" fill="#455360"/>
+          <path d="M47 48V12h5v36zM193 48V12h5v36z" fill="#9b4033"/>
+          <path d="M52 13h26l-8 13H52zM198 13h25l-8 13h-17z" fill="#e24f42"/>
+          <rect x="40" y="194" width="166" height="12" fill="#8e9ba1"/>
+        </g>
+        <g fill="#f3fbff"><rect x="30" y="40" width="7" height="22"/><rect x="22" y="48" width="23" height="7"/><rect x="575" y="65" width="7" height="22"/><rect x="567" y="73" width="23" height="7"/><rect x="500" y="35" width="5" height="16"/><rect x="494" y="41" width="17" height="5"/></g>
+        <g fill="#ffffff" opacity=".8"><rect x="120" y="65" width="4" height="4"/><rect x="155" y="48" width="4" height="4"/><rect x="460" y="60" width="4" height="4"/><rect x="530" y="112" width="4" height="4"/></g>
+      </svg>
       <div class="base-art-caption"><span>ТВОЁ ПОСЕЛЕНИЕ</span><strong id="baseName">Снежное поселение</strong><small id="baseLevel">Уровень базы: 1</small></div>
     </div>
     <div class="base-player">
