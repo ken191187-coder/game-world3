@@ -333,6 +333,34 @@ button:disabled{opacity:.48;cursor:not-allowed}
 .case-shelf-divider{height:1px;background:var(--border);margin:13px 0}
 @media(max-width:360px){.case-daily-row{gap:7px}.case-daily-button{min-width:78px;padding:8px}}
 
+
+/* Профиль и коллекция рамок */
+.profile-showcase{background:linear-gradient(145deg,#07344a,#092b40 70%,#102b40);border-color:#1b6682}
+.profile-hero{display:flex;align-items:center;gap:15px;padding:4px 0 15px}
+.avatar-frame{width:112px;height:112px;flex:none;border-radius:50%;padding:6px;display:grid;place-items:center;position:relative;background:linear-gradient(145deg,#75edff,#1bb8e4 55%,#a8f5ff);box-shadow:0 0 0 3px #55dfff55,0 0 22px #35d7ff70}
+.avatar-inner,.avatar-frame img{width:100%;height:100%;border-radius:50%;object-fit:cover;background:#18364a;display:grid;place-items:center;color:#eafaff;font-size:34px;font-weight:900;border:3px solid #d5faff}
+.avatar-frame.frost{background:linear-gradient(145deg,#efffff,#63c9f0 45%,#d7f8ff);box-shadow:0 0 0 3px #a8edff55,0 0 24px #70dcff85}
+.avatar-frame.aurora{background:conic-gradient(#62e6dc,#75a9ff,#d38cff,#62e6dc);box-shadow:0 0 0 3px #9eeaff55,0 0 24px #6de8dc75}
+.avatar-frame.emperor{background:linear-gradient(145deg,#fff0a8,#d59a35 50%,#fff0b0);box-shadow:0 0 0 3px #f4d17b55,0 0 24px #e8bd6275}
+.profile-identity{min-width:0}
+.profile-player-name{font-size:21px;font-weight:900;overflow-wrap:anywhere}
+.profile-level-line{margin:5px 0;color:#d9e8f5;font-size:13px}
+.profile-level-line span{color:#ffd76b}
+.profile-hint{border-left:4px solid #f0cf69;border-radius:8px;background:#08263a;padding:12px 13px;color:#c8dce9;font-size:13px;line-height:1.45;margin:3px 0 12px}
+.profile-base-line{font-size:12px;color:#b8cbd9}
+.frame-row{display:flex;align-items:center;gap:11px;padding:12px 0;border-bottom:1px solid var(--border)}
+.frame-row:last-child{border-bottom:0}
+.frame-mini{width:46px;height:46px;flex:none;border-radius:50%;display:grid;place-items:center;font-size:23px;color:#eaffff;border:3px solid #64e4ff;box-shadow:0 0 12px #42cfff55}
+.frame-mini.frost{border-color:#c5f3ff;box-shadow:0 0 12px #7edfff66}
+.frame-mini.aurora{border-color:#7ee9dc;box-shadow:0 0 12px #7ee9dc66}
+.frame-mini.emperor{border-color:#f1ce71;box-shadow:0 0 12px #f1ce7166}
+.frame-mini.locked{filter:grayscale(.7);opacity:.48}
+.frame-copy{flex:1;min-width:0}
+.frame-name{font-size:14px;font-weight:800}
+.frame-unlock{font-size:11px;color:var(--muted);margin-top:4px}
+.frame-select{width:auto;min-width:88px;max-width:100px;flex:none;padding:9px 7px}
+@media(max-width:360px){.avatar-frame{width:94px;height:94px}.profile-player-name{font-size:18px}.frame-row{gap:8px}.frame-select{min-width:76px;font-size:10px}}
+
 </style>
 </head>
 <body>
@@ -467,16 +495,25 @@ button:disabled{opacity:.48;cursor:not-allowed}
 </section>
 
 <section id="profile" class="page">
-  <div class="panel">
-    <div class="panel-title">👤 Профиль</div>
-    <div class="list-row"><span>Имя</span><strong id="profileName">Игрок</strong></div>
-    <div class="list-row"><span>Уровень</span><strong id="profileLevel">1</strong></div>
-    <div class="list-row"><span>Опыт</span><strong id="profileXp">0</strong></div>
-    <div class="list-row"><span>Уровень базы</span><strong id="profileBase">1</strong></div>
+  <div class="panel profile-showcase">
+    <div class="panel-title">👤 Мой профиль</div>
+    <div class="profile-hero">
+      <div class="avatar-frame snow_basic" id="profileAvatarFrame">
+        <div class="avatar-inner" id="profileAvatarFallback">И</div>
+        <img id="profileAvatar" alt="Аватар игрока" hidden>
+      </div>
+      <div class="profile-identity">
+        <div id="profileName" class="profile-player-name">Игрок</div>
+        <div class="profile-level-line"><span>⭐</span> Уровень <strong id="profileLevel">1</strong></div>
+        <div class="muted"><span id="profileXp">0</span> XP</div>
+      </div>
+    </div>
+    <div class="profile-hint">Развивай базу, чтобы открывать новые рамки профиля.</div>
+    <div class="profile-base-line">🏰 Уровень базы: <strong id="profileBase">1</strong></div>
   </div>
 
   <div class="panel">
-    <div class="panel-title">🖼️ Рамка профиля</div>
+    <div class="panel-title">🖼️ Коллекция рамок</div>
     <div id="frames"></div>
   </div>
 
@@ -566,10 +603,10 @@ const caseInfo = {
 };
 
 const frameInfo = [
-  {id:"snow_basic",name:"❄️ Снежная"},
-  {id:"frost",name:"🧊 Мороз"},
-  {id:"aurora",name:"🌌 Северное сияние"},
-  {id:"emperor",name:"👑 Императорская"}
+  {id:"snow_basic",name:"❄️ Стартовая рамка",unlock:"Открыта",style:"snow_basic"},
+  {id:"frost",name:"🧊 Ледяная рамка",unlock:"Откроется на этапе 2",style:"frost"},
+  {id:"aurora",name:"🎄 Новогодняя рамка",unlock:"Откроется на этапе 3",style:"aurora"},
+  {id:"emperor",name:"👑 Королевская рамка",unlock:"Откроется на этапе 5",style:"emperor"}
 ];
 
 function toast(message) {
@@ -801,6 +838,13 @@ function render() {
   document.getElementById("profileName").textContent=name;
   document.getElementById("profileLevel").textContent=level;
   document.getElementById("profileXp").textContent=num(xp);
+  const avatar=document.getElementById("profileAvatar");
+  const fallback=document.getElementById("profileAvatarFallback");
+  const photo=tg?.initDataUnsafe?.user?.photo_url || "";
+  if (avatar && fallback) {
+    if (photo) { avatar.src=photo; avatar.hidden=false; fallback.hidden=true; }
+    else { avatar.hidden=true; fallback.hidden=false; fallback.textContent=(name.trim()[0] || "И").toUpperCase(); }
+  }
 
   const baseLevel = Number(player.base_upgrades || 0) + 1;
   document.getElementById("baseName").textContent=baseName(baseLevel);
@@ -968,26 +1012,38 @@ function renderCases(cases) {
 
 function renderFrames() {
   const box=document.getElementById("frames");
+  if (!box) return;
   box.innerHTML="";
-  const owned=player.frames || ["snow_basic"];
+  const owned=Array.isArray(player.frames) ? player.frames : ["snow_basic"];
   const selected=player.selected_frame || "snow_basic";
+  const avatarFrame=document.getElementById("profileAvatarFrame");
+  if (avatarFrame) {
+    avatarFrame.className="avatar-frame "+(frameInfo.find(x=>x.id===selected)?.style || "snow_basic");
+  }
 
   frameInfo.forEach(frame=>{
     const isOwned=owned.includes(frame.id);
+    const isSelected=selected===frame.id;
     const item=document.createElement("div");
-    item.className="item";
-    item.innerHTML=`
-      <div class="row">
-        <strong>${frame.name}</strong>
-        <span class="badge">${selected===frame.id?"Выбрана":isOwned?"Доступна":"Закрыта"}</span>
-      </div>
-      <button class="secondary" ${!isOwned || selected===frame.id?"disabled":""}>
-        ${selected===frame.id?"Используется":"Выбрать рамку"}
-      </button>
-    `;
-    item.querySelector("button").addEventListener("click",()=>{
-      if(isOwned) act("select_frame",{frame:frame.id});
-    });
+    item.className="frame-row";
+    const preview=document.createElement("div");
+    preview.className="frame-mini "+frame.style+(isOwned ? "" : " locked");
+    preview.textContent=frame.id==="snow_basic" ? "✦" : frame.id==="frost" ? "❄" : frame.id==="aurora" ? "✧" : "♛";
+    const copy=document.createElement("div");
+    copy.className="frame-copy";
+    const name=document.createElement("div");
+    name.className="frame-name";
+    name.textContent=frame.name;
+    const note=document.createElement("div");
+    note.className="frame-unlock";
+    note.textContent=isOwned ? (isSelected ? "Используется" : "Открыта") : frame.unlock;
+    const button=document.createElement("button");
+    button.className="secondary frame-select";
+    button.textContent=isSelected ? "Выбрана" : isOwned ? "Выбрать" : "Закрыта";
+    button.disabled=!isOwned || isSelected;
+    button.addEventListener("click",()=>{ if(isOwned) act("select_frame",{frame:frame.id}); });
+    copy.append(name,note);
+    item.append(preview,copy,button);
     box.appendChild(item);
   });
 }
