@@ -1092,10 +1092,19 @@ button{border-radius:10px!important;box-shadow:none!important}
 @media(max-width:390px){.gw-base-banner{height:205px!important}.gw-base-caption{max-width:72%!important;padding:8px 10px!important}.gw-resource-grid .stat{min-height:80px!important}}
 </style>
 <style id="gw-online-style">
-.gw-brand{display:flex;align-items:center;justify-content:center;gap:9px;flex-wrap:wrap}
-.gw-online{display:inline-flex;align-items:center;gap:5px;padding:4px 8px;border:1px solid #477e68;border-radius:20px;background:#0d302b;color:#d8f5e4;font:700 12px Arial,sans-serif;letter-spacing:0;vertical-align:middle}
+.gw-brand{display:flex;align-items:center;justify-content:center;gap:9px;flex-wrap:wrap;position:relative;min-height:66px}
+.gw-online{position:absolute;right:10px;top:2px;display:inline-flex;align-items:center;gap:5px;padding:4px 8px;border:1px solid #477e68;border-radius:20px;background:#0d302b;color:#d8f5e4;font:700 12px Arial,sans-serif;letter-spacing:0;vertical-align:middle;z-index:3}
 .gw-online i{display:block;width:7px;height:7px;border-radius:50%;background:#39df83;box-shadow:0 0 7px #39df83,0 0 13px #39df8380}
 .gw-online b{font-variant-numeric:tabular-nums}
+@media(max-width:420px){.gw-online{right:2px;top:-5px;padding:3px 7px;font-size:11px}.gw-brand .logo{font-size:clamp(28px,8vw,42px)}}
+</style>
+<style id="gw-top-place-style">
+.gw-top-player{display:flex!important;align-items:center!important;gap:10px!important;text-align:left!important}
+.gw-top-info{display:flex;flex:1;min-width:0;flex-direction:column;gap:4px}
+.gw-top-name{font-weight:800;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.gw-top-score{font-size:12px;color:#b9d5e3}
+.gw-top-place{flex:none;padding:6px 8px;border:1px solid #d6b65e;border-radius:10px;background:linear-gradient(145deg,#243f57,#162b43);color:#ffe09a;font-size:11px;white-space:nowrap;box-shadow:inset 0 1px #ffffff24}
+@media(max-width:380px){.gw-top-place{font-size:10px;padding:5px 6px}.gw-top-player{gap:7px!important}}
 </style>
 </head>
 <body>
@@ -1918,9 +1927,12 @@ async function loadTop(type="base") {
       const avatar=document.createElement("span");avatar.className="gw-top-avatar";
       if(item.avatar_url){const img=document.createElement("img");img.src=item.avatar_url;img.alt="";avatar.appendChild(img);}
       else avatar.textContent=(item.name||"❄").trim().charAt(0).toUpperCase()||"❄";
-      const name=document.createElement("span");name.className="gw-top-name";name.textContent=(item.place||index+1)+". "+(item.name||item.username||"Игрок");
-      const score=document.createElement("strong");score.textContent=type==="referrals"?(item.referrals_count??item.referrals??0)+" приглаш.":"База "+(item.base??item.base_level??1);
-      row.append(avatar,name,score);box.appendChild(row);
+      const info=document.createElement("span");info.className="gw-top-info";
+      const name=document.createElement("span");name.className="gw-top-name";name.textContent=item.name||item.username||"Игрок";
+      const score=document.createElement("small");score.className="gw-top-score";score.textContent=type==="referrals"?(item.referrals_count??item.referrals??0)+" приглаш.":"Уровень базы: "+(item.base_level??item.base??1);
+      info.append(name,score);
+      const place=document.createElement("strong");place.className="gw-top-place";place.textContent="МЕСТО #"+(item.place||index+1);
+      row.append(avatar,info,place);box.appendChild(row);
     });
   }catch(error){box.innerHTML='<div class="empty">'+escapeHtml(error.message)+'</div>';}
 }
