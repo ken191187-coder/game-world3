@@ -1046,7 +1046,9 @@ button{border-radius:12px!important}.primary{background:linear-gradient(180deg,#
 .gw-base-caption strong{font-size:clamp(16px,4vw,21px)!important;line-height:1.08!important;letter-spacing:0!important;max-width:100%!important}
 .gw-base-caption small{margin-top:3px!important;padding:5px 8px!important;font-size:11px!important}
 @media(max-width:390px){.gw-base-caption{left:12px!important;bottom:12px!important;width:54%!important;padding:10px 12px!important}.gw-base-caption strong{font-size:clamp(15px,3.9vw,19px)!important}}
-</style>
+body{position:relative}body:before{content:"";position:fixed;inset:-120px 0 0;z-index:0;pointer-events:none;opacity:.72;background-image:radial-gradient(3px 3px at 18px 34px,#fff 98%,transparent),radial-gradient(2px 2px at 92px 118px,#dff8ff 98%,transparent),radial-gradient(2.5px 2.5px at 166px 74px,#fff 98%,transparent),radial-gradient(2px 2px at 242px 168px,#fff 98%,transparent),radial-gradient(3px 3px at 318px 26px,#e7f8ff 98%,transparent),radial-gradient(2px 2px at 382px 142px,#fff 98%,transparent);background-size:420px 220px;animation:gwSnowFall 13s linear infinite}body:after{content:"✦ 🟡────🔴────🟡────🔴────🟡────🔴────🟡 ✦";position:fixed;z-index:40;pointer-events:none;top:var(--tg-safe-area-inset-top,0px);left:0;right:0;text-align:center;white-space:nowrap;overflow:hidden;height:25px;line-height:25px;font-size:12px;letter-spacing:2px;color:#ffe6a0;text-shadow:0 0 8px #ffd76a,0 0 14px #ff8aab;animation:gwLightsGlow 2.4s ease-in-out infinite alternate}@keyframes gwSnowFall{0%{transform:translateY(-60px)}100%{transform:translateY(260px)}}@keyframes gwLightsGlow{0%{filter:brightness(.8);opacity:.82}100%{filter:brightness(1.35);opacity:1}}body>*{position:relative;z-index:1}
+.gw-luck-panel{margin:16px 0 6px;padding:15px;border:1px solid #9b7b9c;border-radius:20px;background:linear-gradient(145deg,#233b45,#30213f 70%,#472b48)}.gw-luck-heading{font-size:17px;font-weight:900;color:#ffe4a3}.gw-luck-copy{font-size:12px;color:#e1d9e8;line-height:1.45;margin:7px 0 12px}.gw-luck-options{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}.gw-luck-option{min-width:0;padding:10px 5px;border-radius:14px;border:1px solid #a88aab;background:linear-gradient(160deg,#3c3154,#1b2940);color:#fff;display:flex;flex-direction:column;gap:5px;align-items:center}.gw-luck-option b{font-size:23px;color:#ffe19a}.gw-luck-option span{font-size:10px;font-weight:800;color:#ffdaaa}.gw-luck-option small{font-size:9px;color:#d5d5e4;line-height:1.35}.gw-luck-status{margin-top:10px;padding:8px 10px;border-radius:11px;background:#101a2c;color:#c8f4ff;font-size:12px;text-align:center}.case-key-cost{font-size:12px;color:#ffdf9c;font-weight:800;margin:7px 0 10px}
+.frame-snow_forest{border-color:#a9e6c7!important;background:radial-gradient(circle,#8ac6a2,#173c3b 72%)!important;box-shadow:0 0 18px #8fe0b766!important}.frame-snow_forest:after{content:"🌲 ❄ 🌲"!important;color:#e2ffed!important}.frame-ice_wolf{border-color:#c3edff!important;background:radial-gradient(circle,#a1d8ee,#1d3c62 72%)!important;box-shadow:0 0 20px #8de6ff88!important}.frame-ice_wolf:after{content:"🐾 ❄ 🐾"!important;color:#f2fcff!important}.frame-frost_guardian{border-color:#d5efff!important;background:radial-gradient(circle,#779ebc,#263d59 72%)!important;box-shadow:0 0 20px #a4dcff88!important}.frame-frost_guardian:after{content:"🛡 ❄ ⚔"!important;color:#e5f7ff!important}.frame-ice_crown{border-color:#ffe6a3!important;background:radial-gradient(circle,#a57b43,#34213d 72%)!important;box-shadow:0 0 22px #ffd76d99!important}.frame-ice_crown:after{content:"♛ ✦ ♛"!important;color:#fff0bd!important}.frame-snow_emperor{border-color:#fff0c1!important;background:linear-gradient(145deg,#765b9a,#2c2850 55%,#18304b)!important;box-shadow:0 0 22px #d9b9ff99!important}.frame-snow_emperor:after{content:"👑 ❄ 👑"!important;color:#fff0c1!important}.frame-northern_lights{border-color:#c5a5ff!important;background:linear-gradient(145deg,#1d4867,#4d3678 52%,#102b46)!important}.frame-northern_lights:after{content:"✧ 🌌 ✧"!important;color:#c5f8ff!important}.frame-aurora:after{content:"🌌 ✦ 🌌"!important}.frame-frost:after{content:"❄ 🧊 ❄"!important}.frame-emperor:after{content:"👑 ⚜ 👑"!important}</style>
 
 <style id="gw-calm-classic-theme">
 /* Calm classic Game World theme: clean, restrained and easy on the eyes */
@@ -1185,6 +1187,10 @@ button{border-radius:10px!important;box-shadow:none!important}
       <button id="dailyCaseButton" class="primary case-daily-button" type="button" onclick="claimDailyCase()">Забрать</button>
     </div>
     <div class="muted" style="margin-top:8px">Обновляется каждый день по UTC.</div>
+    <div class="gw-luck-panel"><div class="gw-luck-heading">🍀 Кейс удачи</div><div class="gw-luck-copy">Поставь ключи и ресурсы, чтобы увеличить награды из кейсов на 10 минут.</div><div class="gw-luck-options">
+    <button class="gw-luck-option" onclick="activateLuck(2)"><b>×2</b><span>4 ключа</span><small>20 дерева · 10 камня</small></button>
+    <button class="gw-luck-option" onclick="activateLuck(4)"><b>×4</b><span>8 ключей</span><small>40 дерева · 20 камня · 5 железа</small></button>
+    <button class="gw-luck-option" onclick="activateLuck(6)"><b>×6</b><span>12 ключей</span><small>60 дерева · 30 камня · 10 железа</small></button></div><div id="gwLuckStatus" class="gw-luck-status">Сейчас удача ×1</div></div>
     <div class="case-shelf-divider"></div>
     <button class="case-shelf-trigger" type="button" onclick="openCaseShelf()">
       <span class="case-shelf-trigger-icon">📦</span>
@@ -1345,15 +1351,15 @@ const caseInfo = {
 
 const frameInfo = [
   {id:"snow_basic",name:"❄️ Стартовая рамка",unlock:"Открыта",style:"snow_basic",rarity:"Обычная",ornaments:["❄️","✦","❄️","✧"]},
-  {id:"frost",name:"🧊 Ледяная рамка",unlock:"Откроется на этапе 2",style:"frost",rarity:"Редкая",ornaments:["🧊","❄️","💎","❄️"]},
+  {id:"frost",name:"🧊 Ледяная рамка",unlock:"Уровень игрока 30",style:"frost",rarity:"Редкая",ornaments:["🧊","❄️","💎","❄️"]},
   {id:"aurora",name:"🌌 Северное сияние",unlock:"Откроется на этапе 3",style:"aurora",rarity:"Эпическая",ornaments:["🌟","✧","🌙","✧"]},
   {id:"emperor",name:"👑 Королевская рамка",unlock:"Откроется на этапе 5",style:"emperor",rarity:"Императорская",ornaments:["👑","💠","⚜️","💠"]},
-  {id:"snow_forest",name:"🌲 Зимний лес",unlock:"Сезонная коллекция",style:"frost",rarity:"Обычная",ornaments:["🌲","❄️","🌲","🪵"]},
-  {id:"ice_wolf",name:"🐺 Ледяной волк",unlock:"Шахтёрский кейс",style:"aurora",rarity:"Редкая",ornaments:["🐾","❄️","🐺","🐾"]},
+  {id:"snow_forest",name:"🌲 Зимний лес",unlock:"Уровень игрока 20",style:"snow_forest",rarity:"Обычная",ornaments:["🌲","❄️","🌲","🪵"]},
+  {id:"ice_wolf",name:"🐺 Ледяной волк",unlock:"Королевский кейс",style:"ice_wolf",rarity:"Эпическая",ornaments:["🐾","❄️","🐺","🐾"]},
   {id:"northern_lights",name:"✨ Полярное сияние",unlock:"Зимний кейс",style:"aurora",rarity:"Эпическая",ornaments:["🌠","✦","🌌","✧"]},
-  {id:"frost_guardian",name:"🛡️ Страж мороза",unlock:"Сезонное достижение",style:"frost",rarity:"Эпическая",ornaments:["🛡️","❄️","⚔️","❄️"]},
-  {id:"ice_crown",name:"👑 Ледяная корона",unlock:"Императорский кейс",style:"emperor",rarity:"Императорская",ornaments:["♛","💎","❄️","💎"]},
-  {id:"snow_emperor",name:"🏔️ Снежный император",unlock:"Особое событие",style:"emperor",rarity:"Императорская",ornaments:["🏔️","👑","❄️","👑"]}
+  {id:"frost_guardian",name:"🛡️ Страж мороза",unlock:"Имперский или зимний кейс",style:"frost_guardian",rarity:"Эпическая",ornaments:["🛡️","❄️","⚔️","❄️"]},
+  {id:"ice_crown",name:"👑 Ледяная корона",unlock:"Имперский кейс",style:"ice_crown",rarity:"Императорская",ornaments:["♛","💎","❄️","💎"]},
+  {id:"snow_emperor",name:"🏔️ Снежный император",unlock:"Имперский кейс",style:"snow_emperor",rarity:"Императорская",ornaments:["🏔️","👑","❄️","👑"]}
 ];
 
 function toast(message) {
@@ -1424,6 +1430,7 @@ async function refresh() {
 
   referralLink = referral.link || "";
   render();
+  renderLuckStatus();
 }
 
 async function act(action,data={}) {
@@ -1754,6 +1761,16 @@ function caseArtwork(id) {
   </svg>`;
 }
 
+async function activateLuck(multiplier){
+ const costs={2:"4 ключа · 20 дерева · 10 камня",4:"8 ключей · 40 дерева · 20 камня · 5 железа",6:"12 ключей · 60 дерева · 30 камня · 10 железа"};
+ if(!confirm("Активировать удачу ×"+multiplier+" на 10 минут? Списать: "+costs[multiplier]))return;
+ await act("luck",{multiplier});
+}
+function renderLuckStatus(){
+ const el=document.getElementById("gwLuckStatus");if(!el)return;
+ const left=Math.max(0,Number(player.luck_until||0)-Date.now());
+ el.textContent=left>0?"✨ Активна удача ×"+(player.luck||1)+" · ещё "+Math.ceil(left/60000)+" мин.":"Сейчас удача ×1";
+}
 function openCaseShelf() {
   renderCases(player.cases || {});
   document.getElementById("caseShelfModal").classList.add("show");
@@ -1775,6 +1792,7 @@ function renderCases(cases) {
       <div class="case-shelf-name">${info.name}</div>
       <div class="case-shelf-desc">${info.desc}</div>
       <div class="case-shelf-count">В наличии: ×${count}</div>
+      <div class="case-key-cost">🔑 Для открытия: ${({normal:1,miner:2,royal:4,imperial:6,winter:3})[id] || 1} ключа</div>
       <button class="secondary" ${count<=0?"disabled":""}>Открыть</button>
     `;
     item.querySelector("button").addEventListener("click",()=>{
