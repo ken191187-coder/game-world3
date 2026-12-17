@@ -1769,7 +1769,7 @@ async function startGame() {
   document.querySelectorAll(".case-shelf-trigger-icon").forEach(el=>replace(el,"chest"));
   document.querySelectorAll("#caseChest").forEach(el=>replace(el,keyFor(el.textContent)));
   document.querySelectorAll("#caseRewardIcon").forEach(el=>replace(el,keyFor(el.textContent)));
-  document.querySelectorAll(".case-art").forEach(el=>{const svgEl=el.querySelector("svg");if(svgEl){const holder=document.createElement("span");holder.innerHTML=svg("chest");svgEl.replaceWith(holder.firstElementChild)}});
+  document.querySelectorAll(".case-art").forEach(el=>{if(el.dataset.pixelized==="1")return;const svgEl=el.querySelector("svg");if(svgEl){const holder=document.createElement("span");holder.innerHTML=svg("chest");svgEl.replaceWith(holder.firstElementChild);}el.dataset.pixelized="1";});
   document.querySelectorAll(".action").forEach(el=>{
    if(el.dataset.pixelized==="1")return;
    const first=Array.from(el.childNodes).find(n=>n.nodeType===3&&n.textContent.trim());
