@@ -724,51 +724,86 @@ button:focus-visible{outline:2px solid #ffe45a;outline-offset:2px}
 @media(max-width:350px){.frame-grid{gap:7px}.frame-card{padding:10px 7px}.frame-art{width:78px;height:78px}.frame-card-name{font-size:11px}}
 @media(prefers-reduced-motion:reduce){.frame-card{transition:none}}
 
+
+/* Screenshot-inspired Game World home screen */
+.gw-header{padding:18px 14px 12px!important;text-align:center;background:linear-gradient(180deg,#171b25,#10131b)!important;border-bottom:1px solid #343946!important;box-shadow:none!important}
+.gw-brand{display:flex;align-items:center;justify-content:center;gap:12px}
+.gw-brand .logo{font-size:clamp(29px,8vw,38px);line-height:1;font-weight:1000;letter-spacing:1px}
+.gw-snowflake{font-size:30px;color:#a8eaff;text-shadow:0 0 12px #80dfff66}
+.gw-header .season{font-size:13px;margin-top:8px;color:#c5cad4;letter-spacing:.3px}
+.gw-header-line{display:flex;justify-content:center;gap:250px;margin-top:7px}
+.gw-header-line i{width:42px;height:1px;background:linear-gradient(90deg,transparent,#d8b64e)}
+.gw-base-banner{height:190px!important;margin:4px 0 16px!important;border:3px solid #ffd21f!important;border-radius:24px!important;overflow:hidden;position:relative;background:linear-gradient(130deg,#142c4c,#315b85)!important}
+.gw-base-banner .pixel-scene{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.94}
+.gw-banner-shade{position:absolute;inset:0;background:linear-gradient(90deg,#0b1425df 0%,#101a2a9c 42%,#101a2a10 76%),linear-gradient(0deg,#0b1425aa,transparent 55%);pointer-events:none}
+.gw-base-emblem{position:absolute;left:17px;top:17px;width:42px;height:48px;display:grid;place-items:center;background:#ffd21f;color:#172033;clip-path:polygon(10% 0,90% 0,90% 72%,50% 100%,10% 72%);font-size:27px;font-weight:900}
+.gw-base-caption{position:absolute!important;left:17px!important;right:34%!important;bottom:22px!important;padding:0!important;background:none!important;border:0!important;display:flex;align-items:flex-start!important;flex-direction:column;gap:5px!important}
+.gw-base-caption span{font-size:9px!important;letter-spacing:1.6px!important;color:#c5d5e8!important}
+.gw-base-caption strong{font-size:clamp(20px,5.4vw,27px)!important;line-height:1.08;text-transform:uppercase;max-width:100%;text-shadow:0 2px 6px #0008}
+.gw-base-caption small{margin:4px 0 0!important;font-size:13px!important;color:#f5d01f!important;font-weight:800}
+.gw-base-caption small:before{content:"♛ ";font-size:18px}
+.gw-player-card{display:flex;align-items:center;gap:14px;min-height:120px;padding:14px!important;margin-bottom:22px!important;border-radius:22px!important;background:linear-gradient(145deg,#1b202b,#12151d 78%)!important;border:1px solid #3a404d!important;box-shadow:0 8px 24px #0005!important}
+.gw-player-card .avatar-frame{width:96px!important;height:96px!important;flex:none;padding:5px!important;border:0!important;background:linear-gradient(145deg,#fff07a,#ffd21f 48%,#b77b00)!important;box-shadow:0 0 0 3px #ffd21f22,0 0 20px #ffd21f40!important}
+.gw-player-card .avatar-frame .avatar-inner,.gw-player-card .avatar-frame img{border:3px solid #fff0a0!important}
+.gw-player-info{flex:1;min-width:0}
+.gw-player-info>strong{display:block;font-size:22px;font-weight:900;overflow-wrap:anywhere;margin-bottom:5px}
+.gw-player-level{display:flex;align-items:center;gap:7px;font-size:15px}
+.gw-player-level span{font-size:22px;color:#ffd21f}
+.gw-player-level b{font-weight:700}
+.gw-xp-text{font-size:13px;color:#f0f2f7;margin-top:5px}
+.gw-player-progress{height:9px!important;margin-top:8px!important;background:#303541!important;border:0!important}
+.gw-player-progress>div{background:linear-gradient(90deg,#e3b900,#ffe52e)!important}
+.gw-profile-arrow{width:54px;height:64px;flex:none;border:0;border-radius:17px;background:#252a35;color:#ffd21f;font-size:43px;line-height:1}
+.gw-hidden-base-xp{display:none}
+.gw-resources-heading{display:flex;align-items:center;gap:11px;margin:2px 0 12px}
+.gw-resources-heading strong{font-size:22px;font-weight:900;white-space:nowrap}
+.gw-resources-heading i{height:2px;flex:1;background:linear-gradient(90deg,#b99a36,#5b4b22)}
+.gw-resource-bars{font-size:20px;letter-spacing:-4px;color:#ffd21f;transform:skewY(-12deg);margin-right:3px}
+.gw-resource-grid{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:9px!important}
+.gw-resource-grid .stat{min-height:112px;padding:11px 5px!important;border-radius:20px!important;background:linear-gradient(145deg,#202632,#151922)!important;border:1px solid #3a414f!important;box-shadow:inset 0 1px #ffffff0a,0 5px 14px #0003!important}
+.gw-resource-grid .stat-icon{font-size:34px!important;line-height:1.25}
+.gw-resource-grid .stat-value{font-size:22px!important;margin-top:3px!important;font-weight:900}
+.gw-resource-grid .stat-name{font-size:12px!important;margin-top:2px!important;color:#c0c5d0!important}
+.gw-base-upgrade{margin:13px 0 17px;border:1px solid #343946;border-radius:13px;background:#151820;padding:10px 12px;color:#f3f5fa;font-size:12px}
+.gw-base-upgrade summary{font-weight:800;cursor:pointer;color:#f4d24b}
+.gw-base-upgrade .base-cost-box{margin:10px 0;background:#10131b;border-color:#343946}
+.gw-base-upgrade .primary{width:100%}
+.gw-gather-panel{margin-top:0!important}
+.tabs{background:#10131bee!important;border-top:1px solid #343946!important;padding:6px 4px calc(7px + env(safe-area-inset-bottom))!important;grid-template-columns:repeat(4,1fr)!important}
+.tab{min-height:61px!important;padding:7px 2px 5px!important;font-size:12px!important;font-weight:700;border-right:1px solid #303541!important;position:relative}
+.tab:last-child{border-right:0!important}
+.tab span{font-size:27px!important;margin-bottom:4px!important;filter:grayscale(1)}
+.tab.active{color:#ffd21f!important;text-shadow:none!important}
+.tab.active span{filter:none}
+.tab.active:before{content:"";position:absolute;left:5%;right:5%;top:-7px;height:3px;border-radius:3px;background:#ffd21f;box-shadow:0 0 9px #ffd21f66}
+body{padding-bottom:94px!important}
+@media(max-width:390px){
+ .gw-base-banner{height:170px!important}
+ .gw-player-card{gap:10px;padding:11px!important}
+ .gw-player-card .avatar-frame{width:82px!important;height:82px!important}
+ .gw-player-info>strong{font-size:19px}
+ .gw-profile-arrow{width:43px;height:56px;font-size:36px}
+ .gw-resource-grid .stat{min-height:103px}
+ .gw-resource-grid .stat-icon{font-size:30px!important}
+ .gw-resource-grid .stat-value{font-size:20px!important}
+ .gw-resources-heading strong{font-size:20px}
+}
+
 </style>
 </head>
 <body>
 
-<header>
-  <div class="logo"><span class="logo-main">GAME</span> <span class="logo-accent">WORLD</span></div>
-  <div class="season">СЕЗОН I · ЗОВ СНЕЖНЫХ ЗЕМЕЛЬ</div>
-  <svg class="garland" viewBox="0 0 360 76" role="img" aria-label="Новогодняя гирлянда с разноцветными огоньками">
-    <path class="garland-wire" d="M5 10 C48 18 48 52 92 48 S143 13 181 22 S232 62 270 49 S319 17 355 24"/>
-    <g class="garland-bulb" style="animation-delay:0s">
-      <path d="M27 17v6" stroke="#526579" stroke-width="2"/><circle cx="27" cy="29" r="6" fill="#63d9ff"/>
-    </g>
-    <g class="garland-bulb" style="animation-delay:.35s">
-      <path d="M64 37v6" stroke="#526579" stroke-width="2"/><circle cx="64" cy="49" r="6" fill="#ffd36a"/>
-    </g>
-    <g class="garland-bulb" style="animation-delay:.7s">
-      <path d="M101 47v6" stroke="#526579" stroke-width="2"/><circle cx="101" cy="59" r="6" fill="#73e6a1"/>
-    </g>
-    <g class="garland-bulb" style="animation-delay:1.05s">
-      <path d="M137 35v6" stroke="#526579" stroke-width="2"/><circle cx="137" cy="47" r="6" fill="#ff8292"/>
-    </g>
-    <g class="garland-bulb" style="animation-delay:1.4s">
-      <path d="M174 20v6" stroke="#526579" stroke-width="2"/><circle cx="174" cy="32" r="6" fill="#63d9ff"/>
-    </g>
-    <g class="garland-bulb" style="animation-delay:1.75s">
-      <path d="M211 31v6" stroke="#526579" stroke-width="2"/><circle cx="211" cy="43" r="6" fill="#ffd36a"/>
-    </g>
-    <g class="garland-bulb" style="animation-delay:2.1s">
-      <path d="M248 54v6" stroke="#526579" stroke-width="2"/><circle cx="248" cy="66" r="6" fill="#73e6a1"/>
-    </g>
-    <g class="garland-bulb" style="animation-delay:2.45s">
-      <path d="M286 43v6" stroke="#526579" stroke-width="2"/><circle cx="286" cy="55" r="6" fill="#ff8292"/>
-    </g>
-    <g class="garland-bulb" style="animation-delay:2.8s">
-      <path d="M326 24v6" stroke="#526579" stroke-width="2"/><circle cx="326" cy="36" r="6" fill="#63d9ff"/>
-    </g>
-  </svg>
+<header class="gw-header">
+  <div class="gw-brand"><span class="gw-snowflake">❄</span><div class="logo"><span class="logo-main">GAME</span> <span class="logo-accent">WORLD</span></div><span class="gw-snowflake">❄</span></div>
+  <div class="season">Сезон — «Зов снежных земель»</div>
+  <div class="gw-header-line"><i></i><i></i></div>
 </header>
 
 <main class="container">
 
 <section id="home" class="page active">
-  <div class="panel base-command">
-    <div class="base-art">
-      <svg class="pixel-scene" viewBox="0 0 640 300" role="img" aria-label="Пиксельное снежное поселение" shape-rendering="crispEdges">
+  <div class="base-art gw-base-banner">
+    <svg class="pixel-scene" viewBox="0 0 640 300" role="img" aria-label="Пиксельное снежное поселение" shape-rendering="crispEdges">
         <defs>
           <linearGradient id="pixelSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#293b55"/><stop offset="1" stop-color="#111923"/></linearGradient>
         </defs>
@@ -801,28 +836,39 @@ button:focus-visible{outline:2px solid #ffe45a;outline-offset:2px}
         <g fill="#f3fbff"><rect x="30" y="40" width="7" height="22"/><rect x="22" y="48" width="23" height="7"/><rect x="575" y="65" width="7" height="22"/><rect x="567" y="73" width="23" height="7"/><rect x="500" y="35" width="5" height="16"/><rect x="494" y="41" width="17" height="5"/></g>
         <g fill="#ffffff" opacity=".8"><rect x="120" y="65" width="4" height="4"/><rect x="155" y="48" width="4" height="4"/><rect x="460" y="60" width="4" height="4"/><rect x="530" y="112" width="4" height="4"/></g>
       </svg>
-      <div class="base-art-caption"><span>ТВОЁ ПОСЕЛЕНИЕ</span><strong id="baseName">Снежное поселение</strong><small id="baseLevel">Уровень базы: 1</small></div>
-    </div>
-    <div class="base-player">
-      <div class="avatar-frame snow_basic" id="homeAvatarFrame"><div class="avatar-inner" id="homeAvatarFallback">И</div><img id="homeAvatar" alt="Аватар Telegram" hidden></div>
-      <div class="base-player-copy"><div class="muted">ТВОЙ ПРОФИЛЬ</div><strong id="playerName">Игрок</strong><span id="playerTitle">🌲 Новичок Севера</span><b id="levelLabel">Уровень 1</b><small id="xpLabel">0 / 100 XP</small></div>
-    </div>
-    <div class="progress"><div id="xpBar"></div></div>
-    <div class="base-xp-head"><span>⭐ Опыт игрока</span><span id="baseXpLabel">Опыт базы появится по мере развития</span></div>
-    <div class="progress base-progress"><div id="baseXpBar"></div></div>
-    <div class="base-resources-title">🎒 Твои ресурсы</div>
-    <div class="stats">
-      <div class="stat"><div class="stat-icon">🪵</div><div class="stat-value" id="wood">0</div><div class="stat-name">Дерево</div></div>
-      <div class="stat"><div class="stat-icon">🪨</div><div class="stat-value" id="stone">0</div><div class="stat-name">Камень</div></div>
-      <div class="stat"><div class="stat-icon">⛓️</div><div class="stat-value" id="iron">0</div><div class="stat-name">Железо</div></div>
-      <div class="stat"><div class="stat-icon">💎</div><div class="stat-value" id="gems">0</div><div class="stat-name">Кристаллы</div></div>
-      <div class="stat"><div class="stat-icon">🪙</div><div class="stat-value" id="coins">0</div><div class="stat-name">Монеты</div></div>
-      <div class="stat"><div class="stat-icon">🗝️</div><div class="stat-value" id="keys">0</div><div class="stat-name">Ключи</div></div>
-    </div>
-    <div id="baseCost" class="base-cost-box">Материалы для следующего уровня базы</div>
-    <button class="primary" onclick="upgradeBase()">🏰 Улучшить базу</button>
+    <div class="gw-banner-shade"></div>
+    <div class="gw-base-emblem">♜</div>
+    <div class="base-art-caption gw-base-caption"><span>ТВОЁ ПОСЕЛЕНИЕ</span><strong id="baseName">Снежное поселение</strong><small id="baseLevel">Уровень базы: 1</small></div>
   </div>
-  <div class="panel">
+
+  <div class="panel gw-player-card">
+    <div class="avatar-frame snow_basic" id="homeAvatarFrame"><div class="avatar-inner" id="homeAvatarFallback">И</div><img id="homeAvatar" alt="Аватар Telegram" hidden></div>
+    <div class="gw-player-info">
+      <strong id="playerName">Игрок</strong>
+      <div class="gw-player-level"><span>★</span><b id="levelLabel">Уровень 1</b></div>
+      <div class="gw-xp-text" id="xpLabel">0 / 100 XP</div>
+      <div class="progress gw-player-progress"><div id="xpBar"></div></div>
+      <span id="playerTitle" hidden>🌲 Новичок Севера</span>
+    </div>
+    <button class="gw-profile-arrow" type="button" aria-label="Открыть профиль" onclick="showPage('profile',document.querySelectorAll('.tabs .tab')[3])">›</button>
+  </div>
+  <div class="gw-hidden-base-xp"><span id="baseXpLabel">Опыт базы появится по мере развития</span><div class="progress base-progress"><div id="baseXpBar"></div></div></div>
+
+  <div class="gw-resources-heading"><span class="gw-resource-bars">▮▮▮</span><strong>Твои ресурсы</strong><i></i></div>
+  <div class="stats gw-resource-grid">
+    <div class="stat"><div class="stat-icon">🪵</div><div class="stat-value" id="wood">0</div><div class="stat-name">Дерево</div></div>
+    <div class="stat"><div class="stat-icon">🪨</div><div class="stat-value" id="stone">0</div><div class="stat-name">Камень</div></div>
+    <div class="stat"><div class="stat-icon">⛓️</div><div class="stat-value" id="iron">0</div><div class="stat-name">Железо</div></div>
+    <div class="stat"><div class="stat-icon">💎</div><div class="stat-value" id="gems">0</div><div class="stat-name">Кристаллы</div></div>
+    <div class="stat"><div class="stat-icon">🪙</div><div class="stat-value" id="coins">0</div><div class="stat-name">Монеты</div></div>
+    <div class="stat"><div class="stat-icon">🗝️</div><div class="stat-value" id="keys">0</div><div class="stat-name">Ключи</div></div>
+  </div>
+  <details class="gw-base-upgrade">
+    <summary>🏰 Улучшение базы и стоимость</summary>
+    <div id="baseCost" class="base-cost-box">Материалы для следующего уровня базы</div>
+    <button class="primary" onclick="upgradeBase()">Улучшить базу</button>
+  </details>
+  <div class="panel gw-gather-panel">
     <div class="panel-title">⛏️ Добыча ресурсов</div>
     <div class="grid">
       <button class="action" onclick="gather('wood')">🪵<strong>Лес</strong><small>Добыть дерево</small></button>
