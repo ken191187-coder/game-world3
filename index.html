@@ -1005,6 +1005,33 @@ button{border-radius:5px!important}.primary{background:linear-gradient(180deg,#f
 .gw-chat-sheet{border-radius:8px!important;border:2px solid #6995c1!important;background:linear-gradient(155deg,#143653,#0d2741)!important}.gw-chat-compose{background:#0b2038!important}.gw-chat-close,#gwChatSend{border-radius:5px!important}
 @media(max-width:390px){.gw-base-banner{height:205px!important}.gw-player-card .avatar-frame{width:76px!important;height:76px!important;flex-basis:76px!important}.gw-profile-arrow{width:46px!important;flex-basis:46px!important}.gw-base-caption{right:30%!important}.gw-resource-grid .stat{min-height:102px!important}.gw-gather-panel .action{min-height:88px!important}}
 
+
+/* Winter holiday redesign: smooth illustrated art, no pixel rendering */
+:root{--bg:#081a31;--panel:#102947;--panel2:#173858;--gold:#e8c276;--text:#f4f8ff;--muted:#b3c5d8;--border:#345777}
+body{background:radial-gradient(ellipse at 50% -10%,#214d79 0,#0a203b 45%,#07172c 100%)!important;color:#f4f8ff!important;font-family:Inter,Arial,sans-serif!important}
+.gw-header{padding:18px 14px 15px!important;background:linear-gradient(180deg,#0b2a4b,#0d2945 78%,#102d49)!important;border-bottom:1px solid #6f8da9!important;box-shadow:0 8px 24px #020d1b55!important}
+.gw-brand .logo{font-family:Georgia,serif!important;letter-spacing:1px!important}.logo-accent{color:#f1ce86!important}.gw-snowflake{color:#d8eaff!important;text-shadow:0 0 12px #bde4ff!important}.season{color:#d9e8f6!important}
+.container{padding:12px 13px 108px!important;max-width:680px!important}
+.gw-base-banner{height:clamp(220px,61vw,360px)!important;margin:4px 0 14px!important;border:1px solid #8daecb!important;border-radius:20px!important;background:#14385a!important;box-shadow:0 12px 28px #020d1b70!important;overflow:hidden!important}
+.gw-base-banner:before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(90deg,#06182b99,transparent 65%),linear-gradient(0deg,#07192d80,transparent 60%)!important}
+.gw-base-banner .winter-scene{display:block!important;position:absolute!important;inset:0!important;width:100%!important;height:100%!important;object-fit:cover!important;image-rendering:auto!important}
+.gw-banner-shade{z-index:2!important;background:linear-gradient(90deg,#06182b88,transparent 78%),linear-gradient(0deg,#06182b65,transparent 68%)!important}
+.gw-base-emblem{z-index:3!important;border:1px solid #f4dca8!important;border-radius:13px 13px 18px 18px!important;background:linear-gradient(145deg,#f3d89d,#bb8b45)!important;color:#16304a!important;box-shadow:0 5px 15px #020d1b80!important}
+.gw-base-caption{z-index:3!important}.gw-base-caption strong{font-family:Georgia,serif!important;text-shadow:0 2px 12px #020d1b!important}.gw-base-caption small{border:1px solid #e4c78e!important;border-radius:20px!important;background:#0a213bd9!important;color:#f3d99e!important}
+.panel,.item,.development-hero,.case-shelf-trigger,.case-shelf-card,.case-dialog,.case-shelf-dialog,.frame-card,.frame-collection-panel{border:1px solid #365a7b!important;border-radius:16px!important;background:linear-gradient(145deg,#153858,#0d2744)!important;box-shadow:0 7px 18px #020d1b55,inset 0 1px #ffffff12!important;color:#f4f8ff!important}
+.panel{padding:14px!important}.panel-title{color:#f7f9fd!important}.panel-title:after{background:linear-gradient(90deg,#e4c487,transparent)!important}
+.gw-player-card{border:1px solid #55799a!important;border-radius:16px!important;background:linear-gradient(130deg,#173b5b,#102844)!important;box-shadow:0 7px 18px #020d1b55!important}
+.gw-player-card .avatar-frame{border:2px solid #e6ca91!important;border-radius:50%!important}.gw-player-card .avatar-frame img,.gw-player-card .avatar-frame .avatar-inner{border-radius:50%!important}
+.gw-player-info strong{font-family:Georgia,serif!important}.gw-player-level{color:#f0d49b!important}.gw-player-progress{border-radius:20px!important;overflow:hidden!important}.gw-player-progress>div{border-radius:20px!important;background:linear-gradient(90deg,#79c9e8,#d4e9f8)!important}
+.gw-profile-arrow{border:1px solid #55799a!important;border-radius:12px!important;background:#1a3b5b!important;color:#f2d69c!important;box-shadow:none!important}
+.gw-resources-heading strong{font-family:Georgia,serif!important;color:#f4f8ff!important}.gw-resources-heading i{height:1px!important;background:linear-gradient(90deg,#d9bc82,transparent)!important}.gw-resource-bars{color:#d8c18f!important}
+.gw-resource-grid{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:8px!important}.gw-resource-grid .stat{min-height:94px!important;padding:10px 5px!important;border:1px solid #45698a!important;border-radius:14px!important;background:linear-gradient(145deg,#1b4162,#102b48)!important;box-shadow:0 5px 12px #020d1b44!important}.gw-resource-grid .pixel-resource{image-rendering:auto!important;shape-rendering:geometricPrecision!important}.gw-resource-grid .stat-value{color:#f3d69b!important;text-shadow:none!important}.gw-resource-grid .stat-name{color:#c5d7e8!important}
+.gw-pixel-icon{image-rendering:auto!important;shape-rendering:geometricPrecision!important}
+button{border-radius:12px!important}.primary{background:linear-gradient(180deg,#f0d59e,#c89a56)!important;border:1px solid #f8e8c7!important;color:#182d45!important;box-shadow:0 4px 0 #805c32!important}.secondary,.frame-card-button{background:linear-gradient(180deg,#315c80,#1a3c5d)!important;border:1px solid #7295b4!important;color:#fff!important}
+.gw-gather-panel .action{border:1px solid #55799a!important;border-radius:13px!important;background:linear-gradient(180deg,#244c6e,#173754)!important;box-shadow:0 4px 0 #08182a!important}.gw-gather-icon{font-size:0!important}.gw-gather-icon:before{content:"";display:block;width:30px;height:30px;margin:auto;border-radius:9px;background:linear-gradient(145deg,#d8e8f5,#8caecb);box-shadow:inset 0 1px #fff8,0 3px 6px #020d1b66}
+.tabs{background:#081d34f5!important;border-top:1px solid #597c9b!important;box-shadow:0 -6px 18px #0006!important}.tab{color:#a9bfd5!important}.tab.active{color:#f2d9a8!important;background:linear-gradient(180deg,#173b5a,#0d2741)!important;border-top:2px solid #e4c487!important}
+.gw-nav-icon svg{image-rendering:auto!important;shape-rendering:geometricPrecision!important}
+@media(max-width:390px){.gw-base-banner{height:220px!important}.gw-resource-grid .stat{min-height:88px!important}}
 </style>
 </head>
 <body>
@@ -1019,61 +1046,23 @@ button{border-radius:5px!important}.primary{background:linear-gradient(180deg,#f
 
 <section id="home" class="page active">
   <div class="base-art gw-base-banner">
-    <svg class="pixel-scene" viewBox="0 0 640 300" role="img" aria-label="Пиксельный зимний замок среди заснеженных елей и гор" shape-rendering="crispEdges">
+    <svg class="winter-scene" viewBox="0 0 640 340" role="img" aria-label="Зимнее новогоднее поселение с замком и заснеженными домами">
 <defs>
- <linearGradient id="gwSky" x2="0" y2="1"><stop stop-color="#09264c"/><stop offset=".58" stop-color="#174477"/><stop offset="1" stop-color="#8bbbe8"/></linearGradient>
- <linearGradient id="gwSnow" x2="0" y2="1"><stop stop-color="#f8fcff"/><stop offset="1" stop-color="#a9cbea"/></linearGradient>
- <linearGradient id="gwStone" x2="1" y2="1"><stop stop-color="#d8e4f2"/><stop offset="1" stop-color="#718ba9"/></linearGradient>
+<linearGradient id="wsky" x2="0" y2="1"><stop stop-color="#071a3a"/><stop offset=".6" stop-color="#285783"/><stop offset="1" stop-color="#c1dff2"/></linearGradient>
+<linearGradient id="wsnow" x2="0" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#b5d3e9"/></linearGradient>
+<linearGradient id="wstone" x2="1" y2="1"><stop stop-color="#e0eaf4"/><stop offset="1" stop-color="#718ba8"/></linearGradient>
+<linearGradient id="wroof" x2="0" y2="1"><stop stop-color="#4775a4"/><stop offset="1" stop-color="#102c50"/></linearGradient>
+<radialGradient id="wglow"><stop stop-color="#ffe4a0" stop-opacity=".8"/><stop offset="1" stop-color="#ffc75b" stop-opacity="0"/></radialGradient>
 </defs>
-<rect width="640" height="300" fill="url(#gwSky)"/>
-<g fill="#214d82"><path d="M0 166 62 92 103 137 153 68 212 151 270 87 326 154 390 71 450 146 514 80 584 153 640 100V245H0Z"/></g>
-<g fill="#d9edff"><path d="m25 137 37-45 24 29-20-8-12 15-12-5zM119 111l34-43 38 51-26-14-13 12-14-9zM238 132l32-45 38 47-24-12-14 10-13-8zM357 119l33-48 38 56-27-15-13 12-13-9zM480 126l34-46 43 53-29-15-14 12-15-9z"/></g>
-<g fill="#f4fbff"><rect x="40" y="24" width="5" height="5"/><rect x="96" y="52" width="4" height="4"/><rect x="180" y="30" width="5" height="5"/><rect x="264" y="62" width="4" height="4"/><rect x="338" y="25" width="5" height="5"/><rect x="421" y="48" width="4" height="4"/><rect x="527" y="28" width="5" height="5"/><rect x="595" y="67" width="4" height="4"/><rect x="305" y="110" width="5" height="5"/></g>
-<!-- distant pine forest -->
-<g fill="#092b3c"><path d="M0 240v-42h12v-18h12v18h12v42zM44 242v-50h12v-22h14v22h12v50zM95 243v-42h12v-24h14v24h12v42zM530 244v-48h13v-25h14v25h13v48zM578 242v-42h12v-22h14v22h12v42z"/></g>
-<g fill="#d8edfa"><path d="M8 199h16l-8-16zM52 193h18l-9-18zM103 201h18l-9-18zM539 196h18l-9-18zM586 199h18l-9-18z"/></g>
-<!-- village snow ground -->
-<path d="M0 232 85 220 145 229 220 215 302 229 388 214 474 228 552 216 640 230V300H0Z" fill="#c6def4"/>
-<path d="M0 258 110 247 195 260 290 245 390 261 485 245 570 258 640 248V300H0Z" fill="#8fb9e5"/>
-<!-- central castle -->
-<g shape-rendering="crispEdges">
- <rect x="350" y="112" width="190" height="118" fill="url(#gwStone)" stroke="#526f91" stroke-width="4"/>
- <rect x="374" y="82" width="54" height="148" fill="#aebfd2" stroke="#607b9c" stroke-width="4"/>
- <rect x="466" y="82" width="54" height="148" fill="#aebfd2" stroke="#607b9c" stroke-width="4"/>
- <rect x="414" y="60" width="70" height="170" fill="#d5e0eb" stroke="#6b829d" stroke-width="4"/>
- <path d="M366 87h70v-12h-9V63h-9V51h-9V39h-16v12h-9v12h-9v12h-9z" fill="#a83c36"/>
- <path d="M458 87h70v-12h-9V63h-9V51h-9V39h-16v12h-9v12h-9v12h-9z" fill="#a83c36"/>
- <path d="M404 65h90V51h-10V37h-10V23h-20V37h-10v14h-10v14z" fill="#c44b3d"/>
- <g fill="#e1edfa"><rect x="370" y="77" width="62" height="9"/><rect x="462" y="77" width="62" height="9"/><rect x="410" y="55" width="78" height="9"/><rect x="350" y="111" width="190" height="10"/></g>
- <g fill="#f5bd48"><rect x="389" y="132" width="12" height="23"/><rect x="494" y="132" width="12" height="23"/><rect x="438" y="91" width="15" height="27"/><rect x="425" y="166" width="13" height="21"/><rect x="465" y="166" width="13" height="21"/></g>
- <g fill="#fff0a0"><rect x="393" y="135" width="4" height="13"/><rect x="498" y="135" width="4" height="13"/><rect x="443" y="95" width="5" height="16"/><rect x="429" y="169" width="4" height="12"/><rect x="469" y="169" width="4" height="12"/></g>
- <rect x="438" y="177" width="29" height="53" fill="#49394a"/><rect x="443" y="184" width="19" height="46" fill="#a65c31"/><rect x="450" y="190" width="5" height="40" fill="#e6a14a"/>
- <g fill="#b13a34"><path d="M372 40h26v10h-8v8h-18zM472 23h29v11h-8v8h-21zM508 42h24v10h-8v8h-16z"/></g>
- <g fill="#f3f8ff"><path d="M346 115h199v8H346zM369 88h66v7h-66zM459 88h66v7h-66zM407 66h88v7h-88z"/></g>
-</g>
-<!-- left cottages -->
-<g shape-rendering="crispEdges">
- <rect x="82" y="190" width="110" height="58" fill="#8b9eb6" stroke="#405c7c" stroke-width="4"/>
- <path d="M70 193h135v-10h-12v-10h-12v-10h-15v10h-12v10H70z" fill="#743b35"/>
- <path d="M70 183h135v8H70z" fill="#f4f9ff"/>
- <rect x="122" y="212" width="22" height="36" fill="#593e3c"/><rect x="92" y="204" width="13" height="17" fill="#ffbf52"/><rect x="164" y="204" width="13" height="17" fill="#ffbf52"/>
- <rect x="218" y="202" width="90" height="47" fill="#9eafc2" stroke="#526e8c" stroke-width="3"/>
- <path d="M207 204h112v-9h-10v-9h-12v-9h-15v9h-12v9h-10v9z" fill="#8a4037"/><path d="M207 195h112v7H207z" fill="#f7fbff"/>
- <rect x="244" y="219" width="15" height="30" fill="#583c38"/><rect x="225" y="210" width="11" height="14" fill="#ffc65b"/><rect x="282" y="210" width="11" height="14" fill="#ffc65b"/>
- <rect x="540" y="192" width="76" height="56" fill="#91a5bd" stroke="#4b6786" stroke-width="3"/>
- <path d="M530 194h96v-9h-10v-9h-12v-9h-15v9h-12v9h-10v9z" fill="#853d36"/><path d="M530 185h96v7h-96z" fill="#f4faff"/>
- <rect x="570" y="216" width="16" height="32" fill="#543c3c"/><rect x="545" y="204" width="11" height="14" fill="#ffc45b"/><rect x="599" y="204" width="11" height="14" fill="#ffc45b"/>
-</g>
-<!-- foreground firs -->
-<g>
- <g transform="translate(24 165)"><rect x="24" y="55" width="8" height="37" fill="#553d32"/><path d="M28 0 0 45h17L-2 68h24L7 88h43L36 68h22L39 45h17z" fill="#124b49"/><path d="M28 0 12 27h13L5 49h17L8 69h36L32 49h15L34 27h10z" fill="#d8efff"/></g>
- <g transform="translate(580 153)"><rect x="24" y="58" width="8" height="38" fill="#553d32"/><path d="M28 0 0 48h18L-2 72h25L7 94h43L36 72h22L39 48h17z" fill="#124b49"/><path d="M28 0 12 29h13L5 52h17L8 74h36L32 52h15L34 29h10z" fill="#e4f4ff"/></g>
-</g>
-<!-- snow drifts and lamps -->
-<g fill="#f8fcff"><path d="M0 250h70v-7h42v8h68v-6h50v9h80v-8h58v8h72v-7h65v8h75v-7h60v60H0z"/><rect x="0" y="248" width="640" height="5" fill="#fff"/></g>
-<g fill="#d7eafa"><rect x="0" y="270" width="640" height="30"/><rect x="180" y="260" width="76" height="8"/><rect x="440" y="260" width="90" height="8"/></g>
-<g><rect x="323" y="205" width="5" height="34" fill="#493b35"/><rect x="316" y="198" width="19" height="10" fill="#ffd46a"/><rect x="318" y="193" width="15" height="6" fill="#fff0ad"/><rect x="324" y="207" width="3" height="22" fill="#fff0a0"/></g>
-<g fill="#fff"><rect x="48" y="82" width="5" height="5"/><rect x="156" y="103" width="4" height="4"/><rect x="287" y="46" width="5" height="5"/><rect x="555" y="91" width="5" height="5"/><rect x="603" y="130" width="4" height="4"/></g></svg>
+<rect width="640" height="340" fill="url(#wsky)"/><circle cx="105" cy="72" r="29" fill="#f7f0d9"/><circle cx="105" cy="72" r="48" fill="#fff1c8" opacity=".16"/>
+<g fill="#fff" opacity=".85"><circle cx="42" cy="42" r="2"/><circle cx="211" cy="35" r="2"/><circle cx="286" cy="74" r="1.7"/><circle cx="493" cy="33" r="2"/><circle cx="572" cy="91" r="2"/><circle cx="365" cy="26" r="1.5"/></g>
+<path d="M0 226 80 136 137 190 225 91 302 187 390 111 472 195 553 118 640 205V340H0Z" fill="#31577e"/><path d="m43 177 37-41 28 34-22-9-13 12-12-5zM178 145l47-54 44 60-29-17-17 13-16-9zM349 158l41-47 37 52-25-14-14 12-14-8zM512 166l41-48 38 55-27-15-13 11-16-8z" fill="#eaf5fc"/>
+<path d="M0 254Q110 218 210 251T420 246T640 238V340H0Z" fill="#d9eafa"/><path d="M0 281Q120 252 245 281T480 270T640 274V340H0Z" fill="#b5d3eb"/>
+<g fill="#10394d"><path d="M0 276 25 205 50 276zM38 278 67 190 96 278zM83 278 112 202 141 278zM505 278 536 189 567 278zM557 279 587 197 617 279z"/></g><g fill="#eaf6ff"><path d="m13 240 12-35 12 35-12-8zM53 233l14-43 14 43-14-9zM98 242l14-40 14 40-14-8zM522 232l14-43 14 43-14-9zM573 238l14-41 14 41-14-8z"/></g>
+<g stroke="#526f91" stroke-width="3" stroke-linejoin="round"><rect x="352" y="146" width="204" height="115" rx="10" fill="url(#wstone)"/><rect x="374" y="108" width="55" height="153" rx="8" fill="#b8c8d8"/><rect x="478" y="108" width="55" height="153" rx="8" fill="#b8c8d8"/><rect x="423" y="91" width="62" height="170" rx="8" fill="#dce7f1"/><path d="M366 116 400 61 437 116Z" fill="url(#wroof)"/><path d="M470 116 506 61 541 116Z" fill="url(#wroof)"/><path d="M410 98 454 35 498 98Z" fill="url(#wroof)"/><path d="M361 114q39-8 77 0M465 114q39-8 80 0M406 96q48-8 96 0" fill="none" stroke="#fff" stroke-width="9"/><path d="M431 261v-54q0-24 23-24t23 24v54" fill="#4d5366"/><path d="M440 261v-48q0-15 14-15t14 15v48" fill="#a85d36"/><g fill="#ffda91" stroke="#fff0bd"><rect x="388" y="153" width="13" height="23" rx="5"/><rect x="505" y="153" width="13" height="23" rx="5"/><rect x="445" y="126" width="16" height="27" rx="7"/><rect x="394" y="197" width="12" height="19" rx="5"/><rect x="500" y="197" width="12" height="19" rx="5"/></g></g>
+<g stroke="#714d3d" stroke-width="3" stroke-linejoin="round"><rect x="64" y="237" width="132" height="72" rx="8" fill="#a87552"/><path d="M49 243 130 177 211 243Z" fill="url(#wroof)"/><path d="M47 241q82-12 165 0" fill="none" stroke="#fff" stroke-width="11"/><rect x="111" y="267" width="28" height="42" rx="4" fill="#493a3a"/><rect x="78" y="257" width="19" height="22" rx="3" fill="#ffd078"/><rect x="161" y="257" width="19" height="22" rx="3" fill="#ffd078"/><rect x="222" y="253" width="91" height="57" rx="7" fill="#a87550"/><path d="M209 257 267 208 325 257Z" fill="#284b73"/><path d="M207 255q61-9 120 0" fill="none" stroke="#fff" stroke-width="9"/><rect x="254" y="278" width="22" height="32" rx="4" fill="#493a3a"/><rect x="228" y="267" width="14" height="17" rx="3" fill="#ffd078"/><rect x="291" y="267" width="14" height="17" rx="3" fill="#ffd078"/><rect x="512" y="245" width="99" height="64" rx="7" fill="#9b6949"/><path d="M500 250 561 197 623 250Z" fill="#25476f"/><path d="M498 248q64-9 128 0" fill="none" stroke="#fff" stroke-width="9"/><rect x="551" y="277" width="23" height="32" rx="4" fill="#493a3a"/><rect x="521" y="265" width="14" height="18" rx="3" fill="#ffd078"/><rect x="586" y="265" width="14" height="18" rx="3" fill="#ffd078"/></g>
+<path d="M15 27Q110 98 205 38T390 45T620 27" fill="none" stroke="#315c65" stroke-width="3"/><g><circle cx="68" cy="64" r="5" fill="#ffd56c"/><circle cx="178" cy="62" r="5" fill="#d76b65"/><circle cx="300" cy="42" r="5" fill="#7ed5d0"/><circle cx="426" cy="48" r="5" fill="#ffd56c"/><circle cx="555" cy="40" r="5" fill="#d76b65"/></g>
+<path d="M0 305Q90 281 170 304T330 300T490 302T640 294V340H0Z" fill="url(#wsnow)"/><path d="M0 310q95-17 180 0t170-2 160 1 130-5" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"/><circle cx="333" cy="283" r="28" fill="url(#wglow)"/><path d="M333 282v26" stroke="#5b4636" stroke-width="5"/><path d="M322 282h22l-4-13h-14z" fill="#e4a948"/><g fill="#fff"><circle cx="40" cy="111" r="2.5"/><circle cx="254" cy="129" r="2"/><circle cx="324" cy="174" r="2.5"/><circle cx="578" cy="143" r="2"/><circle cx="467" cy="85" r="2.5"/></g></svg>
     <div class="gw-banner-shade"></div>
     <div class="gw-base-emblem">♜</div>
     <div class="base-art-caption gw-base-caption"><span>ТВОЁ ПОСЕЛЕНИЕ</span><strong id="baseName">Снежное поселение</strong><small id="baseLevel">Уровень базы: 1</small></div>
@@ -1263,7 +1252,22 @@ let referral = {};
 let referralLink = "";
 let busy = false;
 
-function gwPixelIcon(kind) { const palette={sawmill:["#9b5429","#d9954e"],mine:["#7189a5","#dce8f4"],house:["#b86b36","#d94e3d"],fortress:["#8297b1","#b7c8dc"],quarry:["#7189a5","#c6d4e3"],farm:["#79502e","#a5d77b"],warehouse:["#9b6b43","#d3a36b"],market:["#9a5d38","#e9d8b8"],wood:["#a65c2d","#d9954e"],stone:["#879bb1","#eaf3fb"],iron:["#879db4","#dce8f4"]}; const p=palette[kind]||palette.house; return '<svg class="gw-pixel-icon" viewBox="0 0 32 32" aria-hidden="true" shape-rendering="crispEdges"><rect x="4" y="13" width="24" height="16" fill="'+p[0]+'"/><path d="M2 14 16 3 30 14Z" fill="'+p[1]+'"/><rect x="13" y="20" width="6" height="9" fill="#263c59"/><rect x="7" y="17" width="4" height="4" fill="#f3d28a"/><rect x="21" y="17" width="4" height="4" fill="#f3d28a"/></svg>'; }
+function gwPixelIcon(kind) {
+ const shapes={
+ sawmill:'<path d="M5 25V13l11-8 11 8v12H5Z" fill="#a86a42"/><path d="M3 14 16 3l13 11" stroke="#f0d4a9" stroke-width="3" stroke-linejoin="round"/><path d="M12 25v-8h8v8" fill="#31465e"/>',
+ mine:'<path d="M4 23 9 10l8-6 10 7 2 12-9 5H8Z" fill="#879db4"/><path d="m9 10 8 3 10-2M17 13l-2 14" stroke="#e8f2fb" stroke-width="2"/>',
+ house:'<path d="M5 14 16 5l11 9v12H5Z" fill="#a96c45"/><path d="M3 15 16 3l13 12" stroke="#f4e3c9" stroke-width="3"/><path d="M12 26v-9h8v9" fill="#34445a"/>',
+ fortress:'<path d="M5 26V9h6V5h10v4h6v17Z" fill="#aebfd0"/><path d="M3 10h8V5h10v5h8" stroke="#f1f7fc" stroke-width="3"/><path d="M13 26v-9h6v9" fill="#34445a"/>',
+ quarry:'<path d="m3 24 6-14 6 5 5-10 9 19Z" fill="#9baec1"/><path d="m9 10 6 5 5-10M15 15l-2 10" stroke="#e7f0f8" stroke-width="2"/>',
+ farm:'<path d="M4 25h24M7 25V13l9-8 9 8v12" fill="#9b7049"/><path d="M16 23V12m-5 5 5 3 5-5" stroke="#b7d99c" stroke-width="3" stroke-linecap="round"/>',
+ warehouse:'<rect x="5" y="11" width="22" height="15" rx="3" fill="#a47750"/><path d="M3 12 16 4l13 8" stroke="#e8c89c" stroke-width="3"/><path d="M11 26v-9h10v9" fill="#34445a"/>',
+ market:'<path d="M5 13h22v14H5Z" fill="#a8784f"/><path d="M3 13 7 5h18l4 8Z" fill="#e7edf5"/><path d="M7 5v8m7-8v8m7-8v8" stroke="#bd6a60" stroke-width="4"/>',
+ wood:'<rect x="5" y="4" width="22" height="24" rx="8" fill="#a96b40"/><ellipse cx="11" cy="16" rx="6" ry="11" fill="#d7a06b"/><ellipse cx="11" cy="16" rx="2.5" ry="6" fill="#80502f"/>',
+ stone:'<path d="m4 20 4-11 9-5 10 7 2 11-9 5H8Z" fill="#b2c2d2"/><path d="m8 9 9 4 10-2M17 13l-2 14" stroke="#edf5fb" stroke-width="2"/>',
+ iron:'<path d="m7 7 17-3 5 12-13 13L3 17Z" fill="#7893ad"/><path d="m7 7 9 7 8-10M16 14v15" stroke="#d9e8f4" stroke-width="2"/>'
+ };
+ return '<svg class="gw-pixel-icon" viewBox="0 0 32 32" aria-hidden="true" fill="none" stroke="#263b54" stroke-width="1.2" stroke-linejoin="round">'+(shapes[kind]||shapes.house)+'</svg>';
+}
 
 const buildingInfo = {
   sawmill: {name:"Лесопилка",icon:"sawmill",desc:"Увеличивает добычу дерева."},
