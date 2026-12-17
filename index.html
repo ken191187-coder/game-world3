@@ -317,7 +317,7 @@ a{color:var(--gold)}
 
 /* НАСТРОЙКИ */
 const SUPABASE_URL = "https://rooubdiygeevmvgkclex.supabase.co";
-const SUPABASE_KEY = "sb_publishable_Z-8zUHJJPWTb0nZIWDxibQ_Lav_k5P_";
+const SUPABASE_KEY = "sb_publishable_Z-8zUHJJPWTb0nZIWDxibQ_Lav_kP5_";
 const API_URL = SUPABASE_URL + "/functions/v1/gameworld-api";
 
 const tg = window.Telegram?.WebApp;
@@ -408,12 +408,13 @@ async function refresh() {
   const json = await api("load");
   const data = resultOf(json);
 
-  player = getState(data);
+  // API returns identity in data.player and the actual game state in data.game.
+  // Prefer game state so resources/buildings are not replaced by the identity object.
+  player = {
+    ...(data?.game && typeof data.game === "object" ? data.game : getState(data)),
+    xp_needed: Number(data?.xp_needed || 100)
+  };
   referral = data?.referral || json?.referral || {};
-
-  if (data?.player?.state) player = data.player.state;
-  if (data?.player && !data.player.state) player = data.player;
-  if (data?.game && !data?.player) player = data.game;
 
   referralLink = referral.link || "";
   render();
@@ -566,7 +567,7 @@ function renderFrames() {
       </button>
     `;
     item.querySelector("button").addEventListener("click",()=>{
-      if(isOwned) act("select_frame",{frame_id:frame.id});
+      if(isOwned) act("select_frame",{frame:frame.id});
     });
     box.appendChild(item);
   });
