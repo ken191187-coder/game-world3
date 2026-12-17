@@ -214,13 +214,75 @@ a{color:var(--gold)}
 @media(min-width:600px){
   .container{padding:20px}
 }
+
+/* Зимняя гирлянда главного экрана */
+.garland{
+  display:block;
+  width:min(100%,430px);
+  height:auto;
+  margin:12px auto 0;
+  overflow:visible;
+  filter:drop-shadow(0 3px 8px #0008);
+}
+.garland-wire{
+  fill:none;
+  stroke:#526579;
+  stroke-width:2.2;
+  stroke-linecap:round;
+}
+.garland-bulb{
+  transform-box:fill-box;
+  transform-origin:center;
+  animation:garlandGlow 2.8s ease-in-out infinite;
+}
+.garland-bulb:nth-of-type(2n){animation-delay:.45s}
+.garland-bulb:nth-of-type(3n){animation-delay:1s}
+.garland-bulb:nth-of-type(4n){animation-delay:1.55s}
+.garland-bulb:nth-of-type(5n){animation-delay:2s}
+@keyframes garlandGlow{
+  0%,100%{opacity:.72;filter:brightness(.9)}
+  45%{opacity:1;filter:brightness(1.55)}
+  60%{opacity:.88;filter:brightness(1.15)}
+}
+@media(prefers-reduced-motion:reduce){.garland-bulb{animation:none;opacity:1}}
+
 </style>
 </head>
 <body>
 
 <header>
-  <div class="logo">🌍 GAME WORLD</div>
+  <div class="logo">❄️ GAME WORLD ❄️</div>
   <div class="season">СЕЗОН I · ЗОВ СНЕЖНЫХ ЗЕМЕЛЬ</div>
+  <svg class="garland" viewBox="0 0 360 76" role="img" aria-label="Новогодняя гирлянда с разноцветными огоньками">
+    <path class="garland-wire" d="M5 10 C48 18 48 52 92 48 S143 13 181 22 S232 62 270 49 S319 17 355 24"/>
+    <g class="garland-bulb" style="animation-delay:0s">
+      <path d="M27 17v6" stroke="#526579" stroke-width="2"/><circle cx="27" cy="29" r="6" fill="#63d9ff"/>
+    </g>
+    <g class="garland-bulb" style="animation-delay:.35s">
+      <path d="M64 37v6" stroke="#526579" stroke-width="2"/><circle cx="64" cy="49" r="6" fill="#ffd36a"/>
+    </g>
+    <g class="garland-bulb" style="animation-delay:.7s">
+      <path d="M101 47v6" stroke="#526579" stroke-width="2"/><circle cx="101" cy="59" r="6" fill="#73e6a1"/>
+    </g>
+    <g class="garland-bulb" style="animation-delay:1.05s">
+      <path d="M137 35v6" stroke="#526579" stroke-width="2"/><circle cx="137" cy="47" r="6" fill="#ff8292"/>
+    </g>
+    <g class="garland-bulb" style="animation-delay:1.4s">
+      <path d="M174 20v6" stroke="#526579" stroke-width="2"/><circle cx="174" cy="32" r="6" fill="#63d9ff"/>
+    </g>
+    <g class="garland-bulb" style="animation-delay:1.75s">
+      <path d="M211 31v6" stroke="#526579" stroke-width="2"/><circle cx="211" cy="43" r="6" fill="#ffd36a"/>
+    </g>
+    <g class="garland-bulb" style="animation-delay:2.1s">
+      <path d="M248 54v6" stroke="#526579" stroke-width="2"/><circle cx="248" cy="66" r="6" fill="#73e6a1"/>
+    </g>
+    <g class="garland-bulb" style="animation-delay:2.45s">
+      <path d="M286 43v6" stroke="#526579" stroke-width="2"/><circle cx="286" cy="55" r="6" fill="#ff8292"/>
+    </g>
+    <g class="garland-bulb" style="animation-delay:2.8s">
+      <path d="M326 24v6" stroke="#526579" stroke-width="2"/><circle cx="326" cy="36" r="6" fill="#63d9ff"/>
+    </g>
+  </svg>
 </header>
 
 <main class="container">
