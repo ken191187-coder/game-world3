@@ -1122,7 +1122,7 @@ button{border-radius:10px!important;box-shadow:none!important}
 <path d="M0 305Q90 281 170 304T330 300T490 302T640 294V340H0Z" fill="url(#wsnow)"/><path d="M0 310q95-17 180 0t170-2 160 1 130-5" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"/><circle cx="333" cy="283" r="28" fill="url(#wglow)"/><path d="M333 282v26" stroke="#5b4636" stroke-width="5"/><path d="M322 282h22l-4-13h-14z" fill="#e4a948"/><g fill="#fff"><circle cx="40" cy="111" r="2.5"/><circle cx="254" cy="129" r="2"/><circle cx="324" cy="174" r="2.5"/><circle cx="578" cy="143" r="2"/><circle cx="467" cy="85" r="2.5"/></g></svg>
     <div class="gw-banner-shade"></div>
     <div class="gw-base-emblem">♜</div>
-    <div class="base-art-caption gw-base-caption"><span>ТВОЁ ПОСЕЛЕНИЕ</span><strong id="baseName">Снежное поселение</strong><small id="baseLevel">Уровень базы: 1</small></div>
+    <div class="base-art-caption gw-base-caption"><span>РАНГ ТВОЕГО ПОСЕЛЕНИЯ</span><strong id="baseName">Снежное поселение</strong><small id="baseLevel">Ступень развития базы: 1</small></div>
   </div>
 
   <div class="panel gw-player-card">
@@ -1550,7 +1550,7 @@ async function openCaseAnimated(type, info, actionName = "open_case", multiplier
     document.getElementById("caseRewardRarity").textContent = result.reward
       ? Object.entries(result.reward).map(([key,value]) => key + ": +" + value).join(" · ") + (result.risk_result ? " · " + (result.risk_result==="high"?"ПОБЕДА! Ставка окупилась":"ПРОИГРЫШ! Ставка потеряна полностью") : "")
       : "Редкость: " + rarity;
-    status.textContent = "Награда получена!";
+    status.textContent = result.risk_result === "lost_all" ? "Ставка проиграна. Все поставленные ресурсы потеряны." : "Награда получена!";
     reward.classList.add("show");
     skip.style.display = "none";
     done.classList.add("show");
@@ -1617,7 +1617,7 @@ function render() {
   document.getElementById("profileXp").textContent=num(xp);
   const baseLevel = Number(player.base_upgrades || 0) + 1;
   document.getElementById("baseName").textContent=baseName(baseLevel);
-  document.getElementById("baseLevel").textContent="Ступень развития: "+baseLevel;
+  document.getElementById("baseLevel").textContent="Ступень развития базы: "+baseLevel;
   const devBaseName=document.getElementById("devBaseName");
   const devBaseLevel=document.getElementById("devBaseLevel");
   if(devBaseName) devBaseName.textContent=baseName(baseLevel);
@@ -1775,7 +1775,7 @@ function renderCases(cases) {
   const artColor={normal:"#8a633c",miner:"#536e87",royal:"#70459b",imperial:"#96732e",winter:"#397fba",luck:"#3d876c"}[id]||"#397fba";
   let markup='<div class="case-art" style="--case-glow:'+artColor+'">'+caseArtwork(id)+'</div><div class="case-shelf-name">'+escapeHtml(info.name)+'</div><div class="case-shelf-desc">'+escapeHtml(info.desc)+'</div><div class="case-shelf-count">В наличии: ×'+count+'</div>';
   if(id==="luck"){
-   markup+='<button type="button" class="luck-config-toggle">'+(luckBetExpanded?'Свернуть настройки ставки':'🎲 Настроить ставку')+'</button>';
+   markup+='<div class="luck-key-hint">🔑 Стоимость: ×2 — 4 · ×4 — 8 · ×6 — 12 ключей</div><button type="button" class="luck-config-toggle">'+(luckBetExpanded?'Свернуть настройки ставки':'🎲 Настроить ставку')+'</button>';
    if(luckBetExpanded){
     markup+='<div class="luck-bet-panel"><div class="luck-bet-title">Выбери множитель</div><div class="luck-bet-options">';
     [2,4,6].forEach(value=>{const odds={2:"70%",4:"52%",6:"36%"};markup+='<button type="button" data-multiplier="'+value+'" class="luck-bet-option '+(selectedLuckMultiplier===value?'selected':'')+'"><b>×'+value+'</b><em>'+odds[value]+' шанс</em></button>';});
@@ -2038,6 +2038,9 @@ button:disabled{opacity:.45!important}
 .luck-bet-risk{font-size:12px!important;line-height:1.45;color:#e5d6aa;margin:9px 0}
 .luck-case-card .luck-open-button{width:100%;margin-top:10px}
 @media(max-width:420px){.luck-stake-row input{width:78px}.luck-bet-option b{font-size:21px!important}}
+</style>
+<style id="gw-luck-key-hint">
+.luck-key-hint{margin:9px 0 5px;text-align:center;font-size:11px;line-height:1.35;color:#f1d995}
 </style>
 </html>
 
