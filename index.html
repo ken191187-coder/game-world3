@@ -1080,6 +1080,8 @@ function closeCaseModal() {
 function frameLabel(id) {
   const names = {
     snow_basic:"Снежная рамка",
+    frost:"Ледяная рамка",
+    aurora:"Северное сияние",
     snow_forest:"Лесная рамка",
     ice_wolf:"Ледяной волк",
     northern_lights:"Северное сияние",
@@ -1131,7 +1133,7 @@ async function openCaseAnimated(type, info, actionName = "open_case") {
     if (!caseSkipRequested) {
       chest.classList.remove("shake"); chest.classList.add("open"); chest.textContent = "✨";
       const roulette=document.getElementById("caseRoulette"), track=document.getElementById("caseRouletteTrack");
-      const icons=["🪵","🪨","⛓️","💎","🪙","🗝️","🎁","❄️","👑"], labels=["Дерево","Камень","Железо","Кристалл","Монеты","Ключ","Подарок","Снег","Редкость"];
+      const icons=["🪵","🪨","⛓️","💎","🪙","🖼️"], labels=["Дерево","Камень","Железо","Кристаллы","Монеты","Рамка"];
       const cards=Array.from({length:27},(_,i)=>({icon:icons[(i*7+3)%icons.length],label:labels[(i*5+2)%labels.length]}));
       cards[23]={icon:result.reward_icon || (result.frame ? "🖼️" : "🎁"),label:result.reward_name || (result.frame ? frameLabel(result.frame) : "Награда")};
       track.innerHTML=cards.map(card=>'<div class="roulette-card"><b>'+escapeHtml(card.icon)+'</b><small>'+escapeHtml(card.label)+'</small></div>').join("");
