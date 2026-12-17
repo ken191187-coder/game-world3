@@ -1965,6 +1965,13 @@ function renderPlayerProfile(p){
 async function loadGameChat(silent=false){if(gwChatBusy)return;gwChatBusy=true;try{const d=resultOf(await api("chat_list"));gwIsAdmin=!!d.is_admin;const adminButton=document.getElementById("gwAdminOpen");if(adminButton)adminButton.hidden=!gwIsAdmin;renderGameChat(Array.isArray(d.messages)?d.messages:[]);}catch(e){if(!silent)toast(e.message||"Чат пока недоступен");}finally{gwChatBusy=false;}}
 async function sendGameChat(event){event.preventDefault();const input=document.getElementById("gwChatInput"),button=document.getElementById("gwChatSend"),message=input.value.trim();if(!message)return;button.disabled=true;try{await api("chat_send",{message});input.value="";await loadGameChat(true);}catch(e){toast(e.message||"Не удалось отправить сообщение");}finally{button.disabled=false;input.focus();}}
 
+
+let gwIsAdmin=false;
+function closeAdminPanel(){document.getElementById("gwAdminModal")?.classList.remove("open");}
+async function openAdminPanel(){document.getElementById("gwAdminModal")?.classList.add("open");await loadAdminPlayers();}
+async function loadAdminPlayers(){const box=document.getElementById("gwAdminPlayers");if(!box)return;box.textContent="Загружаем игроков…";try{const d=resultOf(await api("admin_players"));const list=d.players||[];box.innerHTML="";if(!list.length){box.textContent="Игроков пока нет";return;}list.forEach(p=>{const b=document.createElement("button");b.type="button";b.textContent=(p.first_name||p.username||"Игрок")+" · "+(p.username?"@"+p.username:"ID "+p.telegram_id)+" · ур. "+p.level+" · ключи "+p.keys;b.onclick=()=>{document.getElementById("gwAdminTarget").value=p.telegram_id;};box.appendChild(b);});}catch(e){box.textContent=e.message;}}
+async function adminDo(action,extra){const target=Number(document.getElementById("gwAdminTarget")?.value);if(!Number.isSafeInteger(target)||target<=0){toast("Сначала выбери игрока");return;}const status=document.getElementById("gwAdminStatus");try{resultOf(await api(action,{target,...extra}));if(status)status.textContent="Готово. Изменение применено к игроку "+target+".";await loadAdminPlayers();}catch(e){if(status)status.textContent=e.message;}}
+
 async function startGame() {
   if(!tg?.initData) {
     toast("Открой игру через Telegram-бота");
