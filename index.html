@@ -1699,7 +1699,7 @@ function renderBuildings(buildings) {
       return `<div class="base-cost-row"><span>${label.icon} ${label.name}</span><strong class="${enough?"cost-enough":"cost-missing"}">${num(have)} / ${num(amount)}${enough?" ✓":" · не хватает "+num(amount-have)}</strong></div>`;
     }).join("");
     const item=document.createElement("div");
-    item.className="item";
+    item.className="item gw-building-card";
     item.innerHTML=`
       <div class="row">
         <div class="item-heading">${gwPixelIcon(info.icon)}<span class="item-title">${info.name}</span></div>
@@ -1895,39 +1895,22 @@ async function copyReferral() {
 async function loadTop(type="base") {
   const box=document.getElementById("leaderboard");
   box.innerHTML='<div class="empty">Загружаем рейтинг...</div>';
-
   try {
-    const json=await api("leaderboard",{type});
-    const result=resultOf(json);
-    const list=Array.isArray(result) ? result :
-      Array.isArray(result?.leaderboard) ? result.leaderboard :
-      Array.isArray(result?.players) ? result.players : [];
-
+    const result=resultOf(await api("leaderboard",{type}));
+    const list=Array.isArray(result)?result:Array.isArray(result?.leaderboard)?result.leaderboard:Array.isArray(result?.players)?result.players:[];
     box.innerHTML="";
-    if(!list.length) {
-      box.innerHTML='<div class="empty">Пока нет игроков в рейтинге.</div>';
-      return;
-    }
-
+    if(!list.length){box.innerHTML='<div class="empty">'+(type==="referrals"?"Пока никто не пригласил друзей. Здесь появятся только игроки с приглашениями.":"Пока нет игроков в рейтинге.")+'</div>';return;}
     list.forEach((item,index)=>{
-      const row=document.createElement("div");
-      row.className="list-row";
-      const place=item.place || index+1;
-      const name=item.name || item.username || "Игрок";
-      const score=type==="referrals"
-        ? (item.referrals_count ?? item.referrals ?? 0)+" приглаш."
-        : "База "+(item.base ?? item.base_level ?? 1);
-      row.innerHTML=`
-        <span>${place}. ${escapeHtml(name)}</span>
-        <strong>${escapeHtml(String(score))}</strong>
-      `;
-      box.appendChild(row);
+      const row=document.createElement("button");row.type="button";row.className="list-row gw-top-player";row.addEventListener("click",()=>openPlayerProfile(Number(item.telegram_id)));
+      const avatar=document.createElement("span");avatar.className="gw-top-avatar";
+      if(item.avatar_url){const img=document.createElement("img");img.src=item.avatar_url;img.alt="";avatar.appendChild(img);}
+      else avatar.textContent=(item.name||"❄").trim().charAt(0).toUpperCase()||"❄";
+      const name=document.createElement("span");name.className="gw-top-name";name.textContent=(item.place||index+1)+". "+(item.name||item.username||"Игрок");
+      const score=document.createElement("strong");score.textContent=type==="referrals"?(item.referrals_count??item.referrals??0)+" приглаш.":"База "+(item.base??item.base_level??1);
+      row.append(avatar,name,score);box.appendChild(row);
     });
-  } catch(error) {
-    box.innerHTML='<div class="empty">'+escapeHtml(error.message)+'</div>';
-  }
+  }catch(error){box.innerHTML='<div class="empty">'+escapeHtml(error.message)+'</div>';}
 }
-
 function escapeHtml(value) {
   return String(value).replace(/[&<>"']/g,char=>({
     "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"
@@ -2155,6 +2138,41 @@ button:disabled{opacity:.45!important}
 .luck-case-card .luck-open-button{opacity:1!important;filter:none!important}
 .luck-bet-dialog .luck-confirm-button:disabled{opacity:.42;filter:grayscale(.5);cursor:not-allowed}
 .luck-bet-dialog .case-key-cost{margin-top:12px;padding:10px;border:1px solid #d8bd7066;border-radius:12px;text-align:center;color:#ffe6a3;background:#132d40}
+</style>
+<style id="gw-player-top-buildings-crown-v3">
+#devBuildings{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px!important;align-items:stretch}
+#devBuildings .gw-building-card{min-width:0;margin:0!important;padding:12px!important;display:flex;flex-direction:column;gap:8px;background:linear-gradient(155deg,#194b60,#123448 65%,#173c3a)!important;border:1px solid #8bb6b866!important;border-radius:18px!important;box-shadow:inset 0 1px #fff3,0 8px 20px #020b1844!important}
+#devBuildings .gw-building-card .row{align-items:center;gap:6px;flex-wrap:wrap}
+#devBuildings .gw-building-card .item-heading{display:flex;align-items:center;gap:7px;min-width:0}
+#devBuildings .gw-building-card .item-title{font-size:14px;font-weight:850}
+#devBuildings .gw-building-card .gw-pixel-icon{width:36px;height:36px;flex:none}
+#devBuildings .gw-building-card .item-desc{font-size:12px;line-height:1.35;min-height:32px}
+#devBuildings .gw-building-card .base-cost-title{font-size:11px;margin-top:auto}
+#devBuildings .gw-building-card .base-cost-row{font-size:11px;display:flex;justify-content:space-between;gap:5px}
+#devBuildings .gw-building-card button{width:100%;font-size:12px;padding:10px 5px}
+.gw-top-player{display:flex!important;align-items:center;gap:10px;width:100%;text-align:left;cursor:pointer}
+.gw-top-player:active{transform:scale(.99)}
+.gw-top-avatar{width:38px;height:38px;flex:none;border-radius:50%;display:grid;place-items:center;overflow:hidden;background:linear-gradient(145deg,#d8bb72,#8ce4f2,#46658f);color:#102b40;font-weight:900;border:2px solid #f5d88e;box-shadow:0 0 10px #b7edff66}
+.gw-top-avatar img{width:100%;height:100%;object-fit:cover}
+.gw-top-name{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.gw-public-avatar.avatar-frame.ice_crown,.avatar-frame.ice_crown{
+ position:relative!important;isolation:isolate!important;overflow:visible!important;border-radius:50%!important;padding:10px!important;
+ background:conic-gradient(from 0deg,#fff8d8,#77eaff 12%,#b6a0f2 23%,#f8df9a 36%,#7de5ef 50%,#fff2c0 64%,#a77bd8 78%,#fff8d8)!important;
+ box-shadow:0 0 0 2px #fff6d5,0 0 0 5px #c79a49,0 0 0 8px #dffaff66,0 0 26px #9beaffbb,0 0 42px #edca7866!important;
+}
+.gw-public-avatar.avatar-frame.ice_crown:before,.avatar-frame.ice_crown:before{
+ content:"";position:absolute;z-index:7;pointer-events:none;left:-3%;right:-3%;top:-28%;height:58%;
+ background:linear-gradient(155deg,#fffde9 0%,#b9f8ff 18%,#f9e5a6 32%,#bd833d 48%,#fff4c6 62%,#80d9ee 78%,#fff 100%);
+ clip-path:polygon(0 78%,7% 43%,17% 59%,24% 5%,34% 53%,43% 0,51% 50%,62% 8%,71% 57%,81% 2%,88% 58%,96% 38%,100% 80%,88% 100%,12% 100%);
+ filter:drop-shadow(0 3px 2px #07192c) drop-shadow(0 0 7px #b9f7ff) drop-shadow(0 0 12px #e9c56d);
+}
+.gw-public-avatar.avatar-frame.ice_crown:after,.avatar-frame.ice_crown:after{
+ content:"✦";position:absolute;z-index:8;pointer-events:none;left:43%;top:-34%;font-size:22px;color:#fff8cf;text-shadow:0 0 4px white,0 0 12px #9deaff,0 0 20px #f4d47c;
+}
+.gw-public-avatar.avatar-frame.ice_crown img,.gw-public-avatar.avatar-frame.ice_crown .avatar-inner,.avatar-frame.ice_crown img,.avatar-frame.ice_crown .avatar-inner{
+ position:relative;z-index:2;border:3px double #fff2c2!important;border-radius:50%!important;box-shadow:inset 0 0 15px #d7f8ff,0 0 12px #fff1bf;
+}
+@media(max-width:360px){#devBuildings{gap:8px!important}#devBuildings .gw-building-card{padding:9px!important}#devBuildings .gw-building-card .item-title{font-size:12px}}
 </style>
 </html>
 
