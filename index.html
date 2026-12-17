@@ -1489,7 +1489,10 @@ function frameLabel(id) {
   return names[id] || "Особая рамка";
 }
 
-async function openCaseAnimated(type, info, actionName = "open_case") {
+let selectedLuckMultiplier = 2;
+const luckStakeText = {2:"4 ключа · 20 дерева · 10 камня",4:"8 ключей · 40 дерева · 20 камня · 5 железа",6:"12 ключей · 60 дерева · 30 камня · 10 железа"};
+function chooseLuckMultiplier(value){selectedLuckMultiplier=Number(value);renderCases(player.cases || {});}
+async function openCaseAnimated(type, info, actionName = "open_case", multiplier = null) {
   if (busy) return;
   busy = true;
   caseSkipRequested = false;
@@ -1519,7 +1522,7 @@ async function openCaseAnimated(type, info, actionName = "open_case") {
   try {
     // The server decides and saves the real reward before the animation starts.
     status.textContent = "Проверяем содержимое...";
-    const json = await api(actionName, actionName === "daily_case" ? {} : {type});
+    const json = await api(actionName, actionName === "daily_case" ? {} : {type,...(type === "luck" ? {multiplier:Number(multiplier || selectedLuckMultiplier)} : {})});
     const result = resultOf(json);
     const rarity = String(result.rarity || "Обычная");
     const itemName = result.frame ? frameLabel(result.frame) : "Награда из кейса";
@@ -1548,7 +1551,7 @@ async function openCaseAnimated(type, info, actionName = "open_case") {
       rarity === "Редкая" ? "✨" : "🎁");
     document.getElementById("caseRewardName").textContent = result.reward_name || itemName;
     document.getElementById("caseRewardRarity").textContent = result.reward
-      ? Object.entries(result.reward).map(([key,value]) => key + ": +" + value).join(" · ")
+      ? Object.entries(result.reward).map(([key,value]) => key + ": +" + value).join(" · ") + (result.risk_result ? " · " + (result.risk_result==="high"?"Крупная награда!":"Риск: небольшая награда") : "")
       : "Редкость: " + rarity;
     status.textContent = "Награда получена!";
     reward.classList.add("show");
@@ -1766,31 +1769,25 @@ function closeCaseShelf() {
 }
 
 function renderCases(cases) {
-  const box=document.getElementById("caseShelfGrid");
-  if (!box) return;
-  box.innerHTML="";
-  Object.entries(caseInfo).forEach(([id,info])=>{
-    const count=Number(cases[id]||0);
-    const item=document.createElement("div");
-    item.className="case-shelf-card";
-    item.innerHTML=`
-      <div class="case-art" style="--case-glow:${id==="normal"?"#8a633c":id==="miner"?"#536e87":id==="royal"?"#70459b":id==="imperial"?"#96732e":"#397fba"}">${caseArtwork(id)}</div>
-      <div class="case-shelf-name">${info.name}</div>
-      <div class="case-shelf-desc">${info.desc}</div>
-      <div class="case-shelf-count">В наличии: ×${count}</div>
-      <div class="case-key-cost">🔑 Для открытия: ${({normal:1,miner:2,royal:4,imperial:6,winter:3,luck:3})[id] || 1} ключа</div>
-      <button class="secondary" ${count<=0?"disabled":""}>Открыть</button>
-    `;
-    item.querySelector("button").addEventListener("click",()=>{
-      if(count>0) {
-        closeCaseShelf();
-        openCaseAnimated(id,info);
-      }
-    });
-    box.appendChild(item);
-  });
+ const box=document.getElementById("caseShelfGrid"); if(!box)return; box.innerHTML="";
+ Object.entries(caseInfo).forEach(([id,info])=>{
+  const count=Number(cases[id]||0), item=document.createElement("div");
+  item.className="case-shelf-card"+(id==="luck"?" luck-case-card":"");
+  const artColor={normal:"#8a633c",miner:"#536e87",royal:"#70459b",imperial:"#96732e",winter:"#397fba",luck:"#3d876c"}[id]||"#397fba";
+  let markup='<div class="case-art" style="--case-glow:'+artColor+'">'+caseArtwork(id)+'</div><div class="case-shelf-name">'+escapeHtml(info.name)+'</div><div class="case-shelf-desc">'+escapeHtml(info.desc)+'</div><div class="case-shelf-count">В наличии: ×'+count+'</div>';
+  const keyCost={normal:1,miner:2,royal:4,imperial:6,winter:3,luck:4}[id]||1;
+  markup+='<div class="case-key-cost">🔑 Для открытия: '+keyCost+' ключа</div>';
+  if(id==="luck"){
+   markup+='<div class="luck-bet-title">🎲 Выбери множитель и ставку</div><div class="luck-bet-options">';
+   [2,4,6].forEach(value=>{const odds={2:"70% шанс крупной награды",4:"52% шанс крупной награды",6:"36% шанс крупной награды"};markup+='<button type="button" data-multiplier="'+value+'" class="luck-bet-option '+(selectedLuckMultiplier===value?'selected':'')+'"><b>×'+value+'</b><small>'+luckStakeText[value]+'</small><em>'+odds[value]+'</em></button>';});
+   markup+='</div><div class="luck-bet-risk">Высокий множитель даёт шанс на большую добычу, но при неудаче награда будет меньше. Ставка списывается при открытии.</div>';
+  }
+  markup+='<button class="secondary luck-open-button" '+(count<=0?'disabled':'')+'>'+(id==="luck"?'Открыть с выбранной ставкой':'Открыть')+'</button>'; item.innerHTML=markup;
+  item.querySelectorAll('[data-multiplier]').forEach(button=>button.addEventListener('click',()=>chooseLuckMultiplier(Number(button.dataset.multiplier))));
+  item.querySelector('.luck-open-button').addEventListener('click',()=>{if(count>0){const mult=id==="luck"?selectedLuckMultiplier:null;closeCaseShelf();openCaseAnimated(id,info,"open_case",mult);}});
+  box.appendChild(item);
+ });
 }
-
 function renderFrames() {
   const box=document.getElementById("frames");
   if (!box) return;
@@ -1941,6 +1938,30 @@ async function startGame() {
 
 startGame();
 </script>
+<style id="gw-festive-refresh">
+:root{--winter-ink:#071b2b;--winter-blue:#10334b;--winter-pine:#123f3b;--winter-gold:#f5d47b;--winter-ice:#bfeeff;--winter-berry:#c75b73}
+body{background:radial-gradient(ellipse at 50% -12%,#285b72 0,#102d43 42%,#071827 100%)!important;background-attachment:fixed!important;color:#f4f7ff}
+header,.topbar,.tabs{background:linear-gradient(135deg,#123b4b,#0a2034 62%,#173d3b)!important;border-color:#b78d43!important;box-shadow:0 8px 26px #020b18aa,inset 0 1px #fff2!important}
+.panel,.card,.profile-showcase,.case-shelf-card,.case-dialog,.case-shelf-dialog,.gw-chat-sheet,.stat,.item,.action{background:linear-gradient(145deg,#174458 0%,#102f43 55%,#123c39 100%)!important;border:1px solid #527f83!important;box-shadow:0 12px 28px #020b1855,inset 0 1px #fff2!important;border-radius:20px!important}
+.profile-showcase,.base-art{border:2px solid #d6ad52!important;box-shadow:0 0 0 3px #f6d88a20,0 12px 28px #020b1866!important}
+.primary,button.primary,.case-shelf-card button,.secondary{border-radius:15px!important;background:linear-gradient(125deg,#e5b957,#ffdf94 52%,#d9a94c)!important;color:#18283a!important;border:1px solid #ffe9ae!important;box-shadow:0 5px 16px #d7a94b33!important;font-weight:900!important}
+button:disabled{opacity:.45!important}
+.tab.active,.tabs .active{background:linear-gradient(145deg,#72532c,#234e55)!important;color:#ffe29b!important;border:1px solid #f2d27e!important}
+.gw-chat-sheet{background:linear-gradient(155deg,#174455,#102d43 60%,#123d39)!important;border:1px solid #e3c16e!important}
+.gw-chat-head{background:linear-gradient(90deg,#1c504d,#18384e)!important;border-bottom:1px solid #e3c16e66!important}
+.gw-chat-msg{background:linear-gradient(135deg,#214a59,#18384a)!important;border:1px solid #6e9d9a!important;border-radius:16px!important}
+.gw-chat-msg.mine{background:linear-gradient(135deg,#6b3b50,#3e4057)!important;border-color:#d58b9b!important}
+#gwChatInput{background:#0d2638!important;border-color:#6e9d9a!important;border-radius:14px!important}.gw-chat-compose{background:#0b2435!important}
+.gw-brand .logo,.season{text-shadow:0 2px 12px #e9c76a44}.case-shelf-title,.panel h2,.panel h3{color:#ffe4a0!important}.case-art{filter:drop-shadow(0 6px 12px #0006)}
+.luck-bet-title{font-size:13px;font-weight:900;color:#ffe6a7;margin:12px 0 8px}
+.luck-bet-options{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin-bottom:9px}
+.luck-bet-option{min-width:0;min-height:100px;padding:9px 5px;border-radius:14px!important;border:1px solid #789b9d!important;background:linear-gradient(155deg,#1d4c56,#182e45)!important;color:#f4f7ff!important;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px}
+.luck-bet-option b{font-size:22px;color:#ffdf91}.luck-bet-option small{font-size:9px;line-height:1.35;color:#d7e8e9}.luck-bet-option em{font-size:9px;font-style:normal;color:#b9efdf;font-weight:800}
+.luck-bet-option.selected{border:2px solid #ffdc83!important;background:linear-gradient(155deg,#5a5039,#1d4850)!important;box-shadow:0 0 0 2px #f9d57b30,0 0 18px #f5d47b33!important}
+.luck-bet-risk{font-size:11px;line-height:1.4;color:#f0d8b1;background:#081e30aa;border:1px solid #8b7956;border-radius:11px;padding:9px;margin-bottom:10px}
+.luck-case-card{border-color:#c59b55!important;background:linear-gradient(145deg,#315d51,#15374a 55%,#5b3d47)!important}
+@media(max-width:380px){.luck-bet-option{padding:7px 3px}.luck-bet-option small,.luck-bet-option em{font-size:8px}}
+</style>
 </body>
 </html>
 
