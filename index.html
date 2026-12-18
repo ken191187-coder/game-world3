@@ -1118,7 +1118,15 @@ button{border-radius:10px!important;box-shadow:none!important}
 .roulette-card.frame-drop small{color:#ffe4a0;font-weight:800}
 @media(prefers-reduced-motion:reduce){.luck-burn-visual.show,.luck-burn-square{animation:none;opacity:1;transform:none}}
 </style>
-</head>
+<style id="gw-luck-roulette-outcomes">
+#caseRoulette{position:relative}
+#caseRoulette .luck-burn-visual.in-roulette{display:block;position:absolute;z-index:5;left:50%;bottom:8px;transform:translateX(-50%);width:max-content;max-width:90%;margin:0;padding:7px 10px;border:1px solid #ff9a68;border-radius:12px;background:#261b2beF;box-shadow:0 0 16px #f06b4d88;pointer-events:none;animation:luckBurnReveal .25s ease both}
+#caseRoulette .luck-burn-caption{font-size:10px;margin-bottom:4px}
+#caseRoulette .luck-burn-grid{gap:4px}
+#caseRoulette .luck-burn-square{width:23px;height:23px;font-size:16px}
+#caseRouletteTrack .roulette-card.luck-outcome-card{border:1px solid #e8c878;background:linear-gradient(145deg,#193c52,#102638);min-width:72px}
+#caseRouletteTrack .roulette-card.luck-outcome-card small{font-weight:900;color:#ffe5a0;white-space:normal;text-align:center}
+</style></head>
 <body>
 
 <header class="gw-header">
@@ -1568,22 +1576,40 @@ async function openCaseAnimated(type, info, actionName = "open_case", multiplier
     if (!caseSkipRequested) {
       chest.classList.remove("shake"); chest.classList.add("open"); chest.textContent = "✨";
       const roulette=document.getElementById("caseRoulette"), track=document.getElementById("caseRouletteTrack");
+      const isLuck=type==="luck";
       const icons=["🪵","🪨","⛓️","💎","🪙","🖼️"], labels=["Дерево","Камень","Железо","Кристаллы","Монеты","Рамка"];
-      const cards=Array.from({length:27},(_,i)=>({icon:icons[(i*7+3)%icons.length],label:labels[(i*5+2)%labels.length]}));
+      const cards=isLuck
+        ? Array.from({length:27},(_,i)=>i%2===0?{icon:"🏆",label:"ПОБЕДА"}:{icon:"🔥",label:"СТАВКА СГОРЕЛА"})
+        : Array.from({length:27},(_,i)=>({icon:icons[(i*7+3)%icons.length],label:labels[(i*5+2)%labels.length]}));
       // Показываем в рулетке настоящие возможные рамки этого типа кейса.
-      const framePools={
-        royal:[["aurora","🌌"],["northern_lights","✨"],["ice_wolf","🐺"]],
-        imperial:[["emperor","👑"],["frost_guardian","🛡️"],["ice_crown","👑"],["snow_emperor","🏔️"]],
-        winter:[["northern_lights","✨"],["frost_guardian","🛡️"]]
-      };
-      const ownedFrames=Array.isArray(player.frames)?player.frames:[];
-      const possibleFrames=(framePools[type]||[]).filter(([id])=>!ownedFrames.includes(id));
-      const frameSlots=[4,9,14,19];
-      possibleFrames.forEach(([id,icon],index)=>{
-        cards[frameSlots[index]]={icon,label:frameLabel(id),frameDrop:true};
-      });
-      cards[23]={icon:result.reward_icon || (result.frame ? "🖼️" : "🎁"),label:result.reward_name || (result.frame ? frameLabel(result.frame) : "Награда")};
-      track.innerHTML=cards.map(card=>'<div class="roulette-card'+(card.frameDrop||card.icon==="🖼️"?" frame-drop":"")+'"><b>'+escapeHtml(card.icon)+'</b><small>'+escapeHtml(card.label)+'</small></div>').join("");
+      if(!isLuck){
+        const framePools={
+          royal:[["aurora","🌌"],["northern_lights","✨"],["ice_wolf","🐺"]],
+          imperial:[["emperor","👑"],["frost_guardian","🛡️"],["ice_crown","👑"],["snow_emperor","🏔️"]],
+          winter:[["northern_lights","✨"],["frost_guardian","🛡️"]]
+        };
+        const ownedFrames=Array.isArray(player.frames)?player.frames:[];
+        const possibleFrames=(framePools[type]||[]).filter(([id])=>!ownedFrames.includes(id));
+        const frameSlots=[4,9,14,19];
+        possibleFrames.forEach(([id,icon],index)=>{
+          cards[frameSlots[index]]={icon,label:frameLabel(id),frameDrop:true};
+        });
+      }
+      const luckWon=result.risk_result==="high";
+      cards[23]=isLuck
+        ? (luckWon?{icon:"🏆",label:"ПОБЕДА"}:{icon:"🔥",label:"СТАВКА СГОРЕЛА"})
+        : {icon:result.reward_icon || (result.frame ? "🖼️" : "🎁"),label:result.reward_name || (result.frame ? frameLabel(result.frame) : "Награда")};
+      track.innerHTML=cards.map(card=>'<div class="roulette-card'+(isLuck?' luck-outcome-card':(card.frameDrop||card.icon==="🖼️"?" frame-drop":""))+'"><b>'+escapeHtml(card.icon)+'</b><small>'+escapeHtml(card.label)+'</small></div>').join("");
+      const burnVisual=document.getElementById("luckBurnVisual");
+      if(burnVisual){
+        burnVisual.innerHTML="";
+        burnVisual.classList.remove("show","in-roulette");
+        if(isLuck && result.risk_result==="lost_all"){
+          const squares=[2,4,6].includes(Number(result.multiplier))?Number(result.multiplier):Number(multiplier||selectedLuckMultiplier);
+          burnVisual.innerHTML='<div class="luck-burn-caption">🔥 СТАВКА СГОРАЕТ</div><div class="luck-burn-grid">'+Array.from({length:squares},(_,i)=>'<span class="luck-burn-square" style="--burn-delay:'+i*160+'ms">▦</span>').join("")+'</div>';
+          burnVisual.classList.add("in-roulette");
+        }
+      }
       roulette.classList.add("show"); track.style.transition="none"; track.style.transform="translateX(0)"; void track.offsetWidth;
       const offset=12+23*79+36-roulette.clientWidth/2;
       track.style.transition="transform 5.2s cubic-bezier(.08,.72,.08,1)"; track.style.transform="translateX(-"+offset+"px)";
@@ -1592,29 +1618,21 @@ async function openCaseAnimated(type, info, actionName = "open_case", multiplier
     }
 
     document.getElementById("caseRoulette")?.classList.remove("show");
-    document.getElementById("caseRewardIcon").textContent = result.reward_icon ||
-      (rarity === "Императорская" ? "👑" :
-      rarity === "Эпическая" ? "💠" :
-      rarity === "Редкая" ? "✨" : "🎁");
-    document.getElementById("caseRewardName").textContent = result.reward_name || itemName;
-    document.getElementById("caseRewardRarity").textContent = result.reward
-      ? Object.entries(result.reward).map(([key,value]) => key + ": +" + value).join(" · ") + (result.risk_result ? " · " + (result.risk_result==="high"?"ПОБЕДА! Ставка окупилась":"ПРОИГРЫШ! Ставка потеряна полностью") : "")
-      : "Редкость: " + rarity;
+    const isLuckResult=type==="luck";
+    document.getElementById("caseRewardIcon").textContent = isLuckResult
+      ? (result.risk_result==="high"?"🏆":"🔥")
+      : (result.reward_icon || (rarity === "Императорская" ? "👑" : rarity === "Эпическая" ? "💠" : rarity === "Редкая" ? "✨" : "🎁"));
+    document.getElementById("caseRewardName").textContent = isLuckResult
+      ? (result.risk_result==="high"?"ПОБЕДА!":"СТАВКА СГОРЕЛА")
+      : (result.reward_name || itemName);
+    document.getElementById("caseRewardRarity").textContent = isLuckResult
+      ? (result.risk_result==="high"?"Ставка выиграла · множитель ×"+Number(result.multiplier||multiplier||selectedLuckMultiplier):"Вся поставленная ставка потеряна")
+      : (result.reward ? Object.entries(result.reward).map(([key,value]) => key + ": +" + value).join(" · ") : "Редкость: " + rarity);
     const burnVisual=document.getElementById("luckBurnVisual");
-    if(burnVisual){
-      burnVisual.innerHTML="";
-      burnVisual.classList.remove("show");
-      if(type==="luck" && result.risk_result==="lost_all"){
-        const squares=[2,4,6].includes(Number(result.multiplier))?Number(result.multiplier):Number(multiplier||selectedLuckMultiplier);
-        burnVisual.innerHTML='<div class="luck-burn-caption">💥 Ставка сгорела · ×'+squares+'</div><div class="luck-burn-grid">'+Array.from({length:squares},(_,i)=>'<span class="luck-burn-square" style="--burn-delay:'+i*110+'ms">▦</span>').join("")+'</div>';
-        requestAnimationFrame(()=>burnVisual.classList.add("show"));
-      }
-    }
-    status.textContent = result.risk_result === "lost_all"
-      ? "💥 Ставка сгорела. Все поставленные ресурсы потеряны."
-      : result.risk_result === "high"
-        ? "🎉 ПОБЕДА! Ставка умножена ×"+Number(result.multiplier||multiplier||selectedLuckMultiplier)+"."
-        : "Награда получена!";
+    if(burnVisual){burnVisual.classList.remove("show","in-roulette");burnVisual.innerHTML="";}
+    status.textContent = isLuckResult
+      ? (result.risk_result === "lost_all" ? "🔥 СТАВКА СГОРЕЛА" : "🏆 ПОБЕДА!")
+      : "Награда получена!";
     reward.classList.add("show");
     skip.style.display = "none";
     done.classList.add("show");
