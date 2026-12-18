@@ -1794,17 +1794,17 @@ const luckStakeInputs = {wood:0,stone:0,iron:0,gems:0,coins:0};
 function renderCases(cases) {
  const box=document.getElementById("caseShelfGrid"); if(!box)return; box.innerHTML="";
  Object.entries(caseInfo).forEach(([id,info])=>{
-  const count=Number(cases[id]||0),item=document.createElement("div");
+  const count=Number(cases[id]||0),keys=Number(player.resources?.keys||0),item=document.createElement("div");
   item.className="case-shelf-card"+(id==="luck"?" luck-case-card":"");
   const artColor={normal:"#8a633c",miner:"#536e87",royal:"#70459b",imperial:"#96732e",winter:"#397fba",luck:"#3d876c"}[id]||"#397fba";
   let markup='<div class="case-art" style="--case-glow:'+artColor+'">'+caseArtwork(id)+'</div><div class="case-shelf-name">'+escapeHtml(info.name)+'</div><div class="case-shelf-desc">'+escapeHtml(info.desc)+'</div><div class="case-shelf-count">В наличии: ×'+count+'</div>';
   const keyCost={normal:1,miner:2,royal:4,imperial:6,winter:3,luck:3}[id]||1;
-  markup+='<div class="case-key-cost">🔑 Для открытия: '+keyCost+' ключей</div>';
-  markup+='<button class="secondary luck-open-button" '+(id!=="luck"&&count<=0?'disabled':'')+'>'+(id==="luck"?"Посмотреть кейс":"Открыть")+'</button>';
+  markup+='<div class="case-key-cost">🔑 Для открытия: '+keyCost+' ключей · у тебя: '+keys+'</div>';
+  markup+='<button class="secondary luck-open-button" '+(id!=="luck"&&keys<keyCost?'disabled':'')+'>'+(id==="luck"?"Посмотреть кейс":keys<keyCost?"Не хватает ключей":"Открыть за ключи")+'</button>';
   item.innerHTML=markup;
   item.querySelector(".luck-open-button").addEventListener("click",()=>{
    if(id==="luck"){openLuckBetModal();return;}
-   if(count<=0)return;
+   if(Number(player.resources?.keys||0)<keyCost){toast("Для открытия нужно "+keyCost+" ключей.");return;}
    closeCaseShelf();openCaseAnimated(id,info,"open_case");
   });
   box.appendChild(item);
@@ -1828,7 +1828,7 @@ function renderLuckBetModal(){
  const update=()=>{const target=box.querySelector("#luckPayoutValues");if(!target)return;const rows=Object.entries(luckStakeInputs).filter(([,v])=>Number(v)>0);target.innerHTML=rows.length?rows.map(([key,v])=>'<span>'+({wood:"🪵 Дерево",stone:"🪨 Камень",iron:"⛓️ Железо",gems:"💎 Самоцветы",coins:"🪙 Монеты"}[key])+': <b>'+num(Number(v)*selectedLuckMultiplier)+'</b></span>').join(""):'<span>Добавь ресурсы в ставку</span>';};
  box.querySelectorAll("[data-multiplier]").forEach(button=>button.addEventListener("click",()=>{selectedLuckMultiplier=Number(button.dataset.multiplier);renderLuckBetModal();}));
  box.querySelectorAll("[data-stake-resource]").forEach(input=>input.addEventListener("input",()=>{const key=input.dataset.stakeResource,have=Number(player.resources?.[key]||0);luckStakeInputs[key]=Math.max(0,Math.min(have,Math.floor(Number(input.value)||0)));if(Number(input.value)!==luckStakeInputs[key])input.value=String(luckStakeInputs[key]);update();}));
- box.querySelector(".luck-confirm-button").addEventListener("click",()=>{if(Number(player.resources?.keys||0)<3){showToast("Для открытия нужно 3 ключа");return;}if(!Object.values(luckStakeInputs).some(v=>Number(v)>0)){showToast("Укажи хотя бы один ресурс для ставки");return;}const stake={...luckStakeInputs};closeLuckBetModal();closeCaseShelf();openCaseAnimated("luck",caseInfo.luck,"open_case",selectedLuckMultiplier,stake);});
+ box.querySelector(".luck-confirm-button").addEventListener("click",()=>{if(Number(player.resources?.keys||0)<3){toast("Для открытия нужно 3 ключа");return;}if(!Object.values(luckStakeInputs).some(v=>Number(v)>0)){toast("Укажи хотя бы один ресурс для ставки");return;}const stake={...luckStakeInputs};closeLuckBetModal();closeCaseShelf();openCaseAnimated("luck",caseInfo.luck,"open_case",selectedLuckMultiplier,stake);});
  update();
 }
 function renderFrames() {
