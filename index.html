@@ -1106,6 +1106,18 @@ button{border-radius:10px!important;box-shadow:none!important}
 .gw-top-place{flex:none;padding:6px 8px;border:1px solid #d6b65e;border-radius:10px;background:linear-gradient(145deg,#243f57,#162b43);color:#ffe09a;font-size:11px;white-space:nowrap;box-shadow:inset 0 1px #ffffff24}
 @media(max-width:380px){.gw-top-place{font-size:10px;padding:5px 6px}.gw-top-player{gap:7px!important}}
 </style>
+<style id="gw-luck-burn-and-frame-roulette">
+.luck-burn-visual{display:none;margin:13px auto 0;padding:11px 9px;border:1px solid #d86a58;border-radius:13px;background:linear-gradient(145deg,#321e2b,#1a2636);max-width:290px}
+.luck-burn-visual.show{display:block;animation:luckBurnReveal .35s ease both}
+.luck-burn-caption{font-size:12px;font-weight:900;color:#ffb18e;margin-bottom:9px}
+.luck-burn-grid{display:flex;justify-content:center;gap:7px;flex-wrap:wrap}
+.luck-burn-square{display:grid;place-items:center;width:31px;height:31px;border:1px solid #ff9a68;border-radius:7px;background:linear-gradient(145deg,#ffbd70,#d84d35 55%,#491e2c);color:#fff2d6;font-size:21px;text-shadow:0 1px 5px #5b1720;box-shadow:0 0 9px #f06b4d77;opacity:0;transform:scale(.4) rotate(-18deg);animation:luckSquareBurn .55s ease forwards;animation-delay:var(--burn-delay)}
+@keyframes luckBurnReveal{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+@keyframes luckSquareBurn{0%{opacity:0;transform:scale(.4) rotate(-18deg);filter:brightness(1.8)}65%{opacity:1;transform:scale(1.13) rotate(5deg);filter:brightness(1.4)}100%{opacity:1;transform:scale(1) rotate(0);filter:brightness(.85)}}
+.roulette-card.frame-drop{border-color:#f1d27b;background:linear-gradient(145deg,#5b4b37,#283e57);box-shadow:inset 0 0 12px #f6d88c33,0 0 8px #f1d27b33}
+.roulette-card.frame-drop small{color:#ffe4a0;font-weight:800}
+@media(prefers-reduced-motion:reduce){.luck-burn-visual.show,.luck-burn-square{animation:none;opacity:1;transform:none}}
+</style>
 </head>
 <body>
 
@@ -1306,6 +1318,7 @@ button{border-radius:10px!important;box-shadow:none!important}
       <div id="caseRewardIcon" class="case-reward-icon">✨</div>
       <div id="caseRewardName" class="case-reward-name">Награда</div>
       <div id="caseRewardRarity" class="case-reward-rarity">Обычная</div>
+      <div id="luckBurnVisual" class="luck-burn-visual" aria-live="polite"></div>
     </div>
     <div class="case-actions">
       <button id="caseSkip" class="case-skip" type="button">Пропустить</button>
@@ -1557,8 +1570,20 @@ async function openCaseAnimated(type, info, actionName = "open_case", multiplier
       const roulette=document.getElementById("caseRoulette"), track=document.getElementById("caseRouletteTrack");
       const icons=["🪵","🪨","⛓️","💎","🪙","🖼️"], labels=["Дерево","Камень","Железо","Кристаллы","Монеты","Рамка"];
       const cards=Array.from({length:27},(_,i)=>({icon:icons[(i*7+3)%icons.length],label:labels[(i*5+2)%labels.length]}));
+      // Показываем в рулетке настоящие возможные рамки этого типа кейса.
+      const framePools={
+        royal:[["aurora","🌌"],["northern_lights","✨"],["ice_wolf","🐺"]],
+        imperial:[["emperor","👑"],["frost_guardian","🛡️"],["ice_crown","👑"],["snow_emperor","🏔️"]],
+        winter:[["northern_lights","✨"],["frost_guardian","🛡️"]]
+      };
+      const ownedFrames=Array.isArray(player.frames)?player.frames:[];
+      const possibleFrames=(framePools[type]||[]).filter(([id])=>!ownedFrames.includes(id));
+      const frameSlots=[4,9,14,19];
+      possibleFrames.forEach(([id,icon],index)=>{
+        cards[frameSlots[index]]={icon,label:frameLabel(id)};
+      });
       cards[23]={icon:result.reward_icon || (result.frame ? "🖼️" : "🎁"),label:result.reward_name || (result.frame ? frameLabel(result.frame) : "Награда")};
-      track.innerHTML=cards.map(card=>'<div class="roulette-card"><b>'+escapeHtml(card.icon)+'</b><small>'+escapeHtml(card.label)+'</small></div>').join("");
+      track.innerHTML=cards.map(card=>'<div class="roulette-card'+(card.icon==="🖼️"?" frame-drop":"")+'"><b>'+escapeHtml(card.icon)+'</b><small>'+escapeHtml(card.label)+'</small></div>').join("");
       roulette.classList.add("show"); track.style.transition="none"; track.style.transform="translateX(0)"; void track.offsetWidth;
       const offset=12+23*79+36-roulette.clientWidth/2;
       track.style.transition="transform 5.2s cubic-bezier(.08,.72,.08,1)"; track.style.transform="translateX(-"+offset+"px)";
@@ -1575,7 +1600,21 @@ async function openCaseAnimated(type, info, actionName = "open_case", multiplier
     document.getElementById("caseRewardRarity").textContent = result.reward
       ? Object.entries(result.reward).map(([key,value]) => key + ": +" + value).join(" · ") + (result.risk_result ? " · " + (result.risk_result==="high"?"ПОБЕДА! Ставка окупилась":"ПРОИГРЫШ! Ставка потеряна полностью") : "")
       : "Редкость: " + rarity;
-    status.textContent = result.risk_result === "lost_all" ? "Ставка проиграна. Все поставленные ресурсы потеряны." : "Награда получена!";
+    const burnVisual=document.getElementById("luckBurnVisual");
+    if(burnVisual){
+      burnVisual.innerHTML="";
+      burnVisual.classList.remove("show");
+      if(type==="luck" && result.risk_result==="lost_all"){
+        const squares=[2,4,6].includes(Number(result.multiplier))?Number(result.multiplier):Number(multiplier||selectedLuckMultiplier);
+        burnVisual.innerHTML='<div class="luck-burn-caption">💥 Ставка сгорела · ×'+squares+'</div><div class="luck-burn-grid">'+Array.from({length:squares},(_,i)=>'<span class="luck-burn-square" style="--burn-delay:'+i*110+'ms">▦</span>').join("")+'</div>';
+        requestAnimationFrame(()=>burnVisual.classList.add("show"));
+      }
+    }
+    status.textContent = result.risk_result === "lost_all"
+      ? "💥 Ставка сгорела. Все поставленные ресурсы потеряны."
+      : result.risk_result === "high"
+        ? "🎉 ПОБЕДА! Ставка умножена ×"+Number(result.multiplier||multiplier||selectedLuckMultiplier)+"."
+        : "Награда получена!";
     reward.classList.add("show");
     skip.style.display = "none";
     done.classList.add("show");
