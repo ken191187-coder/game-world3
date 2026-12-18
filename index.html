@@ -1386,7 +1386,7 @@ const caseInfo = {
   normal:{name:"📦 Обычный кейс",desc:"Обычные награды"},
   miner:{name:"⛏️ Шахтёрский кейс",desc:"Материалы и ресурсы"},
   royal:{name:"👑 Королевский кейс",desc:"Особые награды"},
-  imperial:{name:"🏛️ Имперский кейс",desc:"Редкие награды"},
+  imperial:{name:"🏛️ Императорский кейс",desc:"Редкие награды"},
   winter:{name:"❄️ Зимний кейс",desc:"Северные сокровища и зимние рамки"},
   luck:{name:"🍀 Кейс на удачу",desc:"Рискни ставкой: забери крупную добычу или потеряй всё"}
 };
@@ -1586,20 +1586,19 @@ async function openCaseAnimated(type, info, actionName = "open_case", multiplier
       if(!isLuck){
         const framePools={
           royal:[["aurora","🌌"],["northern_lights","✨"],["ice_wolf","🐺"]],
-          imperial:[["emperor","👑"],["frost_guardian","🛡️"],["ice_crown","👑"],["snow_emperor","🏔️"]],
-          winter:[["northern_lights","✨"],["frost_guardian","🛡️"]]
+          imperial:[["emperor","👑"],["frost_guardian","🛡️"],["ice_crown","👑"],["snow_emperor","🏔️"]]
         };
         const ownedFrames=Array.isArray(player.frames)?player.frames:[];
         const possibleFrames=(framePools[type]||[]).filter(([id])=>!ownedFrames.includes(id));
         const frameSlots=[4,9,14,19];
         possibleFrames.forEach(([id,icon],index)=>{
-          cards[frameSlots[index]]={icon,label:frameLabel(id),frameDrop:true};
+          cards[frameSlots[index]]={icon:"🖼️",label:"Рамка",frameDrop:true};
         });
       }
       const luckWon=result.risk_result==="high";
       cards[23]=isLuck
         ? (luckWon?{icon:"🏆",label:"ПОБЕДА"}:{icon:"🔥",label:"СТАВКА СГОРЕЛА"})
-        : {icon:result.reward_icon || (result.frame ? "🖼️" : "🎁"),label:result.reward_name || (result.frame ? frameLabel(result.frame) : "Награда")};
+        : (result.frame ? {icon:"🖼️",label:"Рамка",frameDrop:true} : {icon:result.reward_icon || "🎁",label:result.reward_name || "Награда"});
       track.innerHTML=cards.map(card=>'<div class="roulette-card'+(isLuck?' luck-outcome-card':(card.frameDrop||card.icon==="🖼️"?" frame-drop":""))+'"><b>'+escapeHtml(card.icon)+'</b><small>'+escapeHtml(card.label)+'</small></div>').join("");
       const burnVisual=document.getElementById("luckBurnVisual");
       if(burnVisual){
