@@ -1602,6 +1602,7 @@ async function openCaseAnimated(type, info, actionName = "open_case", multiplier
       track.innerHTML=cards.map(card=>'<div class="roulette-card'+(isLuck?' luck-outcome-card':(card.frameDrop||card.icon==="🖼️"?" frame-drop":""))+'"><b>'+escapeHtml(card.icon)+'</b><small>'+escapeHtml(card.label)+'</small></div>').join("");
       const burnVisual=document.getElementById("luckBurnVisual");
       if(burnVisual){
+        roulette.appendChild(burnVisual);
         burnVisual.innerHTML="";
         burnVisual.classList.remove("show","in-roulette");
         if(isLuck && result.risk_result==="lost_all"){
@@ -1629,7 +1630,11 @@ async function openCaseAnimated(type, info, actionName = "open_case", multiplier
       ? (result.risk_result==="high"?"Ставка выиграла · множитель ×"+Number(result.multiplier||multiplier||selectedLuckMultiplier):"Вся поставленная ставка потеряна")
       : (result.reward ? Object.entries(result.reward).map(([key,value]) => key + ": +" + value).join(" · ") : "Редкость: " + rarity);
     const burnVisual=document.getElementById("luckBurnVisual");
-    if(burnVisual){burnVisual.classList.remove("show","in-roulette");burnVisual.innerHTML="";}
+    if(burnVisual){
+      burnVisual.classList.remove("show","in-roulette");
+      burnVisual.innerHTML="";
+      document.getElementById("caseReward").appendChild(burnVisual);
+    }
     status.textContent = isLuckResult
       ? (result.risk_result === "lost_all" ? "🔥 СТАВКА СГОРЕЛА" : "🏆 ПОБЕДА!")
       : "Награда получена!";
