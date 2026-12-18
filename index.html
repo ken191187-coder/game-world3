@@ -1111,7 +1111,7 @@ button{border-radius:10px!important;box-shadow:none!important}
 .luck-burn-visual.show{display:block;animation:luckBurnReveal .35s ease both}
 .luck-burn-caption{font-size:12px;font-weight:900;color:#ffb18e;margin-bottom:9px}
 .luck-burn-grid{display:flex;justify-content:center;gap:7px;flex-wrap:wrap}
-.luck-burn-square{display:grid;place-items:center;width:31px;height:31px;border:1px solid #ff9a68;border-radius:7px;background:linear-gradient(145deg,#ffbd70,#d84d35 55%,#491e2c);color:#fff2d6;font-size:21px;text-shadow:0 1px 5px #5b1720;box-shadow:0 0 9px #f06b4d77;opacity:0;transform:scale(.4) rotate(-18deg);animation:luckSquareBurn .55s ease forwards;animation-delay:var(--burn-delay)}
+.luck-burn-square{display:inline-block;width:auto;height:auto;border:0;border-radius:0;background:transparent;color:inherit;font-size:24px;line-height:1;text-shadow:0 1px 8px #ff5b32;box-shadow:none;opacity:0;transform:scale(.4) rotate(-18deg);animation:luckSquareBurn .55s ease forwards;animation-delay:var(--burn-delay)}
 @keyframes luckBurnReveal{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
 @keyframes luckSquareBurn{0%{opacity:0;transform:scale(.4) rotate(-18deg);filter:brightness(1.8)}65%{opacity:1;transform:scale(1.13) rotate(5deg);filter:brightness(1.4)}100%{opacity:1;transform:scale(1) rotate(0);filter:brightness(.85)}}
 .roulette-card.frame-drop{border-color:#f1d27b;background:linear-gradient(145deg,#5b4b37,#283e57);box-shadow:inset 0 0 12px #f6d88c33,0 0 8px #f1d27b33}
@@ -1123,7 +1123,7 @@ button{border-radius:10px!important;box-shadow:none!important}
 #caseRoulette .luck-burn-visual.in-roulette{display:block;position:absolute;z-index:5;left:50%;bottom:8px;transform:translateX(-50%);width:max-content;max-width:90%;margin:0;padding:7px 10px;border:1px solid #ff9a68;border-radius:12px;background:#261b2beF;box-shadow:0 0 16px #f06b4d88;pointer-events:none;animation:luckBurnReveal .25s ease both}
 #caseRoulette .luck-burn-caption{font-size:10px;margin-bottom:4px}
 #caseRoulette .luck-burn-grid{gap:4px}
-#caseRoulette .luck-burn-square{width:23px;height:23px;font-size:16px}
+#caseRoulette .luck-burn-square{width:auto;height:auto;font-size:20px}
 #caseRouletteTrack .roulette-card.luck-outcome-card{border:1px solid #e8c878;background:linear-gradient(145deg,#193c52,#102638);min-width:72px}
 #caseRouletteTrack .roulette-card.luck-outcome-card small{font-weight:900;color:#ffe5a0;white-space:normal;text-align:center}
 </style></head>
@@ -1522,6 +1522,7 @@ function closeCaseModal() {
 function frameLabel(id) {
   const names = {
     snow_basic:"Снежная рамка",
+    emperor:"Королевская рамка",
     frost:"Ледяная рамка",
     aurora:"Северное сияние",
     snow_forest:"Лесная рамка",
@@ -1580,7 +1581,7 @@ async function openCaseAnimated(type, info, actionName = "open_case", multiplier
       const icons=["🪵","🪨","⛓️","💎","🪙","🖼️"], labels=["Дерево","Камень","Железо","Кристаллы","Монеты","Рамка"];
       const cards=isLuck
         ? Array.from({length:27},(_,i)=>i%2===0?{icon:"🏆",label:"ПОБЕДА"}:{icon:"🔥",label:"СТАВКА СГОРЕЛА"})
-        : Array.from({length:27},(_,i)=>({icon:icons[(i*7+3)%icons.length],label:labels[(i*5+2)%labels.length]}));
+        : Array.from({length:27},(_,i)=>({icon:icons[(i*7+3)%icons.length],label:labels[(i*7+3)%labels.length]}));
       // Показываем в рулетке настоящие возможные рамки этого типа кейса.
       if(!isLuck){
         const framePools={
@@ -1607,7 +1608,7 @@ async function openCaseAnimated(type, info, actionName = "open_case", multiplier
         burnVisual.classList.remove("show","in-roulette");
         if(isLuck && result.risk_result==="lost_all"){
           const squares=[2,4,6].includes(Number(result.multiplier))?Number(result.multiplier):Number(multiplier||selectedLuckMultiplier);
-          burnVisual.innerHTML='<div class="luck-burn-caption">🔥 СТАВКА СГОРАЕТ</div><div class="luck-burn-grid">'+Array.from({length:squares},(_,i)=>'<span class="luck-burn-square" style="--burn-delay:'+i*160+'ms">▦</span>').join("")+'</div>';
+          burnVisual.innerHTML='<div class="luck-burn-caption">🔥 СТАВКА СГОРАЕТ</div><div class="luck-burn-grid">'+Array.from({length:squares},(_,i)=>'<span class="luck-burn-square" style="--burn-delay:'+i*160+'ms">🔥</span>').join("")+'</div>';
           burnVisual.classList.add("in-roulette");
         }
       }
