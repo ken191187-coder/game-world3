@@ -1580,10 +1580,10 @@ async function openCaseAnimated(type, info, actionName = "open_case", multiplier
       const possibleFrames=(framePools[type]||[]).filter(([id])=>!ownedFrames.includes(id));
       const frameSlots=[4,9,14,19];
       possibleFrames.forEach(([id,icon],index)=>{
-        cards[frameSlots[index]]={icon,label:frameLabel(id)};
+        cards[frameSlots[index]]={icon,label:frameLabel(id),frameDrop:true};
       });
       cards[23]={icon:result.reward_icon || (result.frame ? "🖼️" : "🎁"),label:result.reward_name || (result.frame ? frameLabel(result.frame) : "Награда")};
-      track.innerHTML=cards.map(card=>'<div class="roulette-card'+(card.icon==="🖼️"?" frame-drop":"")+'"><b>'+escapeHtml(card.icon)+'</b><small>'+escapeHtml(card.label)+'</small></div>').join("");
+      track.innerHTML=cards.map(card=>'<div class="roulette-card'+(card.frameDrop||card.icon==="🖼️"?" frame-drop":"")+'"><b>'+escapeHtml(card.icon)+'</b><small>'+escapeHtml(card.label)+'</small></div>').join("");
       roulette.classList.add("show"); track.style.transition="none"; track.style.transform="translateX(0)"; void track.offsetWidth;
       const offset=12+23*79+36-roulette.clientWidth/2;
       track.style.transition="transform 5.2s cubic-bezier(.08,.72,.08,1)"; track.style.transform="translateX(-"+offset+"px)";
